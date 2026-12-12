@@ -1,154 +1,154 @@
-/* Six Seasons of Bangladesh (ষড়ঋতু) — Premium, low-chroma editorial palettes (WCAG AA verified). */
+/* Six Seasons of Bangladesh (ষড়ঋতু) — Eye-relaxing, glare-free matte palettes (WCAG AA verified). */
 
-/* 1. Grishma (গ্রীষ্ম — Summer / Alabaster Sand & Burnished Terracotta) */
+/* 1. Grishma (গ্রীষ্ম — Warm Linen Paper & Calm Clay) */
 [data-season="grishma"][data-theme="day"],
 [data-season="grishma"]:not([data-theme]) {
-  --bg: #fbf8f4;
-  --fg: #161310;
-  --muted: #4d453e;
-  --subtle: #73685e;
-  --line: #e7dfd6;
-  --accent: #9e3b16;
-  --surface: rgb(158 59 22 / 0.055);
+  --bg: #f3eee7;
+  --fg: #2b2520;
+  --muted: #574e46;
+  --subtle: #786d63;
+  --line: #dfd6ca;
+  --accent: #8c4a27;
+  --surface: rgb(140 74 39 / 0.06);
 }
 
 [data-season="grishma"][data-theme="night"] {
-  --bg: #110d0a;
-  --fg: #f6efe7;
-  --muted: #cfc3b6;
-  --subtle: #9c8e80;
-  --line: rgb(229 164 114 / 0.18);
-  --accent: #e5a472;
-  --surface: rgb(229 164 114 / 0.075);
+  --bg: #201c18;
+  --fg: #e8e1d8;
+  --muted: #c2b8ac;
+  --subtle: #9a8f83;
+  --line: rgb(224 180 144 / 0.2);
+  --accent: #d9a57c;
+  --surface: rgb(217 165 124 / 0.08);
 }
 
-/* 2. Barsha (বর্ষা — Monsoon / Cool Mineral & Deep Aegean Teal) */
+/* 2. Barsha (বর্ষা — Soft Sage-Mist & Calm Rain Teal) */
 [data-season="barsha"][data-theme="day"],
 [data-season="barsha"]:not([data-theme]) {
-  --bg: #f4f7f8;
-  --fg: #0e171a;
-  --muted: #3b4e54;
-  --subtle: #5c7178;
-  --line: #d9e3e6;
-  --accent: #0d5c68;
-  --surface: rgb(13 92 104 / 0.055);
+  --bg: #ecf2f1;
+  --fg: #1e2b2d;
+  --muted: #43575a;
+  --subtle: #607578;
+  --line: #d2dfdd;
+  --accent: #265d63;
+  --surface: rgb(38 93 99 / 0.06);
 }
 
 [data-season="barsha"][data-theme="night"] {
-  --bg: #081116;
-  --fg: #eef5f8;
-  --muted: #baccd4;
-  --subtle: #869ea8;
-  --line: rgb(122 199 223 / 0.18);
-  --accent: #7ac7df;
-  --surface: rgb(122 199 223 / 0.075);
+  --bg: #182124;
+  --fg: #e1ebed;
+  --muted: #b6c8cc;
+  --subtle: #8fa6ab;
+  --line: rgb(148 201 209 / 0.2);
+  --accent: #8ec2ca;
+  --surface: rgb(142 194 202 / 0.08);
 }
 
-/* 3. Sharat (শরৎ — Autumn / Crisp Porcelain & Editorial Cobalt) */
+/* 3. Sharat (শরৎ — Soft Cloud Stone & Muted Slate Blue) */
 [data-season="sharat"][data-theme="day"],
 [data-season="sharat"]:not([data-theme]) {
-  --bg: #f7f9fc;
-  --fg: #0e1524;
-  --muted: #3e4b63;
-  --subtle: #61708a;
-  --line: #dce3ee;
-  --accent: #1e44a8;
-  --surface: rgb(30 68 168 / 0.055);
+  --bg: #eef2f7;
+  --fg: #1f2733;
+  --muted: #465366;
+  --subtle: #647387;
+  --line: #d5dde8;
+  --accent: #31538a;
+  --surface: rgb(49 83 138 / 0.06);
 }
 
 [data-season="sharat"][data-theme="night"] {
-  --bg: #0a101f;
-  --fg: #f2f6fc;
-  --muted: #bcc9df;
-  --subtle: #8a9cb8;
-  --line: rgb(147 184 245 / 0.18);
-  --accent: #93b8f5;
-  --surface: rgb(147 184 245 / 0.075);
+  --bg: #191e28;
+  --fg: #e3e8f0;
+  --muted: #b8c3d4;
+  --subtle: #91a0b5;
+  --line: rgb(158 184 224 / 0.2);
+  --accent: #9ab7e0;
+  --surface: rgb(154 183 224 / 0.08);
 }
 
-/* 4. Hemanta (হেমন্ত — Late Autumn / Gallery Ivory & Antique Bronze) */
+/* 4. Hemanta (হেমন্ত — Matte Oat Paper & Warm Ochre) */
 [data-season="hemanta"][data-theme="day"],
 [data-season="hemanta"]:not([data-theme]) {
-  --bg: #faf7f2;
-  --fg: #17140e;
-  --muted: #4f4739;
-  --subtle: #756b59;
-  --line: #e4ddd0;
-  --accent: #8a5612;
-  --surface: rgb(138 86 18 / 0.055);
+  --bg: #f2efe6;
+  --fg: #2a261e;
+  --muted: #564f40;
+  --subtle: #756d5b;
+  --line: #ded8c8;
+  --accent: #7a5a21;
+  --surface: rgb(122 90 33 / 0.06);
 }
 
 [data-season="hemanta"][data-theme="night"] {
-  --bg: #110e09;
-  --fg: #f7f2e8;
-  --muted: #d2c7b4;
-  --subtle: #9e927e;
-  --line: rgb(232 197 123 / 0.18);
-  --accent: #e8c57b;
-  --surface: rgb(232 197 123 / 0.075);
+  --bg: #1f1d17;
+  --fg: #eae5d9;
+  --muted: #c4bcab;
+  --subtle: #9c9482;
+  --line: rgb(219 195 140 / 0.2);
+  --accent: #d9c08b;
+  --surface: rgb(217 192 139 / 0.08);
 }
 
-/* 5. Sheet (শীত — Winter / Frosted Paper & Architectural Slate) */
+/* 5. Sheet (শীত — Soft Fog Gray & Calm Slate) */
 [data-season="sheet"][data-theme="day"],
 [data-season="sheet"]:not([data-theme]) {
-  --bg: #f6f8fa;
-  --fg: #0f141c;
-  --muted: #3f4a59;
-  --subtle: #616f82;
-  --line: #dce2ea;
-  --accent: #25436b;
-  --surface: rgb(37 67 107 / 0.055);
+  --bg: #edf1f5;
+  --fg: #202730;
+  --muted: #485361;
+  --subtle: #657282;
+  --line: #d5dce4;
+  --accent: #36506b;
+  --surface: rgb(54 80 107 / 0.06);
 }
 
 [data-season="sheet"][data-theme="night"] {
-  --bg: #0a0e15;
-  --fg: #f3f6fa;
-  --muted: #c0cad6;
-  --subtle: #8c99ab;
-  --line: rgb(184 203 224 / 0.18);
-  --accent: #b8cbe0;
-  --surface: rgb(184 203 224 / 0.075);
+  --bg: #1a1e24;
+  --fg: #e4e8ee;
+  --muted: #bac3cf;
+  --subtle: #94a0b0;
+  --line: rgb(176 192 212 / 0.2);
+  --accent: #b0c3d6;
+  --surface: rgb(176 195 214 / 0.08);
 }
 
-/* 6. Basanta (বসন্ত — Spring / Soft Rose Alabaster & Burgundy Crimson) */
+/* 6. Basanta (বসন্ত — Warm Blush Paper & Dusty Rosewood) */
 [data-season="basanta"][data-theme="day"],
 [data-season="basanta"]:not([data-theme]) {
-  --bg: #fbf7f8;
-  --fg: #1b1014;
-  --muted: #543c44;
-  --subtle: #7a5c66;
-  --line: #e9dce0;
-  --accent: #991b3d;
-  --surface: rgb(153 27 61 / 0.055);
+  --bg: #f4eeee;
+  --fg: #2c2124;
+  --muted: #5b474d;
+  --subtle: #7a636a;
+  --line: #e2d5d7;
+  --accent: #873b4e;
+  --surface: rgb(135 59 78 / 0.06);
 }
 
 [data-season="basanta"][data-theme="night"] {
-  --bg: #130b0e;
-  --fg: #f9f0f2;
-  --muted: #d6bfc6;
-  --subtle: #a38891;
-  --line: rgb(232 158 176 / 0.18);
-  --accent: #e89eb0;
-  --surface: rgb(232 158 176 / 0.075);
+  --bg: #211a1d;
+  --fg: #ece3e5;
+  --muted: #c7b7bc;
+  --subtle: #a18e94;
+  --line: rgb(219 165 178 / 0.2);
+  --accent: #d9a3b0;
+  --surface: rgb(217 163 176 / 0.08);
 }
 
-/* Ekushey February (Feb 21) — refined monochrome */
+/* Ekushey February (Feb 21) — calm matte monochrome */
 [data-festival="ekushey"][data-theme="day"] {
-  --bg: #fafafa;
-  --fg: #111111;
-  --muted: #404040;
-  --subtle: #666666;
-  --line: #e0e0e0;
-  --accent: #171717;
+  --bg: #f2f2f0;
+  --fg: #242424;
+  --muted: #525252;
+  --subtle: #737373;
+  --line: #dcdcd9;
+  --accent: #2e2e2e;
   --surface: rgb(0 0 0 / 0.045);
 }
 
 [data-festival="ekushey"][data-theme="night"] {
-  --bg: #0d0d0d;
-  --fg: #f5f5f5;
-  --muted: #cfcfcf;
-  --subtle: #999999;
+  --bg: #1c1c1c;
+  --fg: #e5e5e5;
+  --muted: #bdbdbd;
+  --subtle: #949494;
   --line: rgb(255 255 255 / 0.16);
-  --accent: #f5f5f5;
+  --accent: #e0e0e0;
   --surface: rgb(255 255 255 / 0.06);
 }

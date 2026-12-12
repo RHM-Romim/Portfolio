@@ -1,21 +1,21 @@
-/* Core luxury editorial fallback tokens. */
+/* Core eye-relaxing matte paper & soft charcoal fallback tokens. */
 :root,
 [data-theme="day"] {
-  --bg: #faf7f2;
-  --fg: #17140e;
-  --muted: #4f4739;
-  --subtle: #756b59;
-  --line: #e4ddd0;
-  --accent: #8a5612;
-  --surface: rgb(138 86 18 / 0.055);
+  --bg: #f2efe6;
+  --fg: #2a261e;
+  --muted: #564f40;
+  --subtle: #756d5b;
+  --line: #ded8c8;
+  --accent: #7a5a21;
+  --surface: rgb(122 90 33 / 0.06);
 }
 
 [data-theme="night"] {
-  --bg: #110e09;
-  --fg: #f7f2e8;
-  --muted: #d2c7b4;
-  --subtle: #9e927e;
-  --line: rgb(232 197 123 / 0.18);
-  --accent: #e8c57b;
-  --surface: rgb(232 197 123 / 0.075);
+  --bg: #1f1d17;
+  --fg: #eae5d9;
+  --muted: #c4bcab;
+  --subtle: #9c9482;
+  --line: rgb(219 195 140 / 0.2);
+  --accent: #d9c08b;
+  --surface: rgb(217 192 139 / 0.08);
 }
