@@ -25,19 +25,22 @@ const mobileBulbs = [
   { x: 355, y: 26, color: "#fda4af" },
 ];
 
-/** Top catenary string of fairy lights that glow warmly in night mode (bidyut.cc style). */
+/** Top catenary string of fairy lights with subtle top fade scrim so scrolled text never clashes. */
 export function StringLights() {
   const { theme } = useTheme();
   const isNight = theme === "night";
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-20 select-none">
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-x-0 top-0 z-20 bg-gradient-to-b from-bg via-bg/85 to-transparent pb-3 select-none"
+    >
       {/* Desktop string */}
       <svg
         viewBox="0 0 1440 68"
         fill="none"
         preserveAspectRatio="none"
-        className="hidden h-[56px] w-full md:block"
+        className="hidden h-[54px] w-full md:block"
       >
         <defs>
           <filter id="bulb-glow-d" x="-150%" y="-150%" width="400%" height="400%">
@@ -92,7 +95,7 @@ export function StringLights() {
         viewBox="0 0 420 58"
         fill="none"
         preserveAspectRatio="none"
-        className="block h-[48px] w-full md:hidden"
+        className="block h-[44px] w-full md:hidden"
       >
         <defs>
           <filter id="bulb-glow-m" x="-150%" y="-150%" width="400%" height="400%">

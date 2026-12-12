@@ -3,11 +3,8 @@ import { z } from "zod";
 
 export const skills = z.array(skillGroupSchema).parse([
   {
-    category: "Programming",
-    items: ["Python", "C++", "SQL", "Bash"],
-  },
-  {
     category: "AI & ML",
+    track: "both",
     items: [
       "Machine Learning",
       "Deep Learning",
@@ -22,6 +19,7 @@ export const skills = z.array(skillGroupSchema).parse([
   },
   {
     category: "AI Automation",
+    track: "engineering",
     items: [
       "AI Agents",
       "Workflow Automation",
@@ -31,7 +29,13 @@ export const skills = z.array(skillGroupSchema).parse([
     ],
   },
   {
-    category: "Tools",
+    category: "Programming",
+    track: "both",
+    items: ["Python", "C++", "SQL", "Bash"],
+  },
+  {
+    category: "Tools & Infra",
+    track: "engineering",
     items: [
       "Git",
       "GitHub",

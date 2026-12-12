@@ -18,18 +18,29 @@ export function EmailCopy({ email }: { email: string }) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="group inline-flex cursor-pointer items-center gap-1.5 text-left underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
-    >
-      {copied ? (
-        <Saved variant="duotone" size={15} animate="mount" className="shrink-0 text-accent" />
-      ) : (
-        <Mail variant="duotone" size={15} animate="hover" className="shrink-0 text-subtle group-hover:text-accent" />
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+      <button
+        type="button"
+        onClick={copy}
+        className="group inline-flex max-w-full cursor-pointer items-center gap-1.5 text-left transition-colors duration-150 hover:text-accent"
+      >
+        {copied ? (
+          <Saved variant="duotone" size={15} animate="mount" className="shrink-0 text-accent" />
+        ) : (
+          <Mail
+            variant="duotone"
+            size={15}
+            animate="hover"
+            className="shrink-0 text-subtle group-hover:text-accent"
+          />
+        )}
+        <span className="truncate text-[13px] underline decoration-line underline-offset-4 transition-colors group-hover:decoration-accent sm:text-[14px]">
+          {email}
+        </span>
+      </button>
+      {copied && (
+        <HandNote className="text-[15px] whitespace-nowrap text-accent">copied :)</HandNote>
       )}
-      <span className="break-all">{email}</span>
-      {copied && <HandNote className="ml-1 text-[15px] no-underline">copied :)</HandNote>}
-    </button>
+    </div>
   );
 }

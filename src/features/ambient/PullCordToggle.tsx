@@ -15,7 +15,7 @@ export function PullCordToggle() {
   const draggedRef = useRef(false);
 
   return (
-    <div className="fixed top-0 right-4 z-30 flex items-start gap-1.5 select-none md:right-10">
+    <div className="absolute top-0 right-4 z-30 flex items-start gap-1.5 select-none md:fixed md:right-10">
       {/* Handwritten callout + curved arrow */}
       <div className="pointer-events-none mt-12 hidden flex-col items-end sm:flex">
         <span className="font-notes text-[14px] leading-none text-subtle">

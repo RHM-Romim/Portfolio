@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const badgeColors = ["indigo", "green", "amber", "rose", "sky", "violet"] as const;
+export const socialIcons = ["globe", "rocket", "download", "mail", "send", "book"] as const;
+export const tracks = ["engineering", "research", "both"] as const;
 
 const badge = z.object({
   letter: z.string().length(1),
@@ -11,14 +13,13 @@ export const profileSchema = z.object({
   name: z.string(),
   firstName: z.string(),
   role: z.string(),
+  availability: z.string().optional(),
   location: z.string(),
   timeZone: z.string(), // IANA, e.g. "Asia/Dhaka"
   locationNote: z.string().optional(),
   tldr: z.string(),
   email: z.string().email(),
 });
-
-export const socialIcons = ["globe", "rocket", "download", "mail", "send", "book"] as const;
 
 export const socialSchema = z.object({
   label: z.string(),
@@ -33,6 +34,7 @@ export const experienceSchema = z.object({
   role: z.string(),
   start: z.string(),
   end: z.string(),
+  badge: badge.optional(),
   highlights: z.array(z.string()).default([]),
 });
 
@@ -42,6 +44,7 @@ export const educationSchema = z.object({
   detail: z.string().optional(),
   start: z.string(),
   end: z.string(),
+  badge: badge.optional(),
 });
 
 export const projectSchema = z.object({
@@ -49,6 +52,8 @@ export const projectSchema = z.object({
   url: z.string().url().optional(),
   displayUrl: z.string().optional(),
   period: z.string().optional(),
+  track: z.enum(tracks).default("both"),
+  tags: z.array(z.string()).default([]),
   description: z.string(),
   highlights: z.array(z.string()).default([]),
   badge,
@@ -61,10 +66,17 @@ export const publicationSchema = z.object({
   year: z.string(),
   status: z.string().optional(),
   url: z.string().url().optional(),
+  bibtex: z.string().optional(),
+});
+
+export const researchSchema = z.object({
+  summary: z.string(),
+  interests: z.array(z.string()),
 });
 
 export const skillGroupSchema = z.object({
   category: z.string(),
+  track: z.enum(tracks).default("both"),
   items: z.array(z.string()),
 });
 
@@ -77,14 +89,15 @@ export const siteSchema = z.object({
   easterEggMessage: z.string().default("thanks for stopping by!"),
 });
 
-export type SocialIcon = (typeof socialIcons)[number];
-
 export type Profile = z.infer<typeof profileSchema>;
 export type Social = z.infer<typeof socialSchema>;
+export type SocialIcon = (typeof socialIcons)[number];
 export type Experience = z.infer<typeof experienceSchema>;
 export type Education = z.infer<typeof educationSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
+export type Research = z.infer<typeof researchSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type Site = z.infer<typeof siteSchema>;
 export type BadgeColor = (typeof badgeColors)[number];
+export type Track = (typeof tracks)[number];

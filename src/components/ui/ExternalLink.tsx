@@ -48,7 +48,7 @@ export function ExternalLink({
       {tooltip && (
         <span
           role="tooltip"
-          className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 -translate-x-1/2 rounded-md bg-accent px-2 py-0.5 text-[11px] whitespace-nowrap text-bg no-underline shadow-sm opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="pointer-events-none absolute top-full left-1/2 z-30 mt-1.5 -translate-x-1/2 rounded-md bg-accent px-2 py-0.5 text-[11px] whitespace-nowrap text-bg no-underline shadow-sm opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           {tooltip}
         </span>

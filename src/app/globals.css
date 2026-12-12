@@ -12,6 +12,7 @@
   --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-surface: var(--surface);
 }
 
 html {

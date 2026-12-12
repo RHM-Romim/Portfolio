@@ -1,23 +1,27 @@
 import type { Education as Item } from "@content/schema";
+import { AppBadge } from "@/components/ui/AppBadge";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Education({ items }: { items: Item[] }) {
   if (items.length === 0) return null;
   return (
-    <MotionSection delay={0.25}>
+    <MotionSection delay={0.1}>
       <section>
         <SectionHeading icon="trophy">Education</SectionHeading>
         <ul className="space-y-2">
           {items.map((ed) => (
             <li key={ed.institution} className="space-y-0.5">
-              <div className="flex justify-between gap-4">
-                <span className="font-medium">- {ed.institution}</span>
-                <span className="shrink-0 text-subtle">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+                <span className="inline-flex items-center gap-2 font-medium whitespace-nowrap">
+                  {ed.badge && <AppBadge {...ed.badge} />}
+                  <span>{ed.institution}</span>
+                </span>
+                <span className="shrink-0 text-[13px] text-subtle whitespace-nowrap">
                   {ed.start} – {ed.end}
                 </span>
               </div>
-              <p className="pl-3 text-muted">
+              <p className="pl-6 text-muted">
                 {ed.degree}
                 {ed.detail ? ` · ${ed.detail}` : ""}
               </p>

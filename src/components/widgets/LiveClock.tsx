@@ -8,19 +8,19 @@ function RollingChar({ char }: { char: string }) {
   const isDigit = /\d/.test(char);
 
   if (!isDigit || reduced) {
-    return <span>{char}</span>;
+    return <span className="leading-none">{char}</span>;
   }
 
   return (
-    <span className="relative inline-flex h-[1.25em] w-[0.62em] justify-center overflow-hidden align-bottom">
+    <span className="relative inline-flex h-[1.15em] w-[0.62em] items-center justify-center overflow-hidden leading-none">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={char}
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 flex items-center justify-center"
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 flex items-center justify-center leading-none"
         >
           {char}
         </motion.span>
@@ -57,33 +57,31 @@ export function LiveClock({
 
   const chars = (time || "--:-- --").split("");
 
-  if (!note) {
-    return (
-      <span className="inline-flex items-baseline text-subtle tabular-nums">
-        {location} |&nbsp;
+  const clockEl = (
+    <span className="inline-flex items-center text-[13px] leading-none text-subtle tabular-nums whitespace-nowrap">
+      <span>{location}</span>
+      <span className="mx-1.5 opacity-50">|</span>
+      <span className="inline-flex items-center">
         {chars.map((c, i) => (
           <RollingChar key={i} char={c} />
         ))}
       </span>
-    );
-  }
+    </span>
+  );
+
+  if (!note) return clockEl;
 
   return (
     <button
       type="button"
       onClick={() => setShowNote((v) => !v)}
       title="Click for a note"
-      className="cursor-pointer text-right transition-colors hover:text-accent"
+      className="inline-flex cursor-pointer items-center text-right transition-colors hover:text-accent"
     >
       {showNote ? (
-        <span className="font-notes text-[15px] text-accent">{note}</span>
+        <span className="font-notes text-[15px] leading-none text-accent">{note}</span>
       ) : (
-        <span className="inline-flex items-baseline text-subtle tabular-nums">
-          {location} |&nbsp;
-          {chars.map((c, i) => (
-            <RollingChar key={i} char={c} />
-          ))}
-        </span>
+        clockEl
       )}
     </button>
   );

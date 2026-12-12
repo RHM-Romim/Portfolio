@@ -17,8 +17,9 @@ export const socials = z.array(socialSchema).parse([
   },
   {
     label: "resume",
-    url: "/pdfs/resume.pdf",
-    tooltip: "Download PDF",
+    url: "/resume/",
+    tooltip: "View / Print CV",
     icon: "download",
+    external: false,
   },
 ]);

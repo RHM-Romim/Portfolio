@@ -6,24 +6,42 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function MoreProjects({ projects }: { projects: Project[] }) {
   return (
-    <MotionSection delay={0.15}>
+    <MotionSection delay={0.08}>
       <section>
         <SectionHeading icon="cube">More I&apos;ve built</SectionHeading>
         <ul className="space-y-4">
           {projects.map((p) => (
-            <li key={p.name} className="space-y-1">
-              <div className="flex items-start justify-between gap-4">
-                <span className="flex items-center gap-2">
-                  <AppBadge {...p.badge} />
+            <li key={p.name} className="space-y-1.5">
+              <div className="flex items-start justify-between gap-3">
+                <span className="flex items-start gap-2">
+                  <span className="mt-0.5">
+                    <AppBadge {...p.badge} />
+                  </span>
                   {p.url ? (
                     <ExternalLink href={p.url}>{p.displayUrl ?? p.name}</ExternalLink>
                   ) : (
                     <span className="font-medium">{p.name}</span>
                   )}
                 </span>
-                {p.period && <span className="shrink-0 text-subtle">{p.period}</span>}
+                {p.period && (
+                  <span className="shrink-0 text-[13px] text-subtle whitespace-nowrap">
+                    {p.period}
+                  </span>
+                )}
               </div>
               <p className="text-muted">{p.description}</p>
+              {p.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {p.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-subtle"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
         </ul>

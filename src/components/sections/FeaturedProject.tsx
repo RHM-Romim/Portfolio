@@ -6,28 +6,46 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function FeaturedProject({ project: p }: { project: Project }) {
   return (
-    <MotionSection delay={0.1}>
+    <MotionSection delay={0.06}>
       <section>
         <SectionHeading icon="flash">The one I keep building</SectionHeading>
         <div className="space-y-2">
-          <div className="flex items-start justify-between gap-4">
-            <span className="flex items-center gap-2">
-              <AppBadge {...p.badge} />
+          <div className="flex items-start justify-between gap-3">
+            <span className="flex items-start gap-2">
+              <span className="mt-0.5">
+                <AppBadge {...p.badge} />
+              </span>
               {p.url ? (
                 <ExternalLink href={p.url}>{p.displayUrl ?? p.name}</ExternalLink>
               ) : (
                 <span className="font-medium">{p.name}</span>
               )}
             </span>
-            {p.period && <span className="shrink-0 text-subtle">{p.period}</span>}
+            {p.period && (
+              <span className="shrink-0 text-[13px] text-subtle whitespace-nowrap">
+                {p.period}
+              </span>
+            )}
           </div>
           <p className="text-muted">{p.description}</p>
           {p.highlights.length > 0 && (
-            <ul className="text-muted">
+            <ul className="space-y-0.5 pl-2 text-muted">
               {p.highlights.map((h) => (
-                <li key={h}>- {h}</li>
+                <li key={h}>– {h}</li>
               ))}
             </ul>
+          )}
+          {p.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {p.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-subtle"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           )}
         </div>
       </section>

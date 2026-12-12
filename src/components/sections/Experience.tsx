@@ -1,25 +1,32 @@
 import type { Experience as Item } from "@content/schema";
+import { AppBadge } from "@/components/ui/AppBadge";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Experience({ items }: { items: Item[] }) {
   return (
-    <MotionSection delay={0.05}>
+    <MotionSection delay={0.04}>
       <section>
         <SectionHeading icon="briefcase">Where I&apos;ve worked</SectionHeading>
         <ul className="space-y-3">
           {items.map((e) => (
-            <li key={`${e.company}-${e.start}`} className="space-y-1">
-              <div className="flex justify-between gap-4">
-                <span className="font-medium">- {e.company}</span>
-                <span className="text-right text-muted">
-                  {e.role} | {e.start} – {e.end}
+            <li key={`${e.company}-${e.start}`} className="space-y-1.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <span className="inline-flex items-center gap-2 font-medium whitespace-nowrap">
+                  {e.badge && <AppBadge {...e.badge} />}
+                  <span>{e.company}</span>
+                </span>
+                <span className="text-muted">
+                  {e.role}{" "}
+                  <span className="text-subtle whitespace-nowrap">
+                    | {e.start} – {e.end}
+                  </span>
                 </span>
               </div>
               {e.highlights.length > 0 && (
-                <ul className="space-y-0.5 pl-3 text-muted">
+                <ul className="space-y-0.5 pl-2 text-muted">
                   {e.highlights.map((h) => (
-                    <li key={h}>· {h}</li>
+                    <li key={h}>– {h}</li>
                   ))}
                 </ul>
               )}

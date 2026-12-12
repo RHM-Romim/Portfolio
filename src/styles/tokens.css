@@ -3,17 +3,19 @@
 [data-theme="day"] {
   --bg: #ffffff;
   --fg: #0a0a0a;
-  --muted: #525252;
-  --subtle: #737373;
+  --muted: #404040;
+  --subtle: #6b7280;
   --line: #d4d4d4;
   --accent: #1e3a8a;
+  --surface: rgb(30 58 138 / 0.055);
 }
 
 [data-theme="night"] {
-  --bg: #1e3a8a;
+  --bg: #172554;
   --fg: #fffbf4;
-  --muted: rgb(255 251 244 / 0.8);
-  --subtle: rgb(255 251 244 / 0.65);
-  --line: rgb(255 251 244 / 0.35);
+  --muted: rgb(255 251 244 / 0.86);
+  --subtle: rgb(255 251 244 / 0.72);
+  --line: rgb(255 251 244 / 0.34);
   --accent: #fffbf4;
+  --surface: rgb(255 251 244 / 0.08);
 }
