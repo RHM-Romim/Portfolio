@@ -1,6 +1,5 @@
 import type { Profile, Social } from "@content/schema";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { HandNote } from "@/components/ui/HandNote";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { EmailCopy } from "@/components/widgets/EmailCopy";
 import { LiveClock } from "@/components/widgets/LiveClock";
@@ -26,25 +25,23 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
 
         <p className="text-muted">{profile.tldr}</p>
 
-        <div className="space-y-1">
-          <HandNote className="block text-[15px]">My inbox is always open</HandNote>
+        <div className="space-y-2">
           <EmailCopy email={profile.email} />
-        </div>
 
-        <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-          <HandNote className="text-[15px]">quick dm;</HandNote>
-          {socials.map((s) => (
-            <ExternalLink
-              key={s.label}
-              href={s.url}
-              external={s.external}
-              tooltip={s.tooltip}
-              icon={s.icon}
-            >
-              {s.label}
-            </ExternalLink>
-          ))}
-        </nav>
+          <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+            {socials.map((s) => (
+              <ExternalLink
+                key={s.label}
+                href={s.url}
+                external={s.external}
+                tooltip={s.tooltip}
+                icon={s.icon}
+              >
+                {s.label}
+              </ExternalLink>
+            ))}
+          </nav>
+        </div>
       </header>
     </MotionSection>
   );

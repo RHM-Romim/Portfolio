@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Book, Saved } from "jiggicons-react";
 import type { Publication } from "@content/schema";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { HandNote } from "@/components/ui/HandNote";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -22,21 +21,18 @@ function BibtexCopy({ bibtex }: { bibtex: string }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <button
-        type="button"
-        onClick={copy}
-        className="inline-flex cursor-pointer items-center gap-1 rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:text-accent"
-      >
-        {copied ? (
-          <Saved variant="duotone" size={12} animate="mount" className="text-accent" />
-        ) : (
-          <Book variant="duotone" size={12} animate="hover" />
-        )}
-        <span>{copied ? "BibTeX copied" : "Copy BibTeX"}</span>
-      </button>
-      {copied && <HandNote className="text-[14px] text-accent">nice :)</HandNote>}
-    </span>
+    <button
+      type="button"
+      onClick={copy}
+      className="inline-flex cursor-pointer items-center gap-1 rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:text-accent"
+    >
+      {copied ? (
+        <Saved variant="duotone" size={12} animate="mount" className="text-accent" />
+      ) : (
+        <Book variant="duotone" size={12} animate="hover" />
+      )}
+      <span>{copied ? "BibTeX copied" : "Copy BibTeX"}</span>
+    </button>
   );
 }
 

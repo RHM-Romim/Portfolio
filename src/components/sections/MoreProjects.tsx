@@ -8,7 +8,7 @@ export function MoreProjects({ projects }: { projects: Project[] }) {
   return (
     <MotionSection delay={0.08}>
       <section>
-        <SectionHeading icon="cube">More I&apos;ve built</SectionHeading>
+        <SectionHeading icon="cube">Other projects</SectionHeading>
         <ul className="space-y-4">
           {projects.map((p) => (
             <li key={p.name} className="space-y-1.5">

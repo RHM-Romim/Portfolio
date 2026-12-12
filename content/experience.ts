@@ -10,9 +10,8 @@ export const experience = z.array(experienceSchema).parse([
     end: "Present",
     badge: { letter: "L", color: "sky" },
     highlights: [
-      "Develop and explore AI agents and workflow automation solutions.",
-      "Implement AI-powered workflows to streamline business processes and repetitive tasks.",
-      "Create technical content and communicate product features, solutions, and emerging technologies.",
+      "Build and deploy AI agents and automated workflows to streamline business operations.",
+      "Author technical product guides and communicate emerging AI solutions.",
     ],
   },
 ]);

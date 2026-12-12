@@ -10,7 +10,6 @@ export const skills = z.array(skillGroupSchema).parse([
       "Deep Learning",
       "Generative AI",
       "LLMs",
-      "Prompt Engineering",
       "Scikit-learn",
       "XGBoost",
       "NumPy",
@@ -20,31 +19,11 @@ export const skills = z.array(skillGroupSchema).parse([
   {
     category: "AI Automation",
     track: "engineering",
-    items: [
-      "AI Agents",
-      "Workflow Automation",
-      "API Integration",
-      "RAG",
-      "Prompt Pipelines",
-    ],
+    items: ["AI Agents", "RAG", "Workflow Automation", "API Integration", "Prompt Pipelines"],
   },
   {
-    category: "Programming",
+    category: "Engineering",
     track: "both",
-    items: ["Python", "C++", "SQL", "Bash"],
-  },
-  {
-    category: "Tools & Infra",
-    track: "engineering",
-    items: [
-      "Git",
-      "GitHub",
-      "Linux",
-      "Docker",
-      "FastAPI",
-      "Suricata",
-      "Jupyter Notebook",
-      "Google Colab",
-    ],
+    items: ["Python", "C++", "SQL", "Bash", "FastAPI", "Docker", "Linux", "Git", "Suricata"],
   },
 ]);

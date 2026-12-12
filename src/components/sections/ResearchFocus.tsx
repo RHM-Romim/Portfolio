@@ -7,8 +7,8 @@ export function ResearchFocus({ research }: { research: Research }) {
     <MotionSection delay={0.05}>
       <section className="space-y-2">
         <SectionHeading icon="book">Research interests</SectionHeading>
-        <p className="text-muted">{research.summary}</p>
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
+        {research.summary && <p className="text-muted">{research.summary}</p>}
+        <div className="flex flex-wrap gap-1.5">
           {research.interests.map((topic) => (
             <span
               key={topic}

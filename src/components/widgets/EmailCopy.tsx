@@ -39,7 +39,7 @@ export function EmailCopy({ email }: { email: string }) {
         </span>
       </button>
       {copied && (
-        <HandNote className="text-[15px] whitespace-nowrap text-accent">copied :)</HandNote>
+        <HandNote className="text-[14px] whitespace-nowrap text-accent">copied</HandNote>
       )}
     </div>
   );

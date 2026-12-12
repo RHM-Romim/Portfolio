@@ -8,7 +8,7 @@ export function FeaturedProject({ project: p }: { project: Project }) {
   return (
     <MotionSection delay={0.06}>
       <section>
-        <SectionHeading icon="flash">The one I keep building</SectionHeading>
+        <SectionHeading icon="flash">Featured project</SectionHeading>
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-3">
             <span className="flex items-start gap-2">

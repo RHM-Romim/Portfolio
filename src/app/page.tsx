@@ -34,7 +34,7 @@ export default function Home() {
           education={education}
           skills={skills}
         />
-        {site.ambientEffects && <GiftEasterEgg message={site.easterEggMessage} />}
+        {site.ambientEffects && <GiftEasterEgg />}
       </Container>
     </>
   );

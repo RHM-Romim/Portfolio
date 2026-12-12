@@ -8,6 +8,6 @@ export const profile = profileSchema.parse({
   location: "Rajshahi, BD",
   timeZone: "Asia/Dhaka",
   locationNote: "training models & agents in rajshahi",
-  tldr: "tl;dr: Computer Science graduate bridging applied AI/ML engineering and systems research. Currently building AI agents and automation workflows at Linkfy, with published work on Hybrid Quantum–HPC architectures and ML-driven network security.",
+  tldr: "AI/ML Engineer and Researcher building AI agents, automation workflows, and ML security systems. Currently at Linkfy, with accepted research in Hybrid Quantum–HPC (Taylor & Francis).",
   email: "mdrobiulhasanmurshedr+office@gmail.com",
 });
