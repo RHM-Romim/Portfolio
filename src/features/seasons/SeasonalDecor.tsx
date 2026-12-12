@@ -1,29 +1,25 @@
 "use client";
 
 import { seasonsConfig } from "@content/seasons";
-import { useTheme } from "@/providers/ThemeProvider";
 import { useSeason } from "./SeasonProvider";
 
 /**
- * Top seasonal SVG motif for each of Bangladesh's 6 seasons, with a smooth top fade scrim
- * so scrolled body text never collides with the header artwork.
+ * Custom minimal fine-line seasonal SVG motifs for Bangladesh's six seasons (ষড়ঋতু).
+ * Designed with architectural restraint: hairline strokes, subtle accent highlights,
+ * and a clean top fade scrim so scrolled typography never clashes.
  */
 export function SeasonalDecor() {
-  const { theme } = useTheme();
   const { season, festival } = useSeason();
-  const isNight = theme === "night";
-
-  const strokeMuted = isNight ? "rgba(255,251,244,0.28)" : "rgba(23,23,23,0.16)";
 
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-20 bg-gradient-to-b from-bg via-bg/85 to-transparent pb-3 select-none"
+      className="pointer-events-none fixed inset-x-0 top-0 z-20 bg-gradient-to-b from-bg via-bg/85 to-transparent pb-4 select-none"
     >
-      {/* Thin festival ribbon when an active Bangladesh national/cultural day matches */}
+      {/* Thin 2px festival accent bar when active */}
       {festival && (
         <div
-          className={`h-[3px] w-full ${
+          className={`h-[2px] w-full ${
             festival === "victory" || festival === "independence"
               ? "bg-gradient-to-r from-[#006a4e] via-[#f42a41] to-[#006a4e]"
               : festival === "boishakh"
@@ -35,151 +31,119 @@ export function SeasonalDecor() {
         />
       )}
 
-      {/* 1. Grishma: Krishnachura flame-tree branch with red blossoms */}
+      {/* 1. Grishma: Minimal sun-arc & delicate geometric solar rays */}
       {season === "grishma" && (
-        <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" className="h-[46px] w-full md:h-[54px]">
+        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
           <path
-            d="M 0 10 Q 320 42 680 18 Q 1060 44 1440 12"
-            stroke={strokeMuted}
-            strokeWidth="1.3"
+            d="M 0 18 Q 720 44 1440 18"
+            stroke="var(--accent)"
+            strokeOpacity="0.22"
+            strokeWidth="1"
           />
-          {[140, 290, 450, 620, 820, 990, 1170, 1320].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${20 + (i % 3) * 8})`}>
-              <circle cx="0" cy="0" r="4.5" fill={isNight ? "#fb923c" : "#dc2626"} opacity={isNight ? 0.85 : 0.72} />
-              <circle cx="6" cy="3" r="3" fill={isNight ? "#fdba74" : "#ea580c"} opacity={isNight ? 0.75 : 0.65} />
-              <circle cx="-5" cy="4" r="2.8" fill={isNight ? "#fed7aa" : "#f97316"} opacity={0.65} />
-            </g>
+          <path
+            d="M 520 26 Q 720 4 920 26"
+            stroke="var(--accent)"
+            strokeOpacity="0.34"
+            strokeWidth="1"
+            strokeDasharray="2 5"
+          />
+          {[360, 720, 1080].map((x) => (
+            <circle key={x} cx={x} cy={x === 720 ? 30 : 25} r="2.2" fill="var(--accent)" fillOpacity="0.45" />
           ))}
         </svg>
       )}
 
-      {/* 2. Barsha: Rain-cloud arc with hanging golden Kadam flowers */}
+      {/* 2. Barsha: Minimal monsoon horizon & concentric water ripple arcs */}
       {season === "barsha" && (
-        <svg viewBox="0 0 1440 62" fill="none" preserveAspectRatio="none" className="h-[46px] w-full md:h-[54px]">
+        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
           <path
-            d="M 0 12 Q 260 44 540 16 Q 820 46 1100 18 Q 1280 38 1440 12"
-            stroke={strokeMuted}
-            strokeWidth="1.2"
+            d="M 0 22 Q 360 36 720 22 T 1440 22"
+            stroke="var(--accent)"
+            strokeOpacity="0.24"
+            strokeWidth="1"
           />
-          {[130, 310, 490, 680, 880, 1060, 1250].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${24 + (i % 2) * 10})`}>
-              <line x1="0" y1="-8" x2="0" y2="3" stroke={strokeMuted} strokeWidth="1" />
-              <circle
-                cx="0"
-                cy="6"
-                r="5.5"
-                fill={isNight ? "#fde047" : "#eab308"}
-                opacity={isNight ? 0.85 : 0.78}
-              />
-              <circle
-                cx="0"
-                cy="6"
-                r="8"
-                stroke={isNight ? "#fef08a" : "#ca8a04"}
-                strokeWidth="0.9"
-                strokeDasharray="1.5 2.5"
-                opacity="0.7"
-              />
+          {[280, 720, 1160].map((x) => (
+            <g key={x} transform={`translate(${x}, 24)`}>
+              <ellipse cx="0" cy="0" rx="18" ry="4" stroke="var(--accent)" strokeOpacity="0.24" strokeWidth="0.9" />
+              <ellipse cx="0" cy="0" rx="8" ry="1.8" stroke="var(--accent)" strokeOpacity="0.4" strokeWidth="0.9" />
             </g>
           ))}
         </svg>
       )}
 
-      {/* 3. Sharat: Soft clouds & swaying Kash Phool plumes */}
+      {/* 3. Sharat: Whisper-thin sweeping wind & kash-grass curves */}
       {season === "sharat" && (
-        <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" className="h-[46px] w-full md:h-[54px]">
+        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
           <path
-            d="M 0 14 Q 360 42 720 16 Q 1080 42 1440 14"
-            stroke={strokeMuted}
-            strokeWidth="1.1"
+            d="M 0 16 C 320 40, 560 8, 900 28 C 1140 42, 1300 18, 1440 20"
+            stroke="var(--accent)"
+            strokeOpacity="0.24"
+            strokeWidth="1"
           />
-          {[150, 340, 560, 790, 1020, 1240].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${20 + (i % 2) * 8})`}>
-              <ellipse
-                cx="0"
-                cy="6"
-                rx="14"
-                ry="4"
-                transform="rotate(-12)"
-                fill={isNight ? "#e0f2fe" : "#bfdbfe"}
-                opacity={isNight ? 0.45 : 0.7}
-              />
-              <ellipse
-                cx="5"
-                cy="8"
-                rx="10"
-                ry="3"
-                transform="rotate(8)"
-                fill={isNight ? "#bae6fd" : "#93c5fd"}
-                opacity={isNight ? 0.35 : 0.55}
-              />
-            </g>
-          ))}
+          <path
+            d="M 180 28 C 460 12, 740 38, 1120 18"
+            stroke="var(--accent)"
+            strokeOpacity="0.14"
+            strokeWidth="0.9"
+          />
         </svg>
       )}
 
-      {/* 4. Hemanta: Golden Nabanna paddy-sheaf garland */}
+      {/* 4. Hemanta: Fine-line golden harvest grain stem along top edge */}
       {season === "hemanta" && (
-        <svg viewBox="0 0 1440 62" fill="none" preserveAspectRatio="none" className="h-[46px] w-full md:h-[54px]">
+        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
           <path
-            d="M 0 10 Q 270 46 540 16 Q 780 48 1020 16 Q 1240 46 1440 12"
-            stroke={isNight ? "rgba(252,211,77,0.34)" : "rgba(161,98,7,0.28)"}
-            strokeWidth="1.3"
+            d="M 0 20 Q 480 38 960 22 Q 1200 14 1440 24"
+            stroke="var(--accent)"
+            strokeOpacity="0.25"
+            strokeWidth="1"
           />
-          {[120, 260, 410, 560, 720, 880, 1040, 1200, 1340].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${20 + (i % 3) * 7})`}>
-              <ellipse cx="-4" cy="4" rx="4.5" ry="2.2" transform="rotate(-25)" fill={isNight ? "#fcd34d" : "#d97706"} opacity={isNight ? 0.82 : 0.72} />
-              <ellipse cx="4" cy="4" rx="4.5" ry="2.2" transform="rotate(25)" fill={isNight ? "#fde68a" : "#b45309"} opacity={isNight ? 0.76 : 0.65} />
-              <ellipse cx="0" cy="8" rx="4" ry="2" transform="rotate(90)" fill={isNight ? "#fbbf24" : "#ca8a04"} opacity="0.7" />
-            </g>
-          ))}
-        </svg>
-      )}
-
-      {/* 5. Sheet: Soft winter fog band + hanging clay khejur-rosh pots */}
-      {season === "sheet" && (
-        <svg viewBox="0 0 1440 62" fill="none" preserveAspectRatio="none" className="h-[46px] w-full md:h-[54px]">
-          <path
-            d="M 0 14 Q 360 38 720 18 Q 1080 38 1440 14"
-            stroke={strokeMuted}
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 0 34 Q 360 18 720 34 Q 1080 50 1440 30"
-            stroke={isNight ? "rgba(203,213,225,0.14)" : "rgba(100,116,139,0.12)"}
-            strokeWidth="8"
-            strokeLinecap="round"
-          />
-          {[220, 540, 900, 1220].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${20 + (i % 2) * 6})`}>
-              <line x1="0" y1="-6" x2="0" y2="2" stroke={strokeMuted} strokeWidth="1" />
-              <ellipse
-                cx="0"
-                cy="7"
-                rx="5.5"
-                ry="4.8"
-                fill={isNight ? "#d97706" : "#b45309"}
-                opacity={isNight ? 0.75 : 0.62}
+          {[220, 480, 740, 1000, 1240].map((x, i) => (
+            <g key={x} transform={`translate(${x}, ${22 + (i % 2) * 5})`}>
+              <path
+                d="M -6 2 Q 0 -3 6 2 Q 0 5 -6 2 Z"
+                stroke="var(--accent)"
+                strokeOpacity="0.42"
+                strokeWidth="0.9"
+                fill="var(--accent)"
+                fillOpacity="0.14"
               />
-              <rect x="-3.5" y="1.5" width="7" height="2" rx="1" fill={isNight ? "#fbbf24" : "#92400e"} opacity="0.8" />
             </g>
           ))}
         </svg>
       )}
 
-      {/* 6. Basanta: Branch with red-orange Shimul & Palash flowers */}
-      {season === "basanta" && (
-        <svg viewBox="0 0 1440 62" fill="none" preserveAspectRatio="none" className="h-[46px] w-full md:h-[54px]">
+      {/* 5. Sheet: Minimal topographic winter mist contour lines */}
+      {season === "sheet" && (
+        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
           <path
-            d="M 0 12 Q 300 44 620 16 Q 980 46 1440 14"
-            stroke={strokeMuted}
-            strokeWidth="1.3"
+            d="M 0 18 Q 360 32 720 18 T 1440 18"
+            stroke="var(--accent)"
+            strokeOpacity="0.22"
+            strokeWidth="1"
           />
-          {[140, 320, 500, 700, 900, 1100, 1300].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${20 + (i % 3) * 7})`}>
-              <circle cx="0" cy="0" r="4" fill={isNight ? "#fda4af" : "#e11d48"} opacity={isNight ? 0.85 : 0.74} />
-              <circle cx="5" cy="3" r="3" fill={isNight ? "#fb7185" : "#f97316"} opacity="0.72" />
-              <circle cx="-4" cy="4" r="2.6" fill={isNight ? "#fecdd3" : "#fb7185"} opacity="0.7" />
+          <path
+            d="M 0 30 Q 360 16 720 30 T 1440 30"
+            stroke="var(--accent)"
+            strokeOpacity="0.13"
+            strokeWidth="1"
+          />
+        </svg>
+      )}
+
+      {/* 6. Basanta: Fine-line botanical stem with minimal geometric buds */}
+      {season === "basanta" && (
+        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
+          <path
+            d="M 0 22 Q 380 38 760 20 Q 1120 6 1440 24"
+            stroke="var(--accent)"
+            strokeOpacity="0.24"
+            strokeWidth="1"
+          />
+          {[260, 580, 920, 1220].map((x, i) => (
+            <g key={x} transform={`translate(${x}, ${21 + (i % 2) * 5})`}>
+              <circle cx="0" cy="0" r="3" stroke="var(--accent)" strokeOpacity="0.48" strokeWidth="0.9" fill="var(--accent)" fillOpacity="0.16" />
+              <circle cx="7" cy="2" r="1.6" fill="var(--accent)" fillOpacity="0.32" />
             </g>
           ))}
         </svg>

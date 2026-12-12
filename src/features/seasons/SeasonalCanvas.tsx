@@ -52,18 +52,18 @@ export function SeasonalCanvas() {
 
     const makeParticles = (s: SeasonId): Particle[] => {
       const mobile = width < 768;
-      const base = s === "barsha" ? (mobile ? 26 : 46) : mobile ? 18 : 36;
+      const base = s === "barsha" ? (mobile ? 18 : 32) : mobile ? 12 : 24;
       return Array.from({ length: base }, () => {
         if (s === "barsha") {
           return {
             x: Math.random() * (width + 120),
             y: Math.random() * height,
-            size: 10 + Math.random() * 10,
-            vx: -1.1 - Math.random() * 0.6,
-            vy: 5.5 + Math.random() * 3.5,
+            size: 8 + Math.random() * 8,
+            vx: -0.9 - Math.random() * 0.5,
+            vy: 4.5 + Math.random() * 2.8,
             rot: 0,
             vrot: 0,
-            alpha: 0.22 + Math.random() * 0.28,
+            alpha: 0.14 + Math.random() * 0.2,
             phase: Math.random() * Math.PI * 2,
             variant: 0,
           };
@@ -73,20 +73,20 @@ export function SeasonalCanvas() {
           y: Math.random() * height,
           size:
             s === "sheet"
-              ? 2 + Math.random() * 3.5
+              ? 1.5 + Math.random() * 2.5
               : s === "sharat"
-                ? 2.2 + Math.random() * 2.5
-                : 3 + Math.random() * 3.5,
-          vx: (Math.random() - 0.5) * 0.35,
+                ? 1.6 + Math.random() * 2
+                : 2.2 + Math.random() * 2.4,
+          vx: (Math.random() - 0.5) * 0.28,
           vy:
             s === "sheet"
-              ? 0.16 + Math.random() * 0.26
+              ? 0.14 + Math.random() * 0.22
               : s === "sharat"
-                ? 0.22 + Math.random() * 0.35
-                : 0.36 + Math.random() * 0.55,
+                ? 0.18 + Math.random() * 0.28
+                : 0.28 + Math.random() * 0.42,
           rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.025,
-          alpha: 0.28 + Math.random() * 0.42,
+          vrot: (Math.random() - 0.5) * 0.02,
+          alpha: 0.18 + Math.random() * 0.28,
           phase: Math.random() * Math.PI * 2,
           variant: Math.random() > 0.5 ? 1 : 0,
         };

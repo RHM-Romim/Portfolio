@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { seasonsConfig, type FestivalId, type SeasonId, type SeasonMeta } from "@content/seasons";
 import { getActiveFestival, getSeasonFromDate, isSeasonId } from "./calendar";
 
@@ -9,6 +9,7 @@ type SeasonContextValue = {
   festival: FestivalId | null;
   meta: SeasonMeta;
   respectful: boolean;
+  setSeason: (next: SeasonId) => void;
 };
 
 const defaultSeason: SeasonId =
@@ -19,6 +20,7 @@ const SeasonContext = createContext<SeasonContextValue>({
   festival: null,
   meta: seasonsConfig.seasons[defaultSeason],
   respectful: false,
+  setSeason: () => {},
 });
 
 const validFestivals: readonly FestivalId[] = [
@@ -30,8 +32,13 @@ const validFestivals: readonly FestivalId[] = [
 ];
 
 export function SeasonProvider({ children }: { children: React.ReactNode }) {
-  const [season, setSeason] = useState<SeasonId>(defaultSeason);
+  const [season, setSeasonState] = useState<SeasonId>(defaultSeason);
   const [festival, setFestival] = useState<FestivalId | null>(null);
+
+  const setSeason = useCallback((next: SeasonId) => {
+    setSeasonState(next);
+    document.documentElement.dataset.season = next;
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -44,7 +51,7 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
         ? seasonsConfig.mode
         : detected;
 
-    setSeason(resolvedSeason);
+    setSeasonState(resolvedSeason);
     document.documentElement.dataset.season = resolvedSeason;
 
     if (seasonsConfig.festivalsEnabled) {
@@ -66,7 +73,7 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
   const respectful = Boolean(festival && seasonsConfig.festivals[festival].respectful);
 
   return (
-    <SeasonContext.Provider value={{ season, festival, meta, respectful }}>
+    <SeasonContext.Provider value={{ season, festival, meta, respectful, setSeason }}>
       {children}
     </SeasonContext.Provider>
   );
