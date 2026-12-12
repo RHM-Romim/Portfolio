@@ -1,21 +1,21 @@
-/* Design tokens: edit these to re-brand the whole site. */
+/* Core luxury editorial fallback tokens. */
 :root,
 [data-theme="day"] {
-  --bg: #ffffff;
-  --fg: #0a0a0a;
-  --muted: #404040;
-  --subtle: #6b7280;
-  --line: #d4d4d4;
-  --accent: #1e3a8a;
-  --surface: rgb(30 58 138 / 0.055);
+  --bg: #faf7f2;
+  --fg: #17140e;
+  --muted: #4f4739;
+  --subtle: #756b59;
+  --line: #e4ddd0;
+  --accent: #8a5612;
+  --surface: rgb(138 86 18 / 0.055);
 }
 
 [data-theme="night"] {
-  --bg: #172554;
-  --fg: #fffbf4;
-  --muted: rgb(255 251 244 / 0.86);
-  --subtle: rgb(255 251 244 / 0.72);
-  --line: rgb(255 251 244 / 0.34);
-  --accent: #fffbf4;
-  --surface: rgb(255 251 244 / 0.08);
+  --bg: #110e09;
+  --fg: #f7f2e8;
+  --muted: #d2c7b4;
+  --subtle: #9e927e;
+  --line: rgb(232 197 123 / 0.18);
+  --accent: #e8c57b;
+  --surface: rgb(232 197 123 / 0.075);
 }
