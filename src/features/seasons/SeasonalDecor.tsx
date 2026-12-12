@@ -186,8 +186,8 @@ export function SeasonalDecor() {
       )}
 
       {festival && (
-        <div className="mx-auto mt-0.5 text-center">
-          <span className="font-notes text-[13px] text-subtle">
+        <div className="mx-auto -mt-1 flex justify-center">
+          <span className="rounded-full bg-bg/90 px-2.5 py-0.5 font-notes text-[13px] text-subtle shadow-xs backdrop-blur-xs">
             {seasonsConfig.festivals[festival].label}
           </span>
         </div>
