@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-notes: var(--font-hand), cursive;
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
@@ -14,27 +14,25 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-surface: var(--surface);
-  --color-card: var(--card);
 }
 
 html {
   background: var(--bg);
   color: var(--fg);
-  font-size: 15px;
-  scroll-behavior: smooth;
+  font-size: 14px;
   transition:
-    background-color 250ms ease,
-    color 250ms ease;
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.65;
+  line-height: 1.625;
   -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
   transition:
-    background-color 250ms ease,
-    color 250ms ease;
+    background-color 300ms ease,
+    color 300ms ease;
 }
 
 ::selection {
@@ -43,9 +41,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

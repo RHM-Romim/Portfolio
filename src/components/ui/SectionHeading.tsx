@@ -1,6 +1,7 @@
 "use client";
 
 import { Book, Briefcase, Cube, Flash, Laptop, Trophy } from "jiggicons-react";
+import { HandNote } from "./HandNote";
 
 export type SectionIcon = "briefcase" | "flash" | "cube" | "book" | "trophy" | "laptop";
 
@@ -22,11 +23,16 @@ export function SectionHeading({
 }) {
   const Icon = icon ? iconMap[icon] : null;
   return (
-    <h2 className="mb-4 flex items-center gap-2 font-mono text-[11.5px] font-medium tracking-[0.14em] text-subtle uppercase">
+    <h2 className="mb-2.5 flex items-center gap-1.5">
       {Icon && (
-        <Icon variant="duotone" size={14} animate="hover" className="shrink-0 text-accent" />
+        <Icon
+          variant="duotone"
+          size={15}
+          animate="hover"
+          className="shrink-0 text-subtle transition-colors hover:text-accent"
+        />
       )}
-      <span>{children}</span>
+      <HandNote className="text-[16px] leading-none">{children}</HandNote>
     </h2>
   );
 }

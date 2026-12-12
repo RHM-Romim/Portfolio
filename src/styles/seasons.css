@@ -1,182 +1,154 @@
-/* Six Seasons of Bangladesh (ষড়ঋতু) — Editorial, WCAG AA-verified Day & Night palettes. */
+/* Six Seasons of Bangladesh (ষড়ঋতু) — 12 WCAG AA verified palettes (Day & Night). */
 
-/* 1. Grishma (গ্রীষ্ম — Summer / Warm Terracotta) */
+/* 1. Grishma (গ্রীষ্ম — Summer / Krishnachura) */
 [data-season="grishma"][data-theme="day"],
 [data-season="grishma"]:not([data-theme]) {
-  --bg: #fcfaf8;
-  --card: #ffffff;
-  --fg: #18120e;
-  --muted: #4a3a30;
-  --subtle: #6e594c;
-  --line: #eae0d8;
+  --bg: #fff8f1;
+  --fg: #1c120c;
+  --muted: #573c2c;
+  --subtle: #785540;
+  --line: #e7cfc0;
   --accent: #b4370b;
-  --surface: rgb(180 55 11 / 0.055);
-  --glow: rgb(234 88 12 / 0.09);
+  --surface: rgb(180 55 11 / 0.06);
 }
 
 [data-season="grishma"][data-theme="night"] {
-  --bg: #110b08;
-  --card: #19110d;
-  --fg: #faf5f0;
-  --muted: #dfd0c4;
-  --subtle: #b59f8f;
-  --line: rgb(253 186 116 / 0.14);
-  --accent: #fb923c;
-  --surface: rgb(251 146 60 / 0.09);
-  --glow: rgb(251 146 60 / 0.12);
+  --bg: #231107;
+  --fg: #fff7ed;
+  --muted: #eed5c1;
+  --subtle: #d4b094;
+  --line: rgb(253 186 116 / 0.32);
+  --accent: #fdba74;
+  --surface: rgb(253 186 116 / 0.09);
 }
 
-/* 2. Barsha (বর্ষা — Monsoon / Deep Slate Teal) */
+/* 2. Barsha (বর্ষা — Monsoon / Kadam & Rain) */
 [data-season="barsha"][data-theme="day"],
 [data-season="barsha"]:not([data-theme]) {
-  --bg: #f7fafb;
-  --card: #ffffff;
-  --fg: #0c171a;
-  --muted: #334a52;
-  --subtle: #506972;
-  --line: #dbe6e9;
-  --accent: #0e6270;
-  --surface: rgb(14 98 112 / 0.055);
-  --glow: rgb(14 116 144 / 0.09);
+  --bg: #f2f7f8;
+  --fg: #0c1f24;
+  --muted: #315058;
+  --subtle: #4a6a73;
+  --line: #c7dce0;
+  --accent: #0e5e6a;
+  --surface: rgb(14 94 106 / 0.06);
 }
 
 [data-season="barsha"][data-theme="night"] {
-  --bg: #071014;
-  --card: #0d1920;
+  --bg: #0a1d24;
   --fg: #f0f9ff;
-  --muted: #c6dce6;
-  --subtle: #90b2c2;
-  --line: rgb(125 211 252 / 0.14);
-  --accent: #38bdf8;
-  --surface: rgb(56 189 248 / 0.09);
-  --glow: rgb(56 189 248 / 0.12);
+  --muted: #c6e2ec;
+  --subtle: #99c2d1;
+  --line: rgb(125 211 252 / 0.3);
+  --accent: #7dd3fc;
+  --surface: rgb(125 211 252 / 0.09);
 }
 
-/* 3. Sharat (শরৎ — Autumn / Crisp Cobalt) */
+/* 3. Sharat (শরৎ — Autumn / Kash Phool & Clear Sky) */
 [data-season="sharat"][data-theme="day"],
 [data-season="sharat"]:not([data-theme]) {
-  --bg: #f8faff;
-  --card: #ffffff;
-  --fg: #0d1526;
-  --muted: #374663;
-  --subtle: #546585;
-  --line: #dfe6f2;
+  --bg: #f6faff;
+  --fg: #0e1a2b;
+  --muted: #374b66;
+  --subtle: #506685;
+  --line: #ccd9ec;
   --accent: #1d4ed8;
-  --surface: rgb(29 78 216 / 0.055);
-  --glow: rgb(37 99 235 / 0.09);
+  --surface: rgb(29 78 216 / 0.06);
 }
 
 [data-season="sharat"][data-theme="night"] {
-  --bg: #080d1a;
-  --card: #0f1629;
+  --bg: #0e1d3a;
   --fg: #f8fafc;
-  --muted: #cbd5e1;
-  --subtle: #94a3b8;
-  --line: rgb(147 197 253 / 0.14);
-  --accent: #60a5fa;
-  --surface: rgb(96 165 250 / 0.09);
-  --glow: rgb(96 165 250 / 0.13);
+  --muted: #cbddf5;
+  --subtle: #a3c0e8;
+  --line: rgb(186 230 253 / 0.32);
+  --accent: #bae6fd;
+  --surface: rgb(186 230 253 / 0.09);
 }
 
-/* 4. Hemanta (হেমন্ত — Late Autumn / Refined Amber Gold) */
+/* 4. Hemanta (হেমন্ত — Late Autumn / Nabanna Harvest) */
 [data-season="hemanta"][data-theme="day"],
 [data-season="hemanta"]:not([data-theme]) {
-  --bg: #fcfbf8;
-  --card: #ffffff;
-  --fg: #14120d;
-  --muted: #474031;
-  --subtle: #6b614e;
-  --line: #e8e2d5;
+  --bg: #fffbf2;
+  --fg: #1f1708;
+  --muted: #57441f;
+  --subtle: #755e31;
+  --line: #e6d8b8;
   --accent: #92400e;
-  --surface: rgb(146 64 14 / 0.055);
-  --glow: rgb(217 119 6 / 0.085);
+  --surface: rgb(146 64 14 / 0.06);
 }
 
 [data-season="hemanta"][data-theme="night"] {
-  --bg: #0d0b08;
-  --card: #15120d;
-  --fg: #faf8f2;
-  --muted: #dbd3c3;
-  --subtle: #a89d8a;
-  --line: rgb(252 211 77 / 0.14);
-  --accent: #fbbf24;
-  --surface: rgb(251 191 36 / 0.085);
-  --glow: rgb(251 191 36 / 0.11);
+  --bg: #1c1406;
+  --fg: #fffbeb;
+  --muted: #efe0bc;
+  --subtle: #d4be8e;
+  --line: rgb(252 211 77 / 0.32);
+  --accent: #fcd34d;
+  --surface: rgb(252 211 77 / 0.09);
 }
 
-/* 5. Sheet (শীত — Winter / Crisp Obsidian Slate) */
+/* 5. Sheet (শীত — Winter / Fog & Khejur Rosh) */
 [data-season="sheet"][data-theme="day"],
 [data-season="sheet"]:not([data-theme]) {
-  --bg: #f8fafc;
-  --card: #ffffff;
+  --bg: #f5f7fa;
   --fg: #0f172a;
-  --muted: #334155;
-  --subtle: #56657a;
-  --line: #e2e8f0;
+  --muted: #3b495e;
+  --subtle: #55657d;
+  --line: #cbd5e1;
   --accent: #1e3a5f;
-  --surface: rgb(30 58 95 / 0.055);
-  --glow: rgb(51 65 85 / 0.08);
+  --surface: rgb(30 58 95 / 0.06);
 }
 
 [data-season="sheet"][data-theme="night"] {
-  --bg: #090d14;
-  --card: #101722;
+  --bg: #0e1626;
   --fg: #f8fafc;
   --muted: #cbd5e1;
-  --subtle: #94a3b8;
-  --line: rgb(203 213 225 / 0.13);
-  --accent: #93c5fd;
-  --surface: rgb(147 197 253 / 0.085);
-  --glow: rgb(147 197 253 / 0.11);
+  --subtle: #a3b3c7;
+  --line: rgb(203 213 225 / 0.3);
+  --accent: #e2e8f0;
+  --surface: rgb(203 213 225 / 0.09);
 }
 
-/* 6. Basanta (বসন্ত — Spring / Editorial Crimson) */
+/* 6. Basanta (বসন্ত — Spring / Shimul & Palash) */
 [data-season="basanta"][data-theme="day"],
 [data-season="basanta"]:not([data-theme]) {
-  --bg: #fcf9fa;
-  --card: #ffffff;
-  --fg: #1a0f12;
-  --muted: #4f343c;
-  --subtle: #73505a;
-  --line: #ecdfe2;
+  --bg: #fff6f5;
+  --fg: #240d12;
+  --muted: #612e39;
+  --subtle: #7f4452;
+  --line: #ebcbce;
   --accent: #be123c;
-  --surface: rgb(190 18 60 / 0.055);
-  --glow: rgb(225 29 72 / 0.085);
+  --surface: rgb(190 18 60 / 0.06);
 }
 
 [data-season="basanta"][data-theme="night"] {
-  --bg: #12090c;
-  --card: #1b0f13;
-  --fg: #fff5f6;
-  --muted: #e5ccd2;
-  --subtle: #b8949e;
-  --line: rgb(253 164 175 / 0.14);
-  --accent: #fb7185;
-  --surface: rgb(251 113 133 / 0.09);
-  --glow: rgb(251 113 133 / 0.12);
+  --bg: #22090f;
+  --fg: #fff1f2;
+  --muted: #f5ccd4;
+  --subtle: #de9fab;
+  --line: rgb(253 164 175 / 0.32);
+  --accent: #fda4af;
+  --surface: rgb(253 164 175 / 0.09);
 }
 
-/* Ekushey February (Feb 21) — respectful monochrome */
+/* Ekushey February (Feb 21) — respectful monochrome tone */
 [data-festival="ekushey"][data-theme="day"] {
   --bg: #fafafa;
-  --card: #ffffff;
   --fg: #111111;
   --muted: #404040;
   --subtle: #666666;
-  --line: #e4e4e7;
+  --line: #d4d4d4;
   --accent: #171717;
-  --surface: rgb(0 0 0 / 0.045);
-  --glow: rgb(0 0 0 / 0.03);
+  --surface: rgb(0 0 0 / 0.05);
 }
 
 [data-festival="ekushey"][data-theme="night"] {
-  --bg: #0a0a0a;
-  --card: #121212;
+  --bg: #111111;
   --fg: #f5f5f5;
   --muted: #d4d4d4;
   --subtle: #a3a3a3;
-  --line: rgb(255 255 255 / 0.12);
+  --line: rgb(255 255 255 / 0.25);
   --accent: #f5f5f5;
-  --surface: rgb(255 255 255 / 0.06);
-  --glow: rgb(255 255 255 / 0.04);
+  --surface: rgb(255 255 255 / 0.07);
 }

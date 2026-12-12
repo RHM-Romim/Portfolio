@@ -1,25 +1,21 @@
-/* Core editorial design tokens (fallback before seasonal script runs). */
+/* Design tokens: edit these to re-brand the whole site. */
 :root,
 [data-theme="day"] {
-  --bg: #fafafa;
-  --card: #ffffff;
-  --fg: #09090b;
-  --muted: #3f3f46;
-  --subtle: #71717a;
-  --line: #e4e4e7;
-  --accent: #18181b;
-  --surface: rgb(24 24 27 / 0.045);
-  --glow: rgb(146 64 14 / 0.08);
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #404040;
+  --subtle: #6b7280;
+  --line: #d4d4d4;
+  --accent: #1e3a8a;
+  --surface: rgb(30 58 138 / 0.055);
 }
 
 [data-theme="night"] {
-  --bg: #09090b;
-  --card: #111114;
-  --fg: #fafafa;
-  --muted: #d4d4d8;
-  --subtle: #a1a1aa;
-  --line: rgb(255 255 255 / 0.11);
-  --accent: #f4f4f5;
-  --surface: rgb(255 255 255 / 0.05);
-  --glow: rgb(252 211 77 / 0.09);
+  --bg: #172554;
+  --fg: #fffbf4;
+  --muted: rgb(255 251 244 / 0.86);
+  --subtle: rgb(255 251 244 / 0.72);
+  --line: rgb(255 251 244 / 0.34);
+  --accent: #fffbf4;
+  --surface: rgb(255 251 244 / 0.08);
 }
