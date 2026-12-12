@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useSeason } from "@/features/seasons/SeasonProvider";
 
 function RollingChar({ char }: { char: string }) {
   const reduced = useReducedMotion();
@@ -41,6 +42,8 @@ export function LiveClock({
 }) {
   const [time, setTime] = useState("");
   const [showNote, setShowNote] = useState(false);
+  const { meta } = useSeason();
+  const displayNote = meta.note || note;
 
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-US", {
@@ -69,17 +72,17 @@ export function LiveClock({
     </span>
   );
 
-  if (!note) return clockEl;
+  if (!displayNote) return clockEl;
 
   return (
     <button
       type="button"
       onClick={() => setShowNote((v) => !v)}
-      title="Click for a note"
+      title="Click for seasonal note"
       className="inline-flex cursor-pointer items-center text-right transition-colors hover:text-accent"
     >
       {showNote ? (
-        <span className="font-notes text-[15px] leading-none text-accent">{note}</span>
+        <span className="font-notes text-[15px] leading-none text-accent">{displayNote}</span>
       ) : (
         clockEl
       )}

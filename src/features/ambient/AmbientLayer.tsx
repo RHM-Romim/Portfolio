@@ -1,17 +1,17 @@
 "use client";
 
-import { AmbientCanvas } from "./AmbientCanvas";
+import { SeasonalCanvas } from "@/features/seasons/SeasonalCanvas";
+import { SeasonalDecor } from "@/features/seasons/SeasonalDecor";
 import { PullCordToggle } from "./PullCordToggle";
-import { StringLights } from "./StringLights";
 
-/** Modular bidyut.cc-inspired ambient overlay layer. Controlled by `site.ambientEffects`. */
+/** Modular Bangladesh seasonal ambient overlay layer. Controlled by `site.ambientEffects`. */
 export function AmbientLayer({ enabled }: { enabled: boolean }) {
   if (!enabled) return null;
 
   return (
     <>
-      <AmbientCanvas />
-      <StringLights />
+      <SeasonalCanvas />
+      <SeasonalDecor />
       <PullCordToggle />
     </>
   );

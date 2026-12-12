@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/seasons.css";
 
 @custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
 
@@ -27,8 +28,8 @@ body {
   -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
   transition:
-    background-color 300ms,
-    color 300ms;
+    background-color 600ms ease,
+    color 600ms ease;
 }
 
 ::selection {

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Caveat } from "next/font/google";
 import { site } from "@content";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { SeasonProvider } from "@/features/seasons/SeasonProvider";
+import { SeasonScript } from "@/features/seasons/SeasonScript";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -18,9 +20,20 @@ export const viewport: Viewport = { themeColor: site.themeColor };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="day" className={`${geist.variable} ${hand.variable}`}>
+    <html
+      lang="en"
+      data-theme="day"
+      data-season="hemanta"
+      suppressHydrationWarning
+      className={`${geist.variable} ${hand.variable}`}
+    >
+      <head>
+        <SeasonScript />
+      </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <SeasonProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </SeasonProvider>
       </body>
     </html>
   );

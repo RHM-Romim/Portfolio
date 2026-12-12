@@ -6,4 +6,5 @@ export { featuredProject, moreProjects } from "./projects";
 export { publications } from "./publications";
 export { research } from "./research";
 export { skills } from "./skills";
+export { seasonsConfig } from "./seasons";
 export { site } from "./site";

@@ -2,17 +2,28 @@
 
 import { useRef } from "react";
 import { motion } from "motion/react";
-import { Lightbulb, WeatherMoon } from "jiggicons-react";
+import { Drop, Leaf, Lightbulb, Star, WeatherMoon } from "jiggicons-react";
 import { useTheme } from "@/providers/ThemeProvider";
+import { useSeason } from "@/features/seasons/SeasonProvider";
 
 /**
- * Pullable / clickable hanging theme ornament (bidyut.cc "pull for eve" style).
- * Drag down or click to switch between Day and Night mode.
+ * Pullable / clickable hanging seasonal ornament.
+ * Drag down or click to switch between Day and Night mode for the current Bangladesh season.
  */
 export function PullCordToggle() {
   const { theme, toggle } = useTheme();
+  const { season } = useSeason();
   const isNight = theme === "night";
   const draggedRef = useRef(false);
+
+  const renderIcon = () => {
+    if (isNight) return <Lightbulb variant="duotone" size={18} animate="hover" />;
+    if (season === "barsha") return <Drop variant="duotone" size={18} animate="hover" />;
+    if (season === "hemanta" || season === "basanta")
+      return <Leaf variant="duotone" size={18} animate="hover" />;
+    if (season === "grishma") return <Star variant="duotone" size={18} animate="hover" />;
+    return <WeatherMoon variant="duotone" size={18} animate="hover" />;
+  };
 
   return (
     <div className="absolute top-0 right-4 z-30 flex items-start gap-1.5 select-none md:fixed md:right-10">
@@ -55,9 +66,7 @@ export function PullCordToggle() {
           draggedRef.current = true;
         }}
         onDragEnd={(_, info) => {
-          if (info.offset.y > 18) {
-            toggle();
-          }
+          if (info.offset.y > 18) toggle();
           setTimeout(() => {
             draggedRef.current = false;
           }, 80);
@@ -70,21 +79,9 @@ export function PullCordToggle() {
         aria-label={isNight ? "Switch to day mode" : "Switch to night mode"}
         className="group flex cursor-grab flex-col items-center active:cursor-grabbing focus-visible:outline-none"
       >
-        {/* Cord */}
         <span className="h-11 w-[1.5px] bg-line transition-colors group-hover:bg-accent" />
-        {/* Glossy ornament orb */}
-        <span
-          className={`flex size-9 items-center justify-center rounded-full border transition-all duration-300 ${
-            isNight
-              ? "border-amber-200/50 bg-gradient-to-b from-amber-300 to-amber-500 text-indigo-950 shadow-[0_0_18px_rgba(251,191,36,0.45),inset_0_1px_1px_rgba(255,255,255,0.65)]"
-              : "border-indigo-900/20 bg-gradient-to-b from-indigo-800 to-indigo-950 text-[#fffbf4] shadow-[0_4px_12px_rgba(30,58,138,0.28),inset_0_1px_1px_rgba(255,255,255,0.35)]"
-          }`}
-        >
-          {isNight ? (
-            <Lightbulb variant="duotone" size={18} animate="hover" />
-          ) : (
-            <WeatherMoon variant="duotone" size={18} animate="hover" />
-          )}
+        <span className="flex size-9 items-center justify-center rounded-full border border-line/60 bg-accent text-bg shadow-[0_4px_14px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.35)] transition-colors duration-500">
+          {renderIcon()}
         </span>
       </motion.button>
     </div>
