@@ -218,11 +218,11 @@ export function PullCordToggle() {
           title={isNight ? "Pull or click for morning" : "Pull or click for evening"}
           className="group relative -mt-1 flex touch-none cursor-grab flex-col items-center active:cursor-grabbing focus-visible:outline-none"
         >
-          {/* Ambient radial halo behind ornament in night mode */}
+          {/* Ambient radial halo behind ornament in night mode (sized to stay inside mobile viewport) */}
           {isNight && (
             <span
               aria-hidden
-              className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 blur-xl transition-opacity duration-500 group-hover:opacity-80"
+              className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-lg transition-opacity duration-500 group-hover:opacity-85"
               style={{
                 background:
                   "radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 70%)",
