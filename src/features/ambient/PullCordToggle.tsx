@@ -141,8 +141,8 @@ export function PullCordToggle() {
 
   return (
     <div className="absolute top-0 right-5 z-30 flex items-start gap-2 select-none md:fixed md:right-12">
-      {/* Handwritten annotation + curved arrow (matching reference) */}
-      <div className="pointer-events-none mt-[46px] hidden items-center gap-1.5 sm:flex">
+      {/* Handwritten annotation + curved arrow (only on >=1024px where margins stay clear) */}
+      <div className="pointer-events-none mt-[46px] hidden items-center gap-1.5 lg:flex">
         <span className="font-notes text-[16px] leading-none text-subtle">
           {isNight ? "pull for morning" : "pull for evening"}
         </span>

@@ -218,7 +218,7 @@ export function SeasonalDecor() {
         <svg
           viewBox="0 0 1440 86"
           fill="none"
-          preserveAspectRatio="xMidYMin slice"
+          preserveAspectRatio="xMinYMin slice"
           className="h-[78px] w-full"
         >
           <defs>
@@ -267,7 +267,7 @@ export function SeasonalDecor() {
         <svg
           viewBox="0 0 1440 86"
           fill="none"
-          preserveAspectRatio="xMidYMin slice"
+          preserveAspectRatio="xMinYMin slice"
           className="h-[78px] w-full"
         >
           {/* Left swaying Kash Phool plume silhouettes */}
@@ -319,7 +319,7 @@ export function SeasonalDecor() {
         <svg
           viewBox="0 0 1440 86"
           fill="none"
-          preserveAspectRatio="xMidYMin slice"
+          preserveAspectRatio="xMinYMin slice"
           className="h-[78px] w-full"
         >
           {/* Left arching golden rice stalk */}
@@ -406,7 +406,7 @@ export function SeasonalDecor() {
         <svg
           viewBox="0 0 1440 88"
           fill="none"
-          preserveAspectRatio="xMidYMin slice"
+          preserveAspectRatio="xMinYMin slice"
           className="h-[80px] w-full"
         >
           <g className="botanical-sway">

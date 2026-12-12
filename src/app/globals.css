@@ -20,6 +20,7 @@ html {
   background: var(--bg);
   color: var(--fg);
   font-size: 14px;
+  overflow-x: clip;
 }
 
 body {
@@ -27,6 +28,7 @@ body {
   line-height: 1.625;
   -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
+  overflow-x: clip;
 }
 
 /* Smooth GPU-composited radial Day/Night View Transition (desktop, tablet, mobile) */
