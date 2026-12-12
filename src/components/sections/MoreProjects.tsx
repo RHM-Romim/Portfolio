@@ -9,11 +9,18 @@ export function MoreProjects({ projects }: { projects: Project[] }) {
       <SectionHeading>More I&apos;ve built</SectionHeading>
       <ul className="space-y-4">
         {projects.map((p) => (
-          <li key={p.url} className="space-y-1">
-            <span className="flex items-center gap-2">
-              <AppBadge {...p.badge} />
-              <ExternalLink href={p.url}>{p.displayUrl ?? p.url}</ExternalLink>
-            </span>
+          <li key={p.name} className="space-y-1">
+            <div className="flex items-start justify-between gap-4">
+              <span className="flex items-center gap-2">
+                <AppBadge {...p.badge} />
+                {p.url ? (
+                  <ExternalLink href={p.url}>{p.displayUrl ?? p.name}</ExternalLink>
+                ) : (
+                  <span className="font-medium">{p.name}</span>
+                )}
+              </span>
+              {p.period && <span className="shrink-0 text-subtle">{p.period}</span>}
+            </div>
             <p className="text-muted">{p.description}</p>
           </li>
         ))}

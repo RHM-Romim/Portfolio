@@ -12,6 +12,9 @@ You only need to edit files in [`content/`](./content):
 | `socials.ts` | social links and hover tooltips |
 | `experience.ts` | work history |
 | `projects.ts` | featured project and other projects |
+| `publications.ts` | research papers and book chapters |
+| `education.ts` | degrees and academic details |
+| `skills.ts` | technical skill groups |
 | `site.ts` | SEO title, description, URL |
 
 Content is validated with Zod (`content/schema.ts`), so typos fail at build time.

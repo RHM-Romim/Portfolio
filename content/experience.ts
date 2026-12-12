@@ -1,8 +1,17 @@
 import { experienceSchema } from "./schema";
 import { z } from "zod";
 
-// ✏️ Newest first.
+// Newest first.
 export const experience = z.array(experienceSchema).parse([
-  { company: "Company One", role: "Senior Engineer", start: "04/24", end: "Present" },
-  { company: "Company Two", role: "Software Engineer", start: "01/22", end: "03/24" },
+  {
+    company: "Linkfy",
+    role: "Technical Product Specialist",
+    start: "08/26",
+    end: "Present",
+    highlights: [
+      "Develop and explore AI agents and workflow automation solutions.",
+      "Implement AI-powered workflows to streamline business processes and repetitive tasks.",
+      "Create technical content and communicate product features, solutions, and emerging technologies.",
+    ],
+  },
 ]);

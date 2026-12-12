@@ -29,16 +29,39 @@ export const experienceSchema = z.object({
   role: z.string(),
   start: z.string(),
   end: z.string(),
+  highlights: z.array(z.string()).default([]),
+});
+
+export const educationSchema = z.object({
+  institution: z.string(),
+  degree: z.string(),
+  detail: z.string().optional(),
+  start: z.string(),
+  end: z.string(),
 });
 
 export const projectSchema = z.object({
   name: z.string(),
-  url: z.string().url(),
+  url: z.string().url().optional(),
   displayUrl: z.string().optional(),
   period: z.string().optional(),
   description: z.string(),
   highlights: z.array(z.string()).default([]),
   badge,
+});
+
+export const publicationSchema = z.object({
+  title: z.string(),
+  authors: z.string(),
+  venue: z.string(),
+  year: z.string(),
+  status: z.string().optional(),
+  url: z.string().url().optional(),
+});
+
+export const skillGroupSchema = z.object({
+  category: z.string(),
+  items: z.array(z.string()),
 });
 
 export const siteSchema = z.object({
@@ -51,6 +74,9 @@ export const siteSchema = z.object({
 export type Profile = z.infer<typeof profileSchema>;
 export type Social = z.infer<typeof socialSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
+export type Education = z.infer<typeof educationSchema>;
 export type Project = z.infer<typeof projectSchema>;
+export type Publication = z.infer<typeof publicationSchema>;
+export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type Site = z.infer<typeof siteSchema>;
 export type BadgeColor = (typeof badgeColors)[number];

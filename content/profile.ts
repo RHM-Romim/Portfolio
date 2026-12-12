@@ -1,12 +1,12 @@
 import { profileSchema } from "./schema";
 
-// ✏️ Edit your personal details here.
+// Edit your personal details here.
 export const profile = profileSchema.parse({
-  name: "Your Name",
-  firstName: "Your",
-  role: "Software Engineer & Designer",
-  location: "Dhaka, BD",
+  name: "MD Robiul Hasan Murshed Romim",
+  firstName: "Romim",
+  role: "AI Automation & ML Engineer",
+  location: "Rajshahi, BD",
   timeZone: "Asia/Dhaka",
-  tldr: "tl;dr: Write one or two sentences about your experience and what you build.",
-  email: "you@example.com",
+  tldr: "tl;dr: Computer Science graduate with a strong foundation in AI, Machine Learning, Generative AI, and workflow automation. Currently building AI agents and automation workflows at Linkfy, focused on practical, scalable, and intelligent solutions.",
+  email: "mdrobiulhasanmurshedr+office@gmail.com",
 });
