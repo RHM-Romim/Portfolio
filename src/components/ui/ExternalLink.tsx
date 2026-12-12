@@ -9,9 +9,12 @@ type Props = {
 };
 
 export function ExternalLink({ href, external = true, tooltip, className, children }: Props) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const resolvedHref = href.startsWith("/") && basePath ? `${basePath}${href}` : href;
+
   return (
     <a
-      href={href}
+      href={resolvedHref}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
         "group relative underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-visible:text-accent",
