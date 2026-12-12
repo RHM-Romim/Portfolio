@@ -11,26 +11,26 @@ type Particle = {
   size: number;
   vx: number;
   vy: number;
+  ivx: number; // interactive impulse x
+  ivy: number; // interactive impulse y
   rot: number;
   vrot: number;
   tumble: number;
   vtumble: number;
   alpha: number;
   phase: number;
-  depth: number; // 0.55 (far) to 1.0 (near)
+  depth: number;
   variant: number;
+  life?: number; // optional finite life for click-burst particles
 };
 
 type Ripple = { x: number; y: number; r: number; maxR: number; alpha: number };
 
 /**
- * Art-directed atmospheric particle overlay for Bangladesh's six seasons (ষড়ঋতু):
- * - barsha (Monsoon): layered tapered diagonal rain streaks + splash/click water ripples
- * - sheet (Winter): branched 6-arm dendritic snow crystals + soft bokeh snowballs
- * - grishma (Summer): warm sunlit bokeh light orbs drifting gently upward
- * - sharat (Autumn): soft feathery kash-phool / cloud-cotton wisps gliding on the breeze
- * - hemanta (Late Autumn): graceful veined golden harvest leaves tumbling slowly
- * - basanta (Spring): soft-shaded curved shimul/palash petals + occasional 5-petal blossoms
+ * Interactive atmospheric particle overlay for Bangladesh's six seasons (ষড়ঋতু):
+ * - Cursor wind & proximity physics: moving your mouse swirls snow/petals/leaves,
+ *   parts summer sun-bokeh, and deflects monsoon rain around an invisible umbrella.
+ * - Click interaction: spawns subtle season-matched bursts / water ripples at cursor.
  */
 export function SeasonalCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -63,6 +63,140 @@ export function SeasonalCanvas() {
     };
     resizeCanvas();
 
+    const createOne = (s: SeasonId, x?: number, y?: number, burst = false): Particle => {
+      const depth = 0.58 + Math.random() * 0.42;
+      const px = x ?? Math.random() * width;
+      const py = y ?? Math.random() * height;
+      const angle = Math.random() * Math.PI * 2;
+      const burstSpeed = burst ? 1.4 + Math.random() * 2.2 : 0;
+
+      if (s === "barsha") {
+        return {
+          x: x ?? Math.random() * (width + 160),
+          y: py,
+          size: (13 + Math.random() * 14) * depth,
+          vx: (-1.1 - Math.random() * 0.55) * depth,
+          vy: (5.8 + Math.random() * 3.6) * depth,
+          ivx: 0,
+          ivy: 0,
+          rot: 0,
+          vrot: 0,
+          tumble: 0,
+          vtumble: 0,
+          alpha: (0.2 + Math.random() * 0.24) * depth,
+          phase: Math.random() * Math.PI * 2,
+          depth,
+          variant: 0,
+        };
+      }
+
+      if (s === "sheet") {
+        const isCrystal = Math.random() < 0.48;
+        return {
+          x: px,
+          y: py,
+          size: (isCrystal ? 9 + Math.random() * 8 : 5 + Math.random() * 6) * depth,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (0.4 + Math.random() * 0.52) * depth,
+          ivx: Math.cos(angle) * burstSpeed,
+          ivy: Math.sin(angle) * burstSpeed,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.014,
+          tumble: 0,
+          vtumble: 0,
+          alpha: (isCrystal ? 0.36 + Math.random() * 0.32 : 0.26 + Math.random() * 0.28) * depth,
+          phase: Math.random() * Math.PI * 2,
+          depth,
+          variant: isCrystal ? 1 : 0,
+          life: burst ? 1 : undefined,
+        };
+      }
+
+      if (s === "grishma") {
+        return {
+          x: px,
+          y: py,
+          size: (16 + Math.random() * 24) * depth,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -(0.16 + Math.random() * 0.24) * depth,
+          ivx: Math.cos(angle) * burstSpeed * 0.7,
+          ivy: Math.sin(angle) * burstSpeed * 0.7,
+          rot: 0,
+          vrot: 0,
+          tumble: 0,
+          vtumble: 0,
+          alpha: (0.14 + Math.random() * 0.18) * depth,
+          phase: Math.random() * Math.PI * 2,
+          depth,
+          variant: Math.random() < 0.35 ? 1 : 0,
+          life: burst ? 1 : undefined,
+        };
+      }
+
+      if (s === "sharat") {
+        return {
+          x: px,
+          y: py,
+          size: (14 + Math.random() * 18) * depth,
+          vx: (0.34 + Math.random() * 0.42) * depth,
+          vy: (0.04 + Math.random() * 0.1) * depth,
+          ivx: Math.cos(angle) * burstSpeed * 0.8,
+          ivy: Math.sin(angle) * burstSpeed * 0.8,
+          rot: Math.random() * 0.4 - 0.2,
+          vrot: (Math.random() - 0.5) * 0.005,
+          tumble: 0,
+          vtumble: 0,
+          alpha: (0.18 + Math.random() * 0.2) * depth,
+          phase: Math.random() * Math.PI * 2,
+          depth,
+          variant: Math.random() < 0.5 ? 1 : 0,
+          life: burst ? 1 : undefined,
+        };
+      }
+
+      if (s === "hemanta") {
+        return {
+          x: px,
+          y: py,
+          size: (11 + Math.random() * 10) * depth,
+          vx: (0.2 + Math.random() * 0.3) * (Math.random() < 0.7 ? 1 : -0.5),
+          vy: (0.36 + Math.random() * 0.42) * depth,
+          ivx: Math.cos(angle) * burstSpeed,
+          ivy: Math.sin(angle) * burstSpeed,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.016,
+          tumble: Math.random() * Math.PI * 2,
+          vtumble: 0.016 + Math.random() * 0.016,
+          alpha: (0.26 + Math.random() * 0.24) * depth,
+          phase: Math.random() * Math.PI * 2,
+          depth,
+          variant: Math.random() < 0.5 ? 1 : 0,
+          life: burst ? 1 : undefined,
+        };
+      }
+
+      // Basanta
+      const isBlossom = Math.random() < 0.28;
+      return {
+        x: px,
+        y: py,
+        size: (isBlossom ? 10 + Math.random() * 6 : 10 + Math.random() * 8) * depth,
+        vx: (0.18 + Math.random() * 0.32) * (Math.random() < 0.7 ? 1 : -0.4),
+        vy: (0.34 + Math.random() * 0.38) * depth,
+        ivx: Math.cos(angle) * burstSpeed,
+        ivy: Math.sin(angle) * burstSpeed,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.018,
+        tumble: Math.random() * Math.PI * 2,
+        vtumble: 0.018 + Math.random() * 0.016,
+        alpha: (0.26 + Math.random() * 0.24) * depth,
+        phase: Math.random() * Math.PI * 2,
+        depth,
+        variant: isBlossom ? 1 : 0,
+        life: burst ? 1 : undefined,
+      };
+    };
+
     const makeParticles = (s: SeasonId): Particle[] => {
       const mobile = width < 768;
       const count =
@@ -72,131 +206,16 @@ export function SeasonalCanvas() {
             : 48
           : s === "sheet"
             ? mobile
-              ? 18
-              : 32
+              ? 20
+              : 38
             : s === "grishma" || s === "sharat"
               ? mobile
                 ? 10
                 : 18
               : mobile
-                ? 12
-                : 22;
-
-      return Array.from({ length: count }, () => {
-        const depth = 0.55 + Math.random() * 0.45;
-
-        if (s === "barsha") {
-          return {
-            x: Math.random() * (width + 160),
-            y: Math.random() * height,
-            size: (13 + Math.random() * 14) * depth,
-            vx: (-1.1 - Math.random() * 0.55) * depth,
-            vy: (5.8 + Math.random() * 3.6) * depth,
-            rot: 0,
-            vrot: 0,
-            tumble: 0,
-            vtumble: 0,
-            alpha: (0.18 + Math.random() * 0.24) * depth,
-            phase: Math.random() * Math.PI * 2,
-            depth,
-            variant: 0,
-          };
-        }
-
-        if (s === "sheet") {
-          const isCrystal = Math.random() < 0.45;
-          return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: (isCrystal ? 9 + Math.random() * 8 : 6 + Math.random() * 7) * depth,
-            vx: (Math.random() - 0.5) * 0.28,
-            vy: (0.4 + Math.random() * 0.55) * depth,
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.012,
-            tumble: 0,
-            vtumble: 0,
-            alpha: (isCrystal ? 0.26 + Math.random() * 0.26 : 0.18 + Math.random() * 0.22) * depth,
-            phase: Math.random() * Math.PI * 2,
-            depth,
-            variant: isCrystal ? 1 : 0,
-          };
-        }
-
-        if (s === "grishma") {
-          // Warm luminous sun-bokeh orbs floating gently upward
-          return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: (16 + Math.random() * 24) * depth,
-            vx: (Math.random() - 0.5) * 0.18,
-            vy: -(0.16 + Math.random() * 0.24) * depth,
-            rot: 0,
-            vrot: 0,
-            tumble: 0,
-            vtumble: 0,
-            alpha: (0.12 + Math.random() * 0.16) * depth,
-            phase: Math.random() * Math.PI * 2,
-            depth,
-            variant: Math.random() < 0.35 ? 1 : 0, // 1 = crisp bokeh ring, 0 = soft warm glow
-          };
-        }
-
-        if (s === "sharat") {
-          // Soft airy kash-phool / cloud-cotton tufts gliding horizontally
-          return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: (14 + Math.random() * 18) * depth,
-            vx: (0.34 + Math.random() * 0.42) * depth,
-            vy: (0.04 + Math.random() * 0.1) * depth,
-            rot: Math.random() * 0.4 - 0.2,
-            vrot: (Math.random() - 0.5) * 0.004,
-            tumble: 0,
-            vtumble: 0,
-            alpha: (0.16 + Math.random() * 0.18) * depth,
-            phase: Math.random() * Math.PI * 2,
-            depth,
-            variant: Math.random() < 0.5 ? 1 : 0,
-          };
-        }
-
-        if (s === "hemanta") {
-          // Graceful golden harvest leaves (12–22px)
-          return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: (11 + Math.random() * 10) * depth,
-            vx: (0.2 + Math.random() * 0.3) * (Math.random() < 0.7 ? 1 : -0.5),
-            vy: (0.36 + Math.random() * 0.42) * depth,
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.015,
-            tumble: Math.random() * Math.PI * 2,
-            vtumble: 0.016 + Math.random() * 0.016,
-            alpha: (0.22 + Math.random() * 0.22) * depth,
-            phase: Math.random() * Math.PI * 2,
-            depth,
-            variant: Math.random() < 0.5 ? 1 : 0,
-          };
-        }
-
-        // Basanta: soft-shaded curved spring petals & occasional 5-petal blossoms (10–18px)
-        const isBlossom = Math.random() < 0.25;
-        return {
-          x: Math.random() * width,
-          y: Math.random() * height,
-          size: (isBlossom ? 10 + Math.random() * 6 : 10 + Math.random() * 8) * depth,
-          vx: (0.18 + Math.random() * 0.32) * (Math.random() < 0.7 ? 1 : -0.4),
-          vy: (0.34 + Math.random() * 0.38) * depth,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.016,
-          tumble: Math.random() * Math.PI * 2,
-          vtumble: 0.018 + Math.random() * 0.016,
-          alpha: (0.22 + Math.random() * 0.22) * depth,
-          phase: Math.random() * Math.PI * 2,
-          depth,
-          variant: isBlossom ? 1 : 0,
-        };
-      });
+                ? 13
+                : 24;
+      return Array.from({ length: count }, () => createOne(s));
     };
 
     let particles = makeParticles(season);
@@ -204,10 +223,40 @@ export function SeasonalCanvas() {
     let flashAlpha = 0;
     let lastFlash = performance.now();
 
+    // Pointer tracking for smooth interactive cursor wind & deflection
+    const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+    const onPointerMove = (e: PointerEvent) => {
+      if (pointer.active) {
+        pointer.vx = Math.max(-18, Math.min(18, e.clientX - pointer.x));
+        pointer.vy = Math.max(-18, Math.min(18, e.clientY - pointer.y));
+      }
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    };
+    const onPointerLeave = () => {
+      pointer.active = false;
+      pointer.x = -9999;
+      pointer.y = -9999;
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", onPointerLeave);
+
     const onClick = (e: MouseEvent) => {
-      if (seasonRef.current !== "barsha") return;
-      if (ripples.length > 8) ripples.shift();
-      ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 48, alpha: 0.32 });
+      const s = seasonRef.current;
+      if (s === "barsha") {
+        if (ripples.length > 8) ripples.shift();
+        ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 52, alpha: 0.34 });
+        return;
+      }
+
+      // Subtle interactive seasonal click burst (capped so performance stays locked at 60fps)
+      if (particles.length < 72) {
+        const burstCount = s === "sheet" ? 6 : 4;
+        for (let i = 0; i < burstCount; i++) {
+          particles.push(createOne(s, e.clientX, e.clientY, true));
+        }
+      }
     };
     window.addEventListener("click", onClick);
 
@@ -235,13 +284,11 @@ export function SeasonalCanvas() {
       for (let i = 0; i < 6; i++) {
         ctx.save();
         ctx.rotate((i * Math.PI) / 3);
-        // Main crystal arm
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(0, -r);
         ctx.stroke();
 
-        // Two pairs of delicate dendritic side branches
         const b1 = r * 0.45;
         const b2 = r * 0.72;
         ctx.beginPath();
@@ -261,7 +308,7 @@ export function SeasonalCanvas() {
     const drawSoftBokehSnow = (r: number, rgb: string, alpha: number) => {
       const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
       g.addColorStop(0, `rgba(${rgb}, ${alpha.toFixed(3)})`);
-      g.addColorStop(0.55, `rgba(${rgb}, ${(alpha * 0.45).toFixed(3)})`);
+      g.addColorStop(0.5, `rgba(${rgb}, ${(alpha * 0.5).toFixed(3)})`);
       g.addColorStop(1, `rgba(${rgb}, 0)`);
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -271,8 +318,8 @@ export function SeasonalCanvas() {
 
     const drawSummerBokeh = (r: number, rgb: string, alpha: number, ringed: boolean) => {
       const g = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r);
-      g.addColorStop(0, `rgba(${rgb}, ${(alpha * (ringed ? 0.22 : 0.7)).toFixed(3)})`);
-      g.addColorStop(0.7, `rgba(${rgb}, ${(alpha * (ringed ? 0.35 : 0.25)).toFixed(3)})`);
+      g.addColorStop(0, `rgba(${rgb}, ${(alpha * (ringed ? 0.24 : 0.72)).toFixed(3)})`);
+      g.addColorStop(0.7, `rgba(${rgb}, ${(alpha * (ringed ? 0.36 : 0.26)).toFixed(3)})`);
       g.addColorStop(1, `rgba(${rgb}, 0)`);
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -289,7 +336,6 @@ export function SeasonalCanvas() {
     };
 
     const drawKashCloudTuft = (r: number, rgb: string, alpha: number, withPlume: boolean) => {
-      // Painterly multi-puff cotton tuft (looks like soft kash phool / Sharat cloud wisp)
       const puffs = [
         { ox: -r * 0.32, oy: 0, pr: r * 0.56 },
         { ox: 0, oy: -r * 0.16, pr: r * 0.66 },
@@ -321,7 +367,6 @@ export function SeasonalCanvas() {
       grad.addColorStop(1, `rgba(${rgbTip}, ${(alpha * 0.62).toFixed(3)})`);
       ctx.fillStyle = grad;
 
-      // Organic curved autumn leaf silhouette
       ctx.beginPath();
       ctx.moveTo(-r, 0);
       ctx.bezierCurveTo(-r * 0.45, -r * 0.68, r * 0.45, -r * 0.58, r, 0);
@@ -329,7 +374,6 @@ export function SeasonalCanvas() {
       ctx.closePath();
       ctx.fill();
 
-      // Delicate stem + central midrib + angled lateral veins
       ctx.strokeStyle = `rgba(${rgbBase}, ${(alpha * 0.72).toFixed(3)})`;
       ctx.lineWidth = 0.8;
       ctx.lineCap = "round";
@@ -349,11 +393,10 @@ export function SeasonalCanvas() {
 
     const drawSpringPetal = (r: number, rgbBase: string, rgbTip: string, alpha: number) => {
       const grad = ctx.createLinearGradient(0, -r, 0, r);
-      grad.addColorStop(0, `rgba(${rgbTip}, ${(alpha * 0.55).toFixed(3)})`);
+      grad.addColorStop(0, `rgba(${rgbTip}, ${(alpha * 0.58).toFixed(3)})`);
       grad.addColorStop(1, `rgba(${rgbBase}, ${alpha.toFixed(3)})`);
       ctx.fillStyle = grad;
 
-      // Graceful curved cherry / shimul petal with delicate notch at top
       ctx.beginPath();
       ctx.moveTo(0, r * 0.85);
       ctx.bezierCurveTo(r * 0.72, r * 0.45, r * 0.78, -r * 0.52, r * 0.16, -r * 0.82);
@@ -384,6 +427,10 @@ export function SeasonalCanvas() {
       const isNight = themeRef.current === "night";
       const s = seasonRef.current;
 
+      // Decay pointer velocity smoothly
+      pointer.vx *= 0.88;
+      pointer.vy *= 0.88;
+
       // Barsha: rare gentle night lightning glow (>= 24s apart)
       if (s === "barsha" && isNight && now - lastFlash > 24000 && Math.random() < 0.0018) {
         flashAlpha = 0.065;
@@ -395,7 +442,6 @@ export function SeasonalCanvas() {
         flashAlpha *= 0.88;
       }
 
-      // Barsha: ambient rain splash ripples near bottom edge
       if (s === "barsha" && ripples.length < 5 && Math.random() < 0.03) {
         ripples.push({
           x: Math.random() * width,
@@ -420,26 +466,71 @@ export function SeasonalCanvas() {
         if (rp.r >= rp.maxR || rp.alpha < 0.015) ripples.splice(i, 1);
       }
 
-      for (const p of particles) {
+      const interactRadius = s === "barsha" ? 95 : 135;
+
+      for (let idx = particles.length - 1; idx >= 0; idx--) {
+        const p = particles[idx];
         p.phase += 0.013;
         p.rot += p.vrot;
         p.tumble += p.vtumble;
 
-        // 1. BARSHA — Monsoon Rain (kept & refined)
+        // Interactive cursor proximity wind + gentle swirl/repulsion
+        let proximityGlow = 1;
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < interactRadius && dist > 0.1) {
+            const force = (1 - dist / interactRadius) * 0.42 * p.depth;
+            if (s === "barsha") {
+              // Invisible umbrella deflection around cursor
+              p.ivx += (dx / dist) * force * 2.2;
+              p.ivy += (dy / dist) * force * 0.6;
+            } else {
+              // Smooth radial breeze + cursor wake swirl
+              p.ivx += (dx / dist) * force * 0.9 + pointer.vx * force * 0.09;
+              p.ivy += (dy / dist) * force * 0.7 + pointer.vy * force * 0.09;
+              p.rot += pointer.vx * force * 0.008;
+              proximityGlow = 1 + (1 - dist / interactRadius) * 0.45;
+            }
+          }
+        }
+
+        // Apply & damp interactive impulses
+        p.x += p.ivx;
+        p.y += p.ivy;
+        p.ivx *= 0.94;
+        p.ivy *= 0.94;
+
+        // Fade out finite click-burst particles cleanly
+        let effectiveAlpha = Math.min(0.85, p.alpha * proximityGlow);
+        if (p.life !== undefined) {
+          p.life -= 0.009;
+          effectiveAlpha *= Math.max(0, p.life);
+          if (p.life <= 0) {
+            particles.splice(idx, 1);
+            continue;
+          }
+        }
+
+        // 1. BARSHA — Monsoon Rain
         if (s === "barsha") {
           p.x += p.vx;
           p.y += p.vy;
           if (p.y > height + 26 || p.x < -26) {
             p.y = -26;
             p.x = Math.random() * (width + 160);
+            p.ivx = 0;
+            p.ivy = 0;
           }
-          const grad = ctx.createLinearGradient(p.x, p.y, p.x + p.vx * 2.2, p.y + p.size);
+          const dxLine = (p.vx + p.ivx) * 2.1;
+          const grad = ctx.createLinearGradient(p.x, p.y, p.x + dxLine, p.y + p.size);
           const rgb = isNight ? "142, 194, 202" : "38, 93, 99";
           grad.addColorStop(0, `rgba(${rgb}, 0)`);
-          grad.addColorStop(1, `rgba(${rgb}, ${p.alpha.toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${rgb}, ${effectiveAlpha.toFixed(3)})`);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x + p.vx * 2.2, p.y + p.size);
+          ctx.lineTo(p.x + dxLine, p.y + p.size);
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.15 * p.depth;
           ctx.stroke();
@@ -450,21 +541,23 @@ export function SeasonalCanvas() {
         if (s === "sheet") {
           p.x += p.vx + Math.sin(p.phase) * 0.42 * p.depth;
           p.y += p.vy;
-          if (p.y > height + 24) {
-            p.y = -24;
-            p.x = Math.random() * width;
+          if (p.life === undefined) {
+            if (p.y > height + 24) {
+              p.y = -24;
+              p.x = Math.random() * width;
+            }
+            if (p.x > width + 24) p.x = -24;
+            if (p.x < -24) p.x = width + 24;
           }
-          if (p.x > width + 24) p.x = -24;
-          if (p.x < -24) p.x = width + 24;
 
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          const rgb = isNight ? "226, 236, 248" : "74, 102, 132";
+          const rgb = isNight ? "236, 243, 252" : "74, 102, 132";
           if (p.variant === 1) {
-            drawDendriticSnowflake(p.size, `rgba(${rgb}, ${p.alpha.toFixed(3)})`);
+            drawDendriticSnowflake(p.size, `rgba(${rgb}, ${effectiveAlpha.toFixed(3)})`);
           } else {
-            drawSoftBokehSnow(p.size, rgb, p.alpha * 1.15);
+            drawSoftBokehSnow(p.size, rgb, effectiveAlpha * 1.15);
           }
           ctx.restore();
           continue;
@@ -474,17 +567,19 @@ export function SeasonalCanvas() {
         if (s === "grishma") {
           p.x += p.vx + Math.sin(p.phase * 0.8) * 0.24;
           p.y += p.vy;
-          if (p.y < -p.size * 2) {
-            p.y = height + p.size * 2;
-            p.x = Math.random() * width;
+          if (p.life === undefined) {
+            if (p.y < -p.size * 2) {
+              p.y = height + p.size * 2;
+              p.x = Math.random() * width;
+            }
+            if (p.x > width + p.size * 2) p.x = -p.size * 2;
+            if (p.x < -p.size * 2) p.x = width + p.size * 2;
           }
-          if (p.x > width + p.size * 2) p.x = -p.size * 2;
-          if (p.x < -p.size * 2) p.x = width + p.size * 2;
 
           ctx.save();
           ctx.translate(p.x, p.y);
           const rgb = isNight ? "224, 172, 122" : "186, 114, 62";
-          drawSummerBokeh(p.size, rgb, p.alpha, p.variant === 1);
+          drawSummerBokeh(p.size, rgb, effectiveAlpha, p.variant === 1);
           ctx.restore();
           continue;
         }
@@ -493,17 +588,19 @@ export function SeasonalCanvas() {
         if (s === "sharat") {
           p.x += p.vx;
           p.y += p.vy + Math.sin(p.phase * 0.9) * 0.25;
-          if (p.x > width + p.size * 2) {
-            p.x = -p.size * 2;
-            p.y = Math.random() * height;
+          if (p.life === undefined) {
+            if (p.x > width + p.size * 2) {
+              p.x = -p.size * 2;
+              p.y = Math.random() * height;
+            }
+            if (p.y > height + p.size * 2) p.y = -p.size * 2;
           }
-          if (p.y > height + p.size * 2) p.y = -p.size * 2;
 
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
           const rgb = isNight ? "198, 220, 246" : "92, 126, 174";
-          drawKashCloudTuft(p.size, rgb, p.alpha, p.variant === 1);
+          drawKashCloudTuft(p.size, rgb, effectiveAlpha, p.variant === 1);
           ctx.restore();
           continue;
         }
@@ -512,12 +609,14 @@ export function SeasonalCanvas() {
         if (s === "hemanta") {
           p.x += p.vx + Math.sin(p.phase) * 0.55;
           p.y += p.vy;
-          if (p.y > height + 28) {
-            p.y = -28;
-            p.x = Math.random() * width;
+          if (p.life === undefined) {
+            if (p.y > height + 28) {
+              p.y = -28;
+              p.x = Math.random() * width;
+            }
+            if (p.x > width + 28) p.x = -28;
+            if (p.x < -28) p.x = width + 28;
           }
-          if (p.x > width + 28) p.x = -28;
-          if (p.x < -28) p.x = width + 28;
 
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -525,7 +624,7 @@ export function SeasonalCanvas() {
           ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.tumble)));
           const rgbBase = isNight ? "222, 192, 124" : "154, 112, 42";
           const rgbTip = isNight ? "244, 224, 168" : "196, 152, 74";
-          drawHarvestLeaf(p.size, rgbBase, rgbTip, p.alpha);
+          drawHarvestLeaf(p.size, rgbBase, rgbTip, effectiveAlpha);
           ctx.restore();
           continue;
         }
@@ -533,12 +632,14 @@ export function SeasonalCanvas() {
         // 6. BASANTA — Curved Spring Petals & 5-Petal Blossoms
         p.x += p.vx + Math.sin(p.phase) * 0.48;
         p.y += p.vy;
-        if (p.y > height + 26) {
-          p.y = -26;
-          p.x = Math.random() * width;
+        if (p.life === undefined) {
+          if (p.y > height + 26) {
+            p.y = -26;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 26) p.x = -26;
+          if (p.x < -26) p.x = width + 26;
         }
-        if (p.x > width + 26) p.x = -26;
-        if (p.x < -26) p.x = width + 26;
 
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -549,9 +650,9 @@ export function SeasonalCanvas() {
         const rgbBase = isNight ? "224, 158, 174" : "164, 76, 98";
         const rgbTip = isNight ? "246, 206, 216" : "212, 134, 152";
         if (p.variant === 1) {
-          drawSpringBlossom(p.size, rgbBase, rgbTip, p.alpha);
+          drawSpringBlossom(p.size, rgbBase, rgbTip, effectiveAlpha);
         } else {
-          drawSpringPetal(p.size, rgbBase, rgbTip, p.alpha);
+          drawSpringPetal(p.size, rgbBase, rgbTip, effectiveAlpha);
         }
         ctx.restore();
       }
@@ -562,6 +663,8 @@ export function SeasonalCanvas() {
     raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("click", onClick);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVis);
