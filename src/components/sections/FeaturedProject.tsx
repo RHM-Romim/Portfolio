@@ -36,11 +36,11 @@ export function FeaturedProject({ project: p }: { project: Project }) {
             </ul>
           )}
           {p.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-0.5">
+            <div className="flex flex-wrap gap-1.5 pt-1">
               {p.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-subtle"
+                  className="rounded-md border border-line/70 bg-surface/80 px-2 py-0.5 font-mono text-[11px] text-subtle"
                 >
                   {tag}
                 </span>

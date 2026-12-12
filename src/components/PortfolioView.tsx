@@ -51,11 +51,11 @@ export function PortfolioView({
   const [mode, setMode] = useState<ViewMode>("all");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7 border-t border-line/60 pt-5">
       <div
         role="tablist"
         aria-label="Portfolio focus view"
-        className="inline-flex items-center gap-1 rounded-full border border-line/70 bg-surface p-0.5 text-[12px]"
+        className="inline-flex items-center gap-1 rounded-full border border-line/80 bg-surface/90 p-0.5 text-[12px] backdrop-blur-xs"
       >
         {tabs.map((tab) => {
           const active = mode === tab.id;

@@ -12,7 +12,7 @@ export function ResearchFocus({ research }: { research: Research }) {
           {research.interests.map((topic) => (
             <span
               key={topic}
-              className="rounded bg-surface px-2 py-0.5 text-[12px] text-fg/90"
+              className="rounded-md border border-line/70 bg-surface/80 px-2 py-0.5 text-[12px] text-fg/90"
             >
               {topic}
             </span>

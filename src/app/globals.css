@@ -50,8 +50,28 @@ body {
   }
 }
 
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
 .lantern-glow {
   animation: lantern-breathe 4.4s ease-in-out infinite;
+}
+
+.botanical-sway {
+  transform-origin: 0% 0%;
+  animation: gentle-sway 7s ease-in-out infinite;
+}
+
+.botanical-sway-right {
+  transform-origin: 100% 0%;
+  animation: gentle-sway 8s ease-in-out infinite reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {

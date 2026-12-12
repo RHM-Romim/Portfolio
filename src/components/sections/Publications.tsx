@@ -24,7 +24,7 @@ function BibtexCopy({ bibtex }: { bibtex: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex cursor-pointer items-center gap-1 rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:text-accent"
+      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-line/70 bg-surface/80 px-2 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:border-accent/50 hover:text-accent"
     >
       {copied ? (
         <Saved variant="duotone" size={12} animate="mount" className="text-accent" />
