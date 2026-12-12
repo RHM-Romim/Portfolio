@@ -1,0 +1,19 @@
+/* Design tokens: edit these to re-brand the whole site. */
+:root,
+[data-theme="day"] {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #525252;
+  --subtle: #737373;
+  --line: #d4d4d4;
+  --accent: #1e3a8a;
+}
+
+[data-theme="night"] {
+  --bg: #1e3a8a;
+  --fg: #fffbf4;
+  --muted: rgb(255 251 244 / 0.8);
+  --subtle: rgb(255 251 244 / 0.65);
+  --line: rgb(255 251 244 / 0.35);
+  --accent: #fffbf4;
+}
