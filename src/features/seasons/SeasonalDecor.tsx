@@ -1,15 +1,262 @@
 "use client";
 
 import { seasonsConfig } from "@content/seasons";
+import { useTheme } from "@/providers/ThemeProvider";
 import { useSeason } from "./SeasonProvider";
+import type { SeasonId } from "./calendar";
+
+type PendantPoint = { x: number; y: number; drop: number; colorIdx: number; delay: number };
+
+const DESKTOP_POINTS: PendantPoint[] = [
+  { x: 110, y: 20, drop: 7, colorIdx: 0, delay: 0 },
+  { x: 225, y: 31, drop: 11, colorIdx: 1, delay: 0.8 },
+  { x: 345, y: 34, drop: 8, colorIdx: 2, delay: 1.6 },
+  { x: 465, y: 27, drop: 10, colorIdx: 0, delay: 2.3 },
+  { x: 585, y: 17, drop: 7, colorIdx: 1, delay: 0.5 },
+  { x: 720, y: 30, drop: 12, colorIdx: 2, delay: 1.9 },
+  { x: 855, y: 17, drop: 7, colorIdx: 0, delay: 2.9 },
+  { x: 975, y: 27, drop: 10, colorIdx: 1, delay: 1.1 },
+  { x: 1095, y: 34, drop: 8, colorIdx: 2, delay: 2.1 },
+  { x: 1215, y: 31, drop: 11, colorIdx: 0, delay: 0.4 },
+  { x: 1330, y: 20, drop: 7, colorIdx: 1, delay: 1.5 },
+];
+
+const MOBILE_POINTS: PendantPoint[] = [
+  { x: 58, y: 21, drop: 7, colorIdx: 0, delay: 0 },
+  { x: 134, y: 32, drop: 10, colorIdx: 1, delay: 1.1 },
+  { x: 210, y: 36, drop: 8, colorIdx: 2, delay: 2.0 },
+  { x: 286, y: 32, drop: 10, colorIdx: 0, delay: 0.6 },
+  { x: 362, y: 21, drop: 7, colorIdx: 1, delay: 1.7 },
+];
+
+const SEASON_COLORS: Record<SeasonId, { day: [string, string, string]; night: [string, string, string] }> = {
+  sheet: {
+    day: ["#4A6B8A", "#708DA8", "#5B7D9E"],
+    night: ["#E2EEFA", "#FDE68A", "#BAE6FD"],
+  },
+  barsha: {
+    day: ["#265D63", "#C2922E", "#3B7A82"],
+    night: ["#8EC2CA", "#FDE047", "#A5D8E0"],
+  },
+  grishma: {
+    day: ["#9E4B22", "#C47B35", "#8C4A27"],
+    night: ["#FDBA74", "#FCD34D", "#FB923C"],
+  },
+  sharat: {
+    day: ["#31538A", "#5B7EB5", "#4368A3"],
+    night: ["#E0F2FE", "#BAE6FD", "#CBD5E1"],
+  },
+  hemanta: {
+    day: ["#8A621E", "#B58632", "#7A5A21"],
+    night: ["#FDE68A", "#FBBF24", "#FEF3C7"],
+  },
+  basanta: {
+    day: ["#9E435A", "#C46D82", "#873B4E"],
+    night: ["#FDA4AF", "#FDE68A", "#FECDD3"],
+  },
+};
+
+function SeasonalPendant({
+  season,
+  pt,
+  color,
+  isNight,
+  wireStroke,
+  glowId,
+}: {
+  season: SeasonId;
+  pt: PendantPoint;
+  color: string;
+  isNight: boolean;
+  wireStroke: string;
+  glowId: string;
+}) {
+  const cy = pt.y + pt.drop;
+
+  return (
+    <g
+      className="lantern-glow"
+      style={{ animationDelay: `${pt.delay}s` }}
+    >
+      {/* Fine vertical drop filament */}
+      <line
+        x1={pt.x}
+        y1={pt.y}
+        x2={pt.x}
+        y2={cy - 3.5}
+        stroke={wireStroke}
+        strokeWidth="0.9"
+      />
+
+      {/* Soft radial ambient halo in Night mode */}
+      {isNight && (
+        <circle
+          cx={pt.x}
+          cy={cy + 2}
+          r={season === "sharat" ? 13 : 15}
+          fill={color}
+          opacity={0.16}
+          filter={`url(#${glowId})`}
+        />
+      )}
+
+      {/* BARSHA: Delicate glass raindrop + alternating golden Kadam blossom orb */}
+      {season === "barsha" && pt.colorIdx === 1 && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          <circle
+            cx="0"
+            cy="0"
+            r="4.2"
+            fill={color}
+            fillOpacity={isNight ? 0.9 : 0.72}
+          />
+          <circle
+            cx="0"
+            cy="0"
+            r="6.2"
+            stroke={color}
+            strokeWidth="0.8"
+            strokeDasharray="1.2 2"
+            opacity={isNight ? 0.85 : 0.55}
+          />
+          <circle cx="-1.2" cy="-1.2" r="1" fill="#ffffff" opacity="0.65" />
+        </g>
+      )}
+
+      {season === "barsha" && pt.colorIdx !== 1 && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          <path
+            d="M 0 -5.5 C 0 -5.5 3.6 -0.2 3.6 2.2 A 3.6 3.6 0 1 1 -3.6 2.2 C -3.6 -0.2 0 -5.5 0 -5.5 Z"
+            fill={color}
+            fillOpacity={isNight ? 0.85 : 0.45}
+            stroke={color}
+            strokeWidth="0.85"
+          />
+          <ellipse cx="-1" cy="1.8" rx="0.7" ry="1.4" fill="#ffffff" opacity="0.75" />
+        </g>
+      )}
+
+      {/* SHEET: Luminous glass winter fairy bulbs */}
+      {season === "sheet" && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          <rect
+            x="-1.8"
+            y="-5.8"
+            width="3.6"
+            height="2.2"
+            rx="0.7"
+            fill={wireStroke}
+          />
+          <ellipse
+            cx="0"
+            cy="0.2"
+            rx="3.4"
+            ry="4.8"
+            fill={color}
+            fillOpacity={isNight ? 0.92 : 0.35}
+            stroke={color}
+            strokeWidth="0.9"
+          />
+          <ellipse cx="-1" cy="-1" rx="0.8" ry="1.6" fill="#ffffff" opacity="0.75" />
+        </g>
+      )}
+
+      {/* SHARAT: Ethereal 4-point star glints & luminous moonlit pearls */}
+      {season === "sharat" && pt.colorIdx === 0 && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          <path
+            d="M 0 -6 Q 0.8 -0.8 5.5 0 Q 0.8 0.8 0 6 Q -0.8 0.8 -5.5 0 Q -0.8 -0.8 0 -6 Z"
+            fill={color}
+            fillOpacity={isNight ? 0.92 : 0.6}
+          />
+        </g>
+      )}
+
+      {season === "sharat" && pt.colorIdx !== 0 && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          <circle
+            cx="0"
+            cy="0"
+            r="3.4"
+            fill={color}
+            fillOpacity={isNight ? 0.88 : 0.35}
+            stroke={color}
+            strokeWidth="0.85"
+          />
+          <circle cx="-1" cy="-1" r="1" fill="#ffffff" opacity="0.8" />
+        </g>
+      )}
+
+      {/* HEMANTA: Golden harvest firefly lanterns & delicate grain drops */}
+      {season === "hemanta" && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          <path
+            d="M 0 -5.5 C 2.8 -2.8 3.2 1.8 0 5.5 C -3.2 1.8 -2.8 -2.8 0 -5.5 Z"
+            fill={color}
+            fillOpacity={isNight ? 0.9 : 0.48}
+            stroke={color}
+            strokeWidth="0.85"
+          />
+          <ellipse cx="-0.8" cy="-0.8" rx="0.65" ry="1.5" fill="#ffffff" opacity="0.7" />
+        </g>
+      )}
+
+      {/* GRISHMA: Warm sunlit amber beads & diamond glints */}
+      {season === "grishma" && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          {pt.colorIdx === 1 ? (
+            <path
+              d="M 0 -5 L 3.8 0 L 0 5 L -3.8 0 Z"
+              fill={color}
+              fillOpacity={isNight ? 0.9 : 0.5}
+              stroke={color}
+              strokeWidth="0.8"
+            />
+          ) : (
+            <>
+              <circle
+                cx="0"
+                cy="0"
+                r="3.8"
+                fill={color}
+                fillOpacity={isNight ? 0.88 : 0.45}
+                stroke={color}
+                strokeWidth="0.85"
+              />
+              <circle cx="-1.1" cy="-1.1" r="1" fill="#ffffff" opacity="0.75" />
+            </>
+          )}
+        </g>
+      )}
+
+      {/* BASANTA: Delicate hanging blossom buds & blush-gold pearls */}
+      {season === "basanta" && (
+        <g transform={`translate(${pt.x}, ${cy + 2})`}>
+          <path
+            d="M 0 -5 C 3.4 -2.2 3.8 2.2 0 5 C -3.8 2.2 -3.4 -2.2 0 -5 Z"
+            fill={color}
+            fillOpacity={isNight ? 0.9 : 0.48}
+            stroke={color}
+            strokeWidth="0.85"
+          />
+          <circle cx="0" cy="0" r="1.2" fill="#ffffff" opacity="0.65" />
+        </g>
+      )}
+    </g>
+  );
+}
 
 /**
- * Custom minimal fine-line seasonal SVG motifs for Bangladesh's six seasons (ষড়ঋতু).
- * Designed with architectural restraint: hairline strokes, subtle accent highlights,
- * and a clean top fade scrim so scrolled typography never clashes.
+ * Gorgeous, minimal season-adaptive top catenary strand with luminous glass pendants,
+ * dewdrops, kadam orbs, stars, or golden harvest drops (preserving crisp aspect ratio).
  */
 export function SeasonalDecor() {
+  const { theme } = useTheme();
   const { season, festival } = useSeason();
+  const isNight = theme === "night";
+
+  const palette = isNight ? SEASON_COLORS[season].night : SEASON_COLORS[season].day;
+  const wireStroke = isNight ? "rgba(235, 240, 245, 0.22)" : "rgba(40, 48, 56, 0.16)";
 
   return (
     <div
@@ -31,123 +278,65 @@ export function SeasonalDecor() {
         />
       )}
 
-      {/* 1. Grishma: Minimal sun-arc & delicate geometric solar rays */}
-      {season === "grishma" && (
-        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
-          <path
-            d="M 0 18 Q 720 44 1440 18"
-            stroke="var(--accent)"
-            strokeOpacity="0.22"
-            strokeWidth="1"
+      {/* Desktop catenary strand (aspect-ratio preserved — never squashed!) */}
+      <svg
+        viewBox="0 0 1440 70"
+        fill="none"
+        preserveAspectRatio="xMidYMin slice"
+        className="hidden h-[66px] w-full md:block"
+      >
+        <defs>
+          <filter id="pendant-glow-d" x="-160%" y="-160%" width="420%" height="420%">
+            <feGaussianBlur stdDeviation="5.5" />
+          </filter>
+        </defs>
+        <path
+          d="M 0 10 Q 300 48 585 17 Q 720 38 855 17 Q 1140 48 1440 10"
+          stroke={wireStroke}
+          strokeWidth="1.1"
+        />
+        {DESKTOP_POINTS.map((pt, i) => (
+          <SeasonalPendant
+            key={i}
+            season={season}
+            pt={pt}
+            color={palette[pt.colorIdx]}
+            isNight={isNight}
+            wireStroke={wireStroke}
+            glowId="pendant-glow-d"
           />
-          <path
-            d="M 520 26 Q 720 4 920 26"
-            stroke="var(--accent)"
-            strokeOpacity="0.34"
-            strokeWidth="1"
-            strokeDasharray="2 5"
-          />
-          {[360, 720, 1080].map((x) => (
-            <circle key={x} cx={x} cy={x === 720 ? 30 : 25} r="2.2" fill="var(--accent)" fillOpacity="0.45" />
-          ))}
-        </svg>
-      )}
+        ))}
+      </svg>
 
-      {/* 2. Barsha: Minimal monsoon horizon & concentric water ripple arcs */}
-      {season === "barsha" && (
-        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
-          <path
-            d="M 0 22 Q 360 36 720 22 T 1440 22"
-            stroke="var(--accent)"
-            strokeOpacity="0.24"
-            strokeWidth="1"
+      {/* Mobile catenary strand */}
+      <svg
+        viewBox="0 0 420 64"
+        fill="none"
+        preserveAspectRatio="xMidYMin slice"
+        className="block h-[58px] w-full md:hidden"
+      >
+        <defs>
+          <filter id="pendant-glow-m" x="-160%" y="-160%" width="420%" height="420%">
+            <feGaussianBlur stdDeviation="4.5" />
+          </filter>
+        </defs>
+        <path
+          d="M 0 10 Q 210 52 420 10"
+          stroke={wireStroke}
+          strokeWidth="1.1"
+        />
+        {MOBILE_POINTS.map((pt, i) => (
+          <SeasonalPendant
+            key={i}
+            season={season}
+            pt={pt}
+            color={palette[pt.colorIdx]}
+            isNight={isNight}
+            wireStroke={wireStroke}
+            glowId="pendant-glow-m"
           />
-          {[280, 720, 1160].map((x) => (
-            <g key={x} transform={`translate(${x}, 24)`}>
-              <ellipse cx="0" cy="0" rx="18" ry="4" stroke="var(--accent)" strokeOpacity="0.24" strokeWidth="0.9" />
-              <ellipse cx="0" cy="0" rx="8" ry="1.8" stroke="var(--accent)" strokeOpacity="0.4" strokeWidth="0.9" />
-            </g>
-          ))}
-        </svg>
-      )}
-
-      {/* 3. Sharat: Whisper-thin sweeping wind & kash-grass curves */}
-      {season === "sharat" && (
-        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
-          <path
-            d="M 0 16 C 320 40, 560 8, 900 28 C 1140 42, 1300 18, 1440 20"
-            stroke="var(--accent)"
-            strokeOpacity="0.24"
-            strokeWidth="1"
-          />
-          <path
-            d="M 180 28 C 460 12, 740 38, 1120 18"
-            stroke="var(--accent)"
-            strokeOpacity="0.14"
-            strokeWidth="0.9"
-          />
-        </svg>
-      )}
-
-      {/* 4. Hemanta: Fine-line golden harvest grain stem along top edge */}
-      {season === "hemanta" && (
-        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
-          <path
-            d="M 0 20 Q 480 38 960 22 Q 1200 14 1440 24"
-            stroke="var(--accent)"
-            strokeOpacity="0.25"
-            strokeWidth="1"
-          />
-          {[220, 480, 740, 1000, 1240].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${22 + (i % 2) * 5})`}>
-              <path
-                d="M -6 2 Q 0 -3 6 2 Q 0 5 -6 2 Z"
-                stroke="var(--accent)"
-                strokeOpacity="0.42"
-                strokeWidth="0.9"
-                fill="var(--accent)"
-                fillOpacity="0.14"
-              />
-            </g>
-          ))}
-        </svg>
-      )}
-
-      {/* 5. Sheet: Minimal topographic winter mist contour lines */}
-      {season === "sheet" && (
-        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
-          <path
-            d="M 0 18 Q 360 32 720 18 T 1440 18"
-            stroke="var(--accent)"
-            strokeOpacity="0.22"
-            strokeWidth="1"
-          />
-          <path
-            d="M 0 30 Q 360 16 720 30 T 1440 30"
-            stroke="var(--accent)"
-            strokeOpacity="0.13"
-            strokeWidth="1"
-          />
-        </svg>
-      )}
-
-      {/* 6. Basanta: Fine-line botanical stem with minimal geometric buds */}
-      {season === "basanta" && (
-        <svg viewBox="0 0 1440 52" fill="none" preserveAspectRatio="none" className="h-[44px] w-full">
-          <path
-            d="M 0 22 Q 380 38 760 20 Q 1120 6 1440 24"
-            stroke="var(--accent)"
-            strokeOpacity="0.24"
-            strokeWidth="1"
-          />
-          {[260, 580, 920, 1220].map((x, i) => (
-            <g key={x} transform={`translate(${x}, ${21 + (i % 2) * 5})`}>
-              <circle cx="0" cy="0" r="3" stroke="var(--accent)" strokeOpacity="0.48" strokeWidth="0.9" fill="var(--accent)" fillOpacity="0.16" />
-              <circle cx="7" cy="2" r="1.6" fill="var(--accent)" fillOpacity="0.32" />
-            </g>
-          ))}
-        </svg>
-      )}
+        ))}
+      </svg>
 
       {festival && (
         <div className="mx-auto -mt-1 flex justify-center">
