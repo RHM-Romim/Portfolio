@@ -125,9 +125,19 @@ export function PullCordToggle() {
   const { season } = useSeason();
   const isNight = theme === "night";
   const draggedRef = useRef(false);
+  const orbRef = useRef<HTMLButtonElement>(null);
 
   const y = useMotionValue(0);
   const cordHeight = useTransform(y, (latest) => Math.max(46, 52 + latest));
+
+  const triggerToggle = () => {
+    const rect = orbRef.current?.getBoundingClientRect();
+    if (rect) {
+      toggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+    } else {
+      toggle();
+    }
+  };
 
   return (
     <div className="absolute top-0 right-5 z-30 flex items-start gap-2 select-none md:fixed md:right-12">
@@ -182,6 +192,7 @@ export function PullCordToggle() {
 
         {/* Draggable / clickable 3D ornament sphere */}
         <motion.button
+          ref={orbRef}
           type="button"
           style={{ y }}
           drag="y"
@@ -193,19 +204,19 @@ export function PullCordToggle() {
             draggedRef.current = true;
           }}
           onDragEnd={(_, info) => {
-            if (info.offset.y > 20) toggle();
+            if (info.offset.y > 20) triggerToggle();
             setTimeout(() => {
               draggedRef.current = false;
             }, 80);
           }}
           onClick={() => {
-            if (!draggedRef.current) toggle();
+            if (!draggedRef.current) triggerToggle();
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
           aria-label={isNight ? "Pull for morning (day mode)" : "Pull for evening (night mode)"}
           title={isNight ? "Pull or click for morning" : "Pull or click for evening"}
-          className="group relative -mt-1 flex cursor-grab flex-col items-center active:cursor-grabbing focus-visible:outline-none"
+          className="group relative -mt-1 flex touch-none cursor-grab flex-col items-center active:cursor-grabbing focus-visible:outline-none"
         >
           {/* Ambient radial halo behind ornament in night mode */}
           {isNight && (

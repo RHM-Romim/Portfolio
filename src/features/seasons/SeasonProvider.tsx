@@ -42,8 +42,21 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
 
   const setSeason = useCallback((next: SeasonId) => {
     manualOverrideRef.current = true;
+    const root = document.documentElement;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      root.classList.add("theme-transitioning");
+      window.setTimeout(() => root.classList.remove("theme-transitioning"), 460);
+    }
     setSeasonState(next);
-    document.documentElement.dataset.season = next;
+    root.dataset.season = next;
+    try {
+      const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (bg && meta) meta.content = bg;
+    } catch {
+      /* ignore */
+    }
   }, []);
 
   useEffect(() => {

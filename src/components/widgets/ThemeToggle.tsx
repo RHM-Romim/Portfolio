@@ -7,7 +7,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}
       aria-label="Toggle theme"
       className="fixed top-4 right-4 cursor-pointer rounded-full border border-line px-3 py-1 font-notes text-[14px] text-subtle transition-colors hover:text-accent"
     >

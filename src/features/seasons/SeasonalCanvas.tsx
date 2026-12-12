@@ -421,10 +421,18 @@ export function SeasonalCanvas() {
       ctx.fill();
     };
 
+    const lerpRgb = (day: [number, number, number], night: [number, number, number], t: number) =>
+      `${Math.round(day[0] + (night[0] - day[0]) * t)}, ${Math.round(day[1] + (night[1] - day[1]) * t)}, ${Math.round(day[2] + (night[2] - day[2]) * t)}`;
+
+    let nightMix = themeRef.current === "night" ? 1 : 0;
+
     const draw = (now: number) => {
       if (hidden) return;
       ctx.clearRect(0, 0, width, height);
       const isNight = themeRef.current === "night";
+      const targetMix = isNight ? 1 : 0;
+      nightMix += (targetMix - nightMix) * 0.1;
+      if (Math.abs(targetMix - nightMix) < 0.004) nightMix = targetMix;
       const s = seasonRef.current;
 
       // Decay pointer velocity smoothly
@@ -458,9 +466,8 @@ export function SeasonalCanvas() {
         rp.alpha *= 0.94;
         ctx.beginPath();
         ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.36, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = isNight
-          ? `rgba(142, 194, 202, ${rp.alpha.toFixed(3)})`
-          : `rgba(38, 93, 99, ${rp.alpha.toFixed(3)})`;
+        const rgbRipple = lerpRgb([38, 93, 99], [142, 194, 202], nightMix);
+        ctx.strokeStyle = `rgba(${rgbRipple}, ${rp.alpha.toFixed(3)})`;
         ctx.lineWidth = 0.9;
         ctx.stroke();
         if (rp.r >= rp.maxR || rp.alpha < 0.015) ripples.splice(i, 1);
@@ -525,7 +532,7 @@ export function SeasonalCanvas() {
           }
           const dxLine = (p.vx + p.ivx) * 2.1;
           const grad = ctx.createLinearGradient(p.x, p.y, p.x + dxLine, p.y + p.size);
-          const rgb = isNight ? "142, 194, 202" : "38, 93, 99";
+          const rgb = lerpRgb([38, 93, 99], [142, 194, 202], nightMix);
           grad.addColorStop(0, `rgba(${rgb}, 0)`);
           grad.addColorStop(1, `rgba(${rgb}, ${effectiveAlpha.toFixed(3)})`);
           ctx.beginPath();
@@ -553,7 +560,7 @@ export function SeasonalCanvas() {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          const rgb = isNight ? "236, 243, 252" : "74, 102, 132";
+          const rgb = lerpRgb([74, 102, 132], [236, 243, 252], nightMix);
           if (p.variant === 1) {
             drawDendriticSnowflake(p.size, `rgba(${rgb}, ${effectiveAlpha.toFixed(3)})`);
           } else {
@@ -578,7 +585,7 @@ export function SeasonalCanvas() {
 
           ctx.save();
           ctx.translate(p.x, p.y);
-          const rgb = isNight ? "224, 172, 122" : "186, 114, 62";
+          const rgb = lerpRgb([186, 114, 62], [224, 172, 122], nightMix);
           drawSummerBokeh(p.size, rgb, effectiveAlpha, p.variant === 1);
           ctx.restore();
           continue;
@@ -599,7 +606,7 @@ export function SeasonalCanvas() {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
-          const rgb = isNight ? "198, 220, 246" : "92, 126, 174";
+          const rgb = lerpRgb([92, 126, 174], [198, 220, 246], nightMix);
           drawKashCloudTuft(p.size, rgb, effectiveAlpha, p.variant === 1);
           ctx.restore();
           continue;
@@ -622,8 +629,8 @@ export function SeasonalCanvas() {
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
           ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(p.tumble)));
-          const rgbBase = isNight ? "222, 192, 124" : "154, 112, 42";
-          const rgbTip = isNight ? "244, 224, 168" : "196, 152, 74";
+          const rgbBase = lerpRgb([154, 112, 42], [222, 192, 124], nightMix);
+          const rgbTip = lerpRgb([196, 152, 74], [244, 224, 168], nightMix);
           drawHarvestLeaf(p.size, rgbBase, rgbTip, effectiveAlpha);
           ctx.restore();
           continue;
@@ -647,8 +654,8 @@ export function SeasonalCanvas() {
         if (p.variant === 0) {
           ctx.scale(1, 0.48 + 0.52 * Math.abs(Math.cos(p.tumble)));
         }
-        const rgbBase = isNight ? "224, 158, 174" : "164, 76, 98";
-        const rgbTip = isNight ? "246, 206, 216" : "212, 134, 152";
+        const rgbBase = lerpRgb([164, 76, 98], [224, 158, 174], nightMix);
+        const rgbTip = lerpRgb([212, 134, 152], [246, 206, 216], nightMix);
         if (p.variant === 1) {
           drawSpringBlossom(p.size, rgbBase, rgbTip, effectiveAlpha);
         } else {
