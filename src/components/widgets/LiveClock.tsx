@@ -42,8 +42,10 @@ export function LiveClock({
 }) {
   const [time, setTime] = useState("");
   const [showNote, setShowNote] = useState(false);
-  const { meta } = useSeason();
-  const displayNote = meta.note || note;
+  const { meta, weather } = useSeason();
+  const displayNote = weather
+    ? `${weather.tempC}°c · ${weather.condition} · ${meta.nameEn.toLowerCase()}`
+    : meta.note || note;
 
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-US", {

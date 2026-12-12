@@ -4,14 +4,15 @@ import { seasonsConfig } from "@content/seasons";
 import { SEASON_IDS } from "@/features/seasons/calendar";
 import { useSeason } from "@/features/seasons/SeasonProvider";
 
-/** Quiet seasonal footer bar with subtle 6-season preview dots. */
+/** Quiet seasonal footer bar showing live Rajshahi weather + 6-season preview dots. */
 export function GiftEasterEgg() {
-  const { season, meta, setSeason } = useSeason();
+  const { season, meta, weather, setSeason } = useSeason();
 
   return (
     <footer className="mt-4 flex items-center justify-between gap-4 border-t border-line/60 pt-4 text-[12px] text-subtle select-none">
       <span className="font-mono text-[11px] tracking-wide">
         {meta.nameEn} · {meta.nameBn}
+        {weather ? ` · ${weather.tempC}°C ${weather.condition}` : ""}
       </span>
 
       <div

@@ -16,6 +16,10 @@ const festivalMetaSchema = z.object({
 
 const seasonsConfigSchema = z.object({
   mode: z.enum(["auto", "grishma", "barsha", "sharat", "hemanta", "sheet", "basanta"]),
+  liveWeather: z.boolean().default(true),
+  coordinates: z
+    .object({ latitude: z.number(), longitude: z.number() })
+    .default({ latitude: 24.3745, longitude: 88.6042 }),
   festivalsEnabled: z.boolean().default(true),
   // Lunar Eid dates (YYYY-MM-DD in Asia/Dhaka) — update yearly if desired.
   eidDates: z.array(z.string()).default([]),
@@ -41,6 +45,9 @@ export type SeasonMeta = z.infer<typeof seasonMetaSchema>;
 // Edit seasonal mode ("auto" or lock to a specific season), notes, and Eid dates here.
 export const seasonsConfig = seasonsConfigSchema.parse({
   mode: "auto",
+  liveWeather: true,
+  // Rajshahi, Bangladesh coordinates for Open-Meteo live weather
+  coordinates: { latitude: 24.3745, longitude: 88.6042 },
   festivalsEnabled: true,
   eidDates: [],
   seasons: {

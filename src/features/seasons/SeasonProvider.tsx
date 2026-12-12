@@ -1,13 +1,15 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { seasonsConfig, type FestivalId, type SeasonId, type SeasonMeta } from "@content/seasons";
 import { getActiveFestival, getSeasonFromDate, isSeasonId } from "./calendar";
+import { fetchLiveWeather, mapWeatherToSeason, type LiveWeather } from "./weather";
 
 type SeasonContextValue = {
   season: SeasonId;
   festival: FestivalId | null;
   meta: SeasonMeta;
+  weather: LiveWeather | null;
   respectful: boolean;
   setSeason: (next: SeasonId) => void;
 };
@@ -19,6 +21,7 @@ const SeasonContext = createContext<SeasonContextValue>({
   season: defaultSeason,
   festival: null,
   meta: seasonsConfig.seasons[defaultSeason],
+  weather: null,
   respectful: false,
   setSeason: () => {},
 });
@@ -34,8 +37,11 @@ const validFestivals: readonly FestivalId[] = [
 export function SeasonProvider({ children }: { children: React.ReactNode }) {
   const [season, setSeasonState] = useState<SeasonId>(defaultSeason);
   const [festival, setFestival] = useState<FestivalId | null>(null);
+  const [weather, setWeather] = useState<LiveWeather | null>(null);
+  const manualOverrideRef = useRef(false);
 
   const setSeason = useCallback((next: SeasonId) => {
+    manualOverrideRef.current = true;
     setSeasonState(next);
     document.documentElement.dataset.season = next;
   }, []);
@@ -43,16 +49,19 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const querySeason = params.get("season");
-    const detected = getSeasonFromDate(new Date(), "Asia/Dhaka");
+    const calendarSeason = getSeasonFromDate(new Date(), "Asia/Dhaka");
 
-    const resolvedSeason: SeasonId = isSeasonId(querySeason)
+    const hasExplicitOverride = isSeasonId(querySeason) || seasonsConfig.mode !== "auto";
+    if (hasExplicitOverride) manualOverrideRef.current = true;
+
+    const initialSeason: SeasonId = isSeasonId(querySeason)
       ? querySeason
       : seasonsConfig.mode !== "auto"
         ? seasonsConfig.mode
-        : detected;
+        : calendarSeason;
 
-    setSeasonState(resolvedSeason);
-    document.documentElement.dataset.season = resolvedSeason;
+    setSeasonState(initialSeason);
+    document.documentElement.dataset.season = initialSeason;
 
     if (seasonsConfig.festivalsEnabled) {
       const qf = params.get("festival") as FestivalId | null;
@@ -67,13 +76,34 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
         delete document.documentElement.dataset.festival;
       }
     }
+
+    // Fetch live Rajshahi weather and adapt season dynamically unless manually overridden
+    if (seasonsConfig.liveWeather) {
+      let cancelled = false;
+      fetchLiveWeather(
+        seasonsConfig.coordinates.latitude,
+        seasonsConfig.coordinates.longitude,
+        "Asia/Dhaka",
+      ).then((live) => {
+        if (cancelled || !live) return;
+        setWeather(live);
+        if (!manualOverrideRef.current) {
+          const weatherSeason = mapWeatherToSeason(live.tempC, live.weatherCode, calendarSeason);
+          setSeasonState(weatherSeason);
+          document.documentElement.dataset.season = weatherSeason;
+        }
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
   }, []);
 
   const meta = seasonsConfig.seasons[season];
   const respectful = Boolean(festival && seasonsConfig.festivals[festival].respectful);
 
   return (
-    <SeasonContext.Provider value={{ season, festival, meta, respectful, setSeason }}>
+    <SeasonContext.Provider value={{ season, festival, meta, weather, respectful, setSeason }}>
       {children}
     </SeasonContext.Provider>
   );
