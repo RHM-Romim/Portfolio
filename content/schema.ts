@@ -13,14 +13,18 @@ export const profileSchema = z.object({
   role: z.string(),
   location: z.string(),
   timeZone: z.string(), // IANA, e.g. "Asia/Dhaka"
+  locationNote: z.string().optional(),
   tldr: z.string(),
   email: z.string().email(),
 });
+
+export const socialIcons = ["globe", "rocket", "download", "mail", "send", "book"] as const;
 
 export const socialSchema = z.object({
   label: z.string(),
   url: z.string(),
   tooltip: z.string().optional(),
+  icon: z.enum(socialIcons).optional(),
   external: z.boolean().default(true),
 });
 
@@ -69,7 +73,11 @@ export const siteSchema = z.object({
   description: z.string(),
   url: z.string().url(),
   themeColor: z.string(),
+  ambientEffects: z.boolean().default(true),
+  easterEggMessage: z.string().default("thanks for stopping by!"),
 });
+
+export type SocialIcon = (typeof socialIcons)[number];
 
 export type Profile = z.infer<typeof profileSchema>;
 export type Social = z.infer<typeof socialSchema>;

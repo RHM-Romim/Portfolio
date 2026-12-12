@@ -35,6 +35,12 @@ body {
   color: var(--bg);
 }
 
+[data-bot-running="true"] .bot-hat {
+  opacity: 1;
+  transform: translateY(-1px) rotate(-12deg);
+  color: #f59e0b;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;

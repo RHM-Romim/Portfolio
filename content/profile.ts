@@ -7,6 +7,7 @@ export const profile = profileSchema.parse({
   role: "AI Automation & ML Engineer",
   location: "Rajshahi, BD",
   timeZone: "Asia/Dhaka",
+  locationNote: "no snow in rajshahi, so i coded it",
   tldr: "tl;dr: Computer Science graduate with a strong foundation in AI, Machine Learning, Generative AI, and workflow automation. Currently building AI agents and automation workflows at Linkfy, focused on practical, scalable, and intelligent solutions.",
   email: "mdrobiulhasanmurshedr+office@gmail.com",
 });

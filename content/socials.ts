@@ -7,15 +7,18 @@ export const socials = z.array(socialSchema).parse([
     label: "linkedin",
     url: "https://linkedin.com/in/rhm-romim",
     tooltip: "linkedin.com/in/rhm-romim",
+    icon: "globe",
   },
   {
     label: "github",
     url: "https://github.com/RHM-Romim",
     tooltip: "github.com/RHM-Romim",
+    icon: "rocket",
   },
   {
     label: "resume",
     url: "/pdfs/resume.pdf",
     tooltip: "Download PDF",
+    icon: "download",
   },
 ]);
