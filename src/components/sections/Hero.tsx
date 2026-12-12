@@ -10,27 +10,8 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
     <MotionSection delay={0}>
       <header className="space-y-4">
         <div className="space-y-1.5">
-          {profile.availability && (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 text-[11px] text-muted">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
-              </span>
-              <span>{profile.availability}</span>
-            </div>
-          )}
-
           <h1 className="text-[20px] font-semibold tracking-tight text-balance">
-            <span className="relative inline-block">
-              H
-              <span
-                aria-hidden
-                className="bot-hat pointer-events-none absolute -top-2.5 -left-1 text-[11px] opacity-0 transition-all duration-300"
-              >
-                ✦
-              </span>
-            </span>
-            ey, I&apos;m {profile.firstName}
+            Hey, I&apos;m {profile.firstName}
           </h1>
 
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-muted">

@@ -1,7 +1,6 @@
 "use client";
 
 import { AmbientCanvas } from "./AmbientCanvas";
-import { BotRunner } from "./BotRunner";
 import { PullCordToggle } from "./PullCordToggle";
 import { StringLights } from "./StringLights";
 
@@ -14,7 +13,6 @@ export function AmbientLayer({ enabled }: { enabled: boolean }) {
       <AmbientCanvas />
       <StringLights />
       <PullCordToggle />
-      <BotRunner />
     </>
   );
 }
