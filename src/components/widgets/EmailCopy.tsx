@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Mail, Saved } from "jiggicons-react";
-import { HandNote } from "@/components/ui/HandNote";
 
 export function EmailCopy({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -11,36 +10,25 @@ export function EmailCopy({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${email}`;
     }
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-      <button
-        type="button"
-        onClick={copy}
-        className="group inline-flex max-w-full cursor-pointer items-center gap-1.5 text-left transition-colors duration-150 hover:text-accent"
-      >
-        {copied ? (
-          <Saved variant="duotone" size={15} animate="mount" className="shrink-0 text-accent" />
-        ) : (
-          <Mail
-            variant="duotone"
-            size={15}
-            animate="hover"
-            className="shrink-0 text-subtle group-hover:text-accent"
-          />
-        )}
-        <span className="truncate text-[13px] underline decoration-line underline-offset-4 transition-colors group-hover:decoration-accent sm:text-[14px]">
-          {email}
-        </span>
-      </button>
-      {copied && (
-        <HandNote className="text-[15px] whitespace-nowrap text-accent">copied :)</HandNote>
+    <button
+      type="button"
+      onClick={copy}
+      title={email}
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-card px-3 py-1.5 text-[13px] font-medium text-fg transition-colors hover:border-accent/50 hover:text-accent"
+    >
+      {copied ? (
+        <Saved variant="duotone" size={15} animate="mount" className="text-accent" />
+      ) : (
+        <Mail variant="duotone" size={15} animate="hover" className="text-subtle" />
       )}
-    </div>
+      <span>{copied ? "Email copied" : "Copy email"}</span>
+    </button>
   );
 }

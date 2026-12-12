@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Book, Saved } from "jiggicons-react";
 import type { Publication } from "@content/schema";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { HandNote } from "@/components/ui/HandNote";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -15,63 +14,62 @@ function BibtexCopy({ bibtex }: { bibtex: string }) {
     try {
       await navigator.clipboard.writeText(bibtex);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       /* ignore */
     }
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <button
-        type="button"
-        onClick={copy}
-        className="inline-flex cursor-pointer items-center gap-1 rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:text-accent"
-      >
-        {copied ? (
-          <Saved variant="duotone" size={12} animate="mount" className="text-accent" />
-        ) : (
-          <Book variant="duotone" size={12} animate="hover" />
-        )}
-        <span>{copied ? "BibTeX copied" : "Copy BibTeX"}</span>
-      </button>
-      {copied && <HandNote className="text-[14px] text-accent">nice :)</HandNote>}
-    </span>
+    <button
+      type="button"
+      onClick={copy}
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-line bg-bg px-2.5 py-1 font-mono text-[11px] font-medium text-subtle transition-colors hover:border-accent/50 hover:text-accent"
+    >
+      {copied ? (
+        <Saved variant="duotone" size={13} animate="mount" className="text-accent" />
+      ) : (
+        <Book variant="duotone" size={13} animate="hover" />
+      )}
+      <span>{copied ? "Copied BibTeX" : "Copy BibTeX"}</span>
+    </button>
   );
 }
 
 export function Publications({ items }: { items: Publication[] }) {
   if (items.length === 0) return null;
   return (
-    <MotionSection delay={0.1}>
-      <section>
+    <MotionSection delay={0.09}>
+      <section id="publications" className="scroll-mt-20">
         <SectionHeading icon="book">Publications</SectionHeading>
-        <ul className="space-y-3">
+        <div className="space-y-3">
           {items.map((pub) => (
-            <li key={pub.title} className="space-y-1">
-              <div className="flex items-start justify-between gap-3">
-                {pub.url ? (
-                  <ExternalLink href={pub.url}>{pub.title}</ExternalLink>
-                ) : (
-                  <span className="font-medium">{pub.title}</span>
-                )}
-                <span className="shrink-0 text-[13px] text-subtle whitespace-nowrap">
-                  {pub.year}
+            <article
+              key={pub.title}
+              className="rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent/40"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center rounded-md bg-surface px-2 py-0.5 font-mono text-[11px] font-medium text-accent">
+                  {pub.venue}
+                  {pub.status ? ` · ${pub.status}` : ""}
                 </span>
+                <span className="font-mono text-[12px] text-subtle">{pub.year}</span>
               </div>
-              <p className="text-muted">
-                {pub.venue}
-                {pub.status ? ` (${pub.status})` : ""}
-              </p>
-              <p className="text-[13px] text-subtle">{pub.authors}</p>
+
+              <h3 className="mt-2.5 text-[15px] leading-snug font-semibold tracking-tight text-fg">
+                {pub.url ? <ExternalLink href={pub.url}>{pub.title}</ExternalLink> : pub.title}
+              </h3>
+
+              <p className="mt-2 text-[13.5px] text-muted">{pub.authors}</p>
+
               {pub.bibtex && (
-                <div className="pt-0.5">
+                <div className="mt-3.5">
                   <BibtexCopy bibtex={pub.bibtex} />
                 </div>
               )}
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
       </section>
     </MotionSection>
   );

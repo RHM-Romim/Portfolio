@@ -11,19 +11,19 @@ import {
   site,
 } from "@content";
 import { Container } from "@/components/layout/Container";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { PortfolioView } from "@/components/PortfolioView";
-import { ThemeToggle } from "@/components/widgets/ThemeToggle";
 import { AmbientLayer } from "@/features/ambient/AmbientLayer";
-import { GiftEasterEgg } from "@/features/ambient/GiftEasterEgg";
 
 // Compose the portfolio here. Content comes from `content/`.
 export default function Home() {
   return (
     <>
       <AmbientLayer enabled={site.ambientEffects} />
+      <Navbar />
       <Container>
-        {!site.ambientEffects && <ThemeToggle />}
         <Hero profile={profile} socials={socials} />
         <PortfolioView
           experience={experience}
@@ -34,7 +34,7 @@ export default function Home() {
           education={education}
           skills={skills}
         />
-        {site.ambientEffects && <GiftEasterEgg message={site.easterEggMessage} />}
+        <Footer name={profile.name} location={profile.location} />
       </Container>
     </>
   );
