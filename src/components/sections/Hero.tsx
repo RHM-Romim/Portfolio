@@ -14,9 +14,9 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
   return (
     <MotionSection delay={0}>
       <header className="space-y-4">
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-start gap-3.5 sm:items-center">
           {avatarSrc && (
-            <div className="size-12 shrink-0 overflow-hidden rounded-xl border border-line/80 bg-surface shadow-xs">
+            <div className="mt-0.5 size-[48px] shrink-0 overflow-hidden rounded-xl border border-line/80 bg-surface shadow-xs sm:mt-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={avatarSrc}
