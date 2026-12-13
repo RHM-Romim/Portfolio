@@ -50,6 +50,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
+  verification: {
+    google: "LnEML6zeyDxPrf0aepjq6onJSnYaPvVAwJ2E2IiSw7U",
+  },
   robots: {
     index: true,
     follow: true,
