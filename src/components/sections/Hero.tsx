@@ -16,14 +16,14 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
       <header className="space-y-4">
         <div className="flex items-center gap-3.5">
           {avatarSrc && (
-            <div className="size-11 shrink-0 overflow-hidden rounded-xl border border-line bg-surface shadow-xs">
+            <div className="size-12 shrink-0 overflow-hidden rounded-xl border border-line/80 bg-surface shadow-xs">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={avatarSrc}
                 alt={profile.name}
-                width={44}
-                height={44}
-                className="size-full object-cover transition-transform duration-200 hover:scale-105"
+                width={48}
+                height={48}
+                className="size-full object-cover object-top transition-transform duration-200 hover:scale-105"
               />
             </div>
           )}
