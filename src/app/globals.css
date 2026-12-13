@@ -82,6 +82,27 @@ body {
   color: var(--bg);
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    --bg: #ffffff;
+    --fg: #111111;
+    --muted: #333333;
+    --subtle: #555555;
+    --line: #d4d4d4;
+    --accent: #111111;
+    --surface: #f4f4f5;
+  }
+}
+
 @keyframes lantern-breathe {
   0%,
   100% {

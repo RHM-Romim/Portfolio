@@ -39,6 +39,19 @@ function BibtexCopy({ bibtex }: { bibtex: string }) {
   );
 }
 
+function AuthorList({ authors }: { authors: string }) {
+  const marker = "Md. Robiul Hasan Murshed Romim";
+  const idx = authors.indexOf(marker);
+  if (idx === -1) return <>{authors}</>;
+  return (
+    <>
+      {authors.slice(0, idx)}
+      <strong className="font-medium text-fg">{marker}</strong>
+      {authors.slice(idx + marker.length)}
+    </>
+  );
+}
+
 export function Publications({ items }: { items: Publication[] }) {
   if (items.length === 0) return null;
   return (
@@ -62,7 +75,9 @@ export function Publications({ items }: { items: Publication[] }) {
                 {pub.venue}
                 {pub.status ? ` (${pub.status})` : ""}
               </p>
-              <p className="text-[13px] text-subtle">{pub.authors}</p>
+              <p className="text-[13px] text-subtle">
+                <AuthorList authors={pub.authors} />
+              </p>
               {pub.bibtex && (
                 <div className="pt-0.5">
                   <BibtexCopy bibtex={pub.bibtex} />

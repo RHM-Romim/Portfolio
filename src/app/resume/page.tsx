@@ -41,8 +41,30 @@ export default function ResumePage() {
         <header className="space-y-1 border-b border-line pb-4">
           <h1 className="text-2xl font-semibold tracking-tight">{profile.name}</h1>
           <p className="text-muted">{profile.role}</p>
-          <p className="text-[12.5px] text-subtle">
-            {profile.location} · {profile.email} · linkedin.com/in/rhm-romim · github.com/RHM-Romim
+          <p className="flex flex-wrap gap-x-2 gap-y-0.5 text-[12.5px] text-subtle">
+            <span>{profile.location}</span>
+            <span>·</span>
+            <a href={`mailto:${profile.email}`} className="underline decoration-line underline-offset-2 hover:text-accent">
+              {profile.email}
+            </a>
+            <span>·</span>
+            <a
+              href="https://linkedin.com/in/rhm-romim"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-line underline-offset-2 hover:text-accent"
+            >
+              linkedin.com/in/rhm-romim
+            </a>
+            <span>·</span>
+            <a
+              href="https://github.com/RHM-Romim"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-line underline-offset-2 hover:text-accent"
+            >
+              github.com/RHM-Romim
+            </a>
           </p>
         </header>
 
