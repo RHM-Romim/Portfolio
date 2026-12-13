@@ -101,6 +101,24 @@ test("Live weather pattern maps accurately to Bangladesh seasons", () => {
   assert.equal(mapWeatherToSeason(24, 0, "basanta", 0), "basanta");
 });
 
+function describeUsAqi(aqi) {
+  if (aqi <= 50) return "Good";
+  if (aqi <= 100) return "Moderate";
+  if (aqi <= 150) return "Sensitive";
+  if (aqi <= 200) return "Unhealthy";
+  if (aqi <= 300) return "Very Unhealthy";
+  return "Hazardous";
+}
+
+test("US EPA AQI categories map accurately", () => {
+  assert.equal(describeUsAqi(32), "Good");
+  assert.equal(describeUsAqi(78), "Moderate");
+  assert.equal(describeUsAqi(128), "Sensitive");
+  assert.equal(describeUsAqi(189), "Unhealthy");
+  assert.equal(describeUsAqi(245), "Very Unhealthy");
+  assert.equal(describeUsAqi(320), "Hazardous");
+});
+
 // WCAG 2.1 contrast verification across all 12 seasonal + 2 Ekushey palettes in seasons.css
 function hexToRgb(hex) {
   const clean = hex.replace("#", "");

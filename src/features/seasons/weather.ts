@@ -5,10 +5,13 @@ export type LiveWeather = {
   weatherCode: number;
   precipitationMm: number;
   condition: string;
+  aqi?: number;
+  aqiLabel?: string;
+  pm25?: number;
   fetchedAt: number;
 };
 
-const CACHE_KEY = "portfolio_live_weather_v2";
+const CACHE_KEY = "portfolio_live_weather_v3";
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 /** Human-readable short condition label from WMO weather code + actual precipitation. */
@@ -24,11 +27,20 @@ export function describeWeatherCode(code: number, precipitationMm = 0): string {
   return "mild";
 }
 
+/** Standard US EPA AQI category label. */
+export function describeUsAqi(aqi: number): string {
+  if (aqi <= 50) return "Good";
+  if (aqi <= 100) return "Moderate";
+  if (aqi <= 150) return "Sensitive";
+  if (aqi <= 200) return "Unhealthy";
+  if (aqi <= 300) return "Very Unhealthy";
+  return "Hazardous";
+}
+
 /**
  * Anchors to Bangladesh's revised Bangla calendar season, and only overrides when
  * live Rajshahi weather is genuinely significant (real rainfall >= 0.5mm, cold snap <= 16°C,
- * dense cool fog, or heatwave >= 34°C) — so trace 0.03mm drizzle in December never
- * falsely switches Hemanta into Monsoon (Barsha).
+ * dense cool fog, or heatwave >= 34°C).
  */
 export function mapWeatherToSeason(
   tempC: number,
@@ -36,7 +48,6 @@ export function mapWeatherToSeason(
   calendarSeason: SeasonId,
   precipitationMm = 0,
 ): SeasonId {
-  // Real rainfall (moderate/heavy rain, showers, or thunderstorm with >= 0.5mm precip) -> Barsha
   const isSignificantRain =
     ((weatherCode >= 61 && weatherCode <= 67) ||
       (weatherCode >= 80 && weatherCode <= 82) ||
@@ -44,18 +55,18 @@ export function mapWeatherToSeason(
     precipitationMm >= 0.5;
   if (isSignificantRain) return "barsha";
 
-  // Genuine cold snap or cool winter fog -> Sheet
   const isCoolFog = (weatherCode === 45 || weatherCode === 48) && tempC <= 20;
   if (isCoolFog || tempC <= 16) return "sheet";
 
-  // Genuine heatwave -> Grishma
   if (tempC >= 34) return "grishma";
 
-  // Otherwise stay faithful to the real Bangladesh calendar season
   return calendarSeason;
 }
 
-/** Fetches current weather from Open-Meteo (free, no API key, CORS-enabled) with 15m cache. */
+/**
+ * Fetches live weather + US AQI in parallel from Open-Meteo (ECMWF / Copernicus CAMS)
+ * with 15-minute sessionStorage caching. Free, no API key, CORS-enabled.
+ */
 export async function fetchLiveWeather(
   latitude: number,
   longitude: number,
@@ -73,24 +84,52 @@ export async function fetchLiveWeather(
     /* ignore storage errors */
   }
 
+  const tz = encodeURIComponent(timeZone);
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,precipitation&timezone=${tz}`;
+  const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=us_aqi,pm2_5&timezone=${tz}`;
+
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,precipitation&timezone=${encodeURIComponent(timeZone)}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
+    const [weatherRes, aqiRes] = await Promise.allSettled([
+      fetch(weatherUrl, { signal: AbortSignal.timeout(6000) }),
+      fetch(aqiUrl, { signal: AbortSignal.timeout(6000) }),
+    ]);
+
+    if (weatherRes.status !== "fulfilled" || !weatherRes.value.ok) return null;
+    const weatherData = (await weatherRes.value.json()) as {
       current?: { temperature_2m?: number; weather_code?: number; precipitation?: number };
     };
 
-    const tempC = data.current?.temperature_2m;
-    const weatherCode = data.current?.weather_code;
-    const precipitationMm = data.current?.precipitation ?? 0;
+    const tempC = weatherData.current?.temperature_2m;
+    const weatherCode = weatherData.current?.weather_code;
+    const precipitationMm = weatherData.current?.precipitation ?? 0;
     if (typeof tempC !== "number" || typeof weatherCode !== "number") return null;
+
+    let aqi: number | undefined;
+    let pm25: number | undefined;
+    if (aqiRes.status === "fulfilled" && aqiRes.value.ok) {
+      try {
+        const aqiData = (await aqiRes.value.json()) as {
+          current?: { us_aqi?: number; pm2_5?: number };
+        };
+        if (typeof aqiData.current?.us_aqi === "number") {
+          aqi = Math.round(aqiData.current.us_aqi);
+        }
+        if (typeof aqiData.current?.pm2_5 === "number") {
+          pm25 = Math.round(aqiData.current.pm2_5 * 10) / 10;
+        }
+      } catch {
+        /* ignore AQI parse error */
+      }
+    }
 
     const weather: LiveWeather = {
       tempC: Math.round(tempC),
       weatherCode,
       precipitationMm,
       condition: describeWeatherCode(weatherCode, precipitationMm),
+      aqi,
+      aqiLabel: aqi !== undefined ? describeUsAqi(aqi) : undefined,
+      pm25,
       fetchedAt: Date.now(),
     };
 
