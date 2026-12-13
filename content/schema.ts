@@ -7,6 +7,7 @@ export const tracks = ["engineering", "research", "both"] as const;
 const badge = z.object({
   letter: z.string().length(1),
   color: z.enum(badgeColors),
+  logo: z.string().optional(),
 });
 
 export const profileSchema = z.object({

@@ -8,6 +8,6 @@ export const education = z.array(educationSchema).parse([
     detail: "CGPA 3.67/4.00",
     start: "07/22",
     end: "08/26",
-    badge: { letter: "V", color: "violet" },
+    badge: { letter: "V", color: "violet", logo: "/logos/varendra.png" },
   },
 ]);
