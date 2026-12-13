@@ -21,13 +21,18 @@ export function AppBadge({
   if (logo) {
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
     const src = logo.startsWith("/") && basePath ? `${basePath}${logo}` : logo;
+    const isSvg = logo.endsWith(".svg");
     return (
       <span
         aria-hidden
-        className="inline-flex size-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[5px] border border-black/10 bg-white/95 p-[1.5px] shadow-[0_1px_2px_rgba(0,0,0,0.16)]"
+        className={
+          isSvg
+            ? "inline-flex size-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[5px] shadow-[0_1px_2px_rgba(0,0,0,0.22)]"
+            : "inline-flex size-[20px] shrink-0 items-center justify-center overflow-hidden rounded-[5px] border border-black/10 bg-white/95 p-[1.5px] shadow-[0_1px_2px_rgba(0,0,0,0.16)]"
+        }
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" width={18} height={18} className="size-full object-contain" />
+        <img src={src} alt="" width={20} height={20} className="size-full object-contain" />
       </span>
     );
   }

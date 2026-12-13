@@ -90,9 +90,15 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
         if (cancelled || !live) return;
         setWeather(live);
         if (!manualOverrideRef.current) {
-          const weatherSeason = mapWeatherToSeason(live.tempC, live.weatherCode, calendarSeason);
+          const weatherSeason = mapWeatherToSeason(
+            live.tempC,
+            live.weatherCode,
+            calendarSeason,
+            live.precipitationMm,
+          );
           setSeasonState(weatherSeason);
           document.documentElement.dataset.season = weatherSeason;
+          syncMetaThemeColor(undefined, weatherSeason);
         }
       });
       return () => {

@@ -10,7 +10,7 @@ export const featuredProject = projectSchema.parse({
   description:
     "Real-time intrusion detection system combining Suricata and XGBoost classification to detect anomalous network traffic in SME environments.",
   highlights: [],
-  badge: { letter: "N", color: "indigo" },
+  badge: { letter: "N", color: "indigo", logo: "/logos/network-ids.svg" },
 });
 
 // Other projects. Add an object to add a project.
@@ -22,6 +22,6 @@ export const moreProjects = z.array(projectSchema).parse([
     tags: ["Python", "Scikit-learn", "Pandas"],
     description:
       "Predictive ML pipeline for heart disease risk classification from clinical patient data.",
-    badge: { letter: "H", color: "rose" },
+    badge: { letter: "H", color: "rose", logo: "/logos/heart-ml.svg" },
   },
 ]);

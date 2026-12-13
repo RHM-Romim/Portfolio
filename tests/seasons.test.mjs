@@ -73,32 +73,32 @@ test("Bangladesh festival date detection", () => {
   assert.equal(getActiveFestival(new Date("2026-12-12T06:00:00Z")), null);
 });
 
-function mapWeatherToSeason(tempC, weatherCode, calendarSeason) {
-  const isRainy =
-    (weatherCode >= 51 && weatherCode <= 67) ||
-    (weatherCode >= 80 && weatherCode <= 82) ||
-    (weatherCode >= 95 && weatherCode <= 99);
-  if (isRainy) return "barsha";
-  if (weatherCode === 45 || weatherCode === 48 || tempC <= 18) return "sheet";
-  if (tempC >= 32) return "grishma";
-  if (tempC >= 26) {
-    if (calendarSeason === "basanta" || calendarSeason === "grishma") return calendarSeason;
-    if (weatherCode <= 2) return "sharat";
-    return "hemanta";
-  }
-  if (calendarSeason === "basanta" || calendarSeason === "sharat") return calendarSeason;
-  return "hemanta";
+function mapWeatherToSeason(tempC, weatherCode, calendarSeason, precipitationMm = 0) {
+  const isSignificantRain =
+    ((weatherCode >= 61 && weatherCode <= 67) ||
+      (weatherCode >= 80 && weatherCode <= 82) ||
+      (weatherCode >= 95 && weatherCode <= 99)) &&
+    precipitationMm >= 0.5;
+  if (isSignificantRain) return "barsha";
+  if (((weatherCode === 45 || weatherCode === 48) && tempC <= 20) || tempC <= 16) return "sheet";
+  if (tempC >= 34) return "grishma";
+  return calendarSeason;
 }
 
 test("Live weather pattern maps accurately to Bangladesh seasons", () => {
-  assert.equal(mapWeatherToSeason(28, 63, "hemanta"), "barsha"); // rain -> barsha
-  assert.equal(mapWeatherToSeason(25, 95, "grishma"), "barsha"); // thunderstorm -> barsha
-  assert.equal(mapWeatherToSeason(15, 0, "hemanta"), "sheet"); // cool <= 18C -> sheet
-  assert.equal(mapWeatherToSeason(22, 45, "hemanta"), "sheet"); // foggy -> sheet
-  assert.equal(mapWeatherToSeason(35, 0, "basanta"), "grishma"); // hot >= 32C -> grishma
-  assert.equal(mapWeatherToSeason(29, 1, "hemanta"), "sharat"); // warm & clear -> sharat
-  assert.equal(mapWeatherToSeason(23, 2, "hemanta"), "hemanta"); // mild -> hemanta
-  assert.equal(mapWeatherToSeason(24, 0, "basanta"), "basanta"); // mild spring -> basanta
+  // Trace drizzle (0.03mm) in December must NOT hijack Hemanta into Barsha
+  assert.equal(mapWeatherToSeason(23, 51, "hemanta", 0.03), "hemanta");
+  // Real rainfall (>= 0.5mm) -> barsha
+  assert.equal(mapWeatherToSeason(28, 63, "hemanta", 2.4), "barsha");
+  assert.equal(mapWeatherToSeason(25, 95, "grishma", 4.1), "barsha");
+  // Cold snap <= 16C or cool fog -> sheet
+  assert.equal(mapWeatherToSeason(15, 0, "hemanta", 0), "sheet");
+  assert.equal(mapWeatherToSeason(18, 45, "hemanta", 0), "sheet");
+  // Heatwave >= 34C -> grishma
+  assert.equal(mapWeatherToSeason(36, 0, "basanta", 0), "grishma");
+  // Normal mild weather respects calendar season
+  assert.equal(mapWeatherToSeason(23, 2, "hemanta", 0), "hemanta");
+  assert.equal(mapWeatherToSeason(24, 0, "basanta", 0), "basanta");
 });
 
 // WCAG 2.1 contrast verification across all 12 seasonal + 2 Ekushey palettes in seasons.css
