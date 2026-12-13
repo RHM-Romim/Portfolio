@@ -520,6 +520,16 @@ export function SeasonalCanvas() {
           }
         }
 
+        // Gently feather particle opacity behind the central reading column on desktop/tablet
+        // so typography stays crisp while left/right margins remain vivid.
+        if (width >= 640 && p.life === undefined) {
+          const distFromCenter = Math.abs(p.x - width * 0.5);
+          if (distFromCenter < 270) {
+            const edgeBlend = Math.max(0, (distFromCenter - 210) / 60);
+            effectiveAlpha *= 0.32 + 0.68 * edgeBlend;
+          }
+        }
+
         // 1. BARSHA — Monsoon Rain
         if (s === "barsha") {
           p.x += p.vx;

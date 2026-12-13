@@ -208,7 +208,7 @@ export function PullCordToggle() {
           {/* GPU-cheap soft radial halo (no expensive CSS blur filter, stays inside viewport) */}
           <span
             aria-hidden
-            className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[74px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-300"
+            className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[66px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-300 md:size-[74px]"
             style={{
               opacity: isNight ? 0.72 : 0,
               background:
