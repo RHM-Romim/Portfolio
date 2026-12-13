@@ -1,8 +1,10 @@
 "use client";
 
 import { seasonsConfig } from "@content/seasons";
+import { site } from "@content/site";
 import { SEASON_IDS } from "@/features/seasons/calendar";
 import { useSeason } from "@/features/seasons/SeasonProvider";
+import { playSoftTick } from "@/lib/sound";
 
 /** Quiet seasonal footer bar showing live Rajshahi weather + 6-season preview dots. */
 export function GiftEasterEgg() {
@@ -27,7 +29,10 @@ export function GiftEasterEgg() {
             <button
               key={id}
               type="button"
-              onClick={() => setSeason(id)}
+              onClick={() => {
+                if (site.soundEffects) playSoftTick();
+                setSeason(id);
+              }}
               title={`${item.nameEn} (${item.nameBn})`}
               aria-label={`Preview ${item.nameEn}`}
               aria-pressed={active}

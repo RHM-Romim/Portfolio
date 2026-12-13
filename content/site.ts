@@ -8,5 +8,6 @@ export const site = siteSchema.parse({
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   themeColor: "#FFFBF4",
   ambientEffects: true,
+  soundEffects: true,
   easterEggMessage: "thanks for stopping by!",
 });

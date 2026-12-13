@@ -2,6 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { site } from "@content/site";
+import { playThemeToggleSound } from "@/lib/sound";
 
 type Theme = "day" | "night";
 type ToggleOrigin = { x: number; y: number };
@@ -63,6 +65,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const root = document.documentElement;
     const next: Theme = root.dataset.theme === "night" ? "day" : "night";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (site.soundEffects) {
+      playThemeToggleSound(next === "night");
+    }
 
     const applyTheme = () => {
       root.dataset.theme = next;

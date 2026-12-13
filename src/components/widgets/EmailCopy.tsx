@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Mail, Saved } from "jiggicons-react";
+import { site } from "@content/site";
 import { HandNote } from "@/components/ui/HandNote";
+import { playSoftConfirm } from "@/lib/sound";
 
 export function EmailCopy({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -10,6 +12,7 @@ export function EmailCopy({ email }: { email: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
+      if (site.soundEffects) playSoftConfirm();
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {

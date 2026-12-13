@@ -86,6 +86,7 @@ export const siteSchema = z.object({
   url: z.string().url(),
   themeColor: z.string(),
   ambientEffects: z.boolean().default(true),
+  soundEffects: z.boolean().default(true),
   easterEggMessage: z.string().default("thanks for stopping by!"),
 });
 

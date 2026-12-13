@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@content/site";
+import { playSoftTick } from "@/lib/sound";
 import type {
   Education as EducationItem,
   Experience as ExperienceItem,
@@ -65,7 +67,10 @@ export function PortfolioView({
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setMode(tab.id)}
+              onClick={() => {
+                if (site.soundEffects && mode !== tab.id) playSoftTick();
+                setMode(tab.id);
+              }}
               className={`cursor-pointer rounded-full px-2.5 py-0.5 transition-colors duration-150 ${
                 active
                   ? "bg-accent font-medium text-bg"

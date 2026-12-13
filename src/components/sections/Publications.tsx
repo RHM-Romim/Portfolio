@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { Book, Saved } from "jiggicons-react";
+import { site } from "@content/site";
 import type { Publication } from "@content/schema";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { playSoftConfirm } from "@/lib/sound";
 
 function BibtexCopy({ bibtex }: { bibtex: string }) {
   const [copied, setCopied] = useState(false);
@@ -13,6 +15,7 @@ function BibtexCopy({ bibtex }: { bibtex: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(bibtex);
+      if (site.soundEffects) playSoftConfirm();
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
