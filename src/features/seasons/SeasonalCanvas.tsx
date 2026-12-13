@@ -116,7 +116,7 @@ export function SeasonalCanvas() {
         return {
           x: px,
           y: py,
-          size: (16 + Math.random() * 24) * depth,
+          size: (18 + Math.random() * 24) * depth,
           vx: (Math.random() - 0.5) * 0.18,
           vy: -(0.16 + Math.random() * 0.24) * depth,
           ivx: Math.cos(angle) * burstSpeed * 0.7,
@@ -125,10 +125,10 @@ export function SeasonalCanvas() {
           vrot: 0,
           tumble: 0,
           vtumble: 0,
-          alpha: (0.14 + Math.random() * 0.18) * depth,
+          alpha: (0.24 + Math.random() * 0.24) * depth,
           phase: Math.random() * Math.PI * 2,
           depth,
-          variant: Math.random() < 0.35 ? 1 : 0,
+          variant: Math.random() < 0.4 ? 1 : 0,
           life: burst ? 1 : undefined,
         };
       }
@@ -176,12 +176,12 @@ export function SeasonalCanvas() {
       }
 
       // Basanta
-      const isBlossom = Math.random() < 0.28;
+      const isBlossom = Math.random() < 0.32;
       return {
         x: px,
         y: py,
-        size: (isBlossom ? 10 + Math.random() * 6 : 10 + Math.random() * 8) * depth,
-        vx: (0.18 + Math.random() * 0.32) * (Math.random() < 0.7 ? 1 : -0.4),
+        size: (isBlossom ? 10.5 + Math.random() * 6 : 10.5 + Math.random() * 8) * depth,
+        vx: (0.16 + Math.random() * 0.28) * (Math.random() < 0.55 ? 1 : -1),
         vy: (0.34 + Math.random() * 0.38) * depth,
         ivx: Math.cos(angle) * burstSpeed,
         ivy: Math.sin(angle) * burstSpeed,
@@ -189,7 +189,7 @@ export function SeasonalCanvas() {
         vrot: (Math.random() - 0.5) * 0.018,
         tumble: Math.random() * Math.PI * 2,
         vtumble: 0.018 + Math.random() * 0.016,
-        alpha: (0.26 + Math.random() * 0.24) * depth,
+        alpha: (0.34 + Math.random() * 0.26) * depth,
         phase: Math.random() * Math.PI * 2,
         depth,
         variant: isBlossom ? 1 : 0,
@@ -203,19 +203,28 @@ export function SeasonalCanvas() {
         s === "barsha"
           ? mobile
             ? 28
-            : 48
+            : 52
           : s === "sheet"
             ? mobile
               ? 20
-              : 38
-            : s === "grishma" || s === "sharat"
+              : 40
+            : s === "grishma"
               ? mobile
-                ? 10
-                : 18
-              : mobile
-                ? 13
-                : 24;
-      return Array.from({ length: count }, () => createOne(s));
+                ? 14
+                : 26
+              : s === "sharat"
+                ? mobile
+                  ? 12
+                  : 22
+                : mobile
+                  ? 16
+                  : 32;
+      // Stratified horizontal spawn guarantees balanced left & right margin coverage from frame 1.
+      return Array.from({ length: count }, (_, idx) => {
+        const span = s === "barsha" ? width + 160 : width;
+        const stratifiedX = ((idx + Math.random()) / count) * span;
+        return createOne(s, stratifiedX);
+      });
     };
 
     let particles = makeParticles(season);
@@ -614,7 +623,7 @@ export function SeasonalCanvas() {
 
           ctx.save();
           ctx.translate(p.x, p.y);
-          const rgb = lerpRgb([186, 114, 62], [224, 172, 122], nightMix);
+          const rgb = lerpRgb([168, 92, 42], [224, 172, 122], nightMix);
           drawSummerBokeh(p.size, rgb, effectiveAlpha, p.variant === 1);
           ctx.restore();
           continue;
@@ -630,6 +639,7 @@ export function SeasonalCanvas() {
               p.y = Math.random() * height;
             }
             if (p.y > height + p.size * 2) p.y = -p.size * 2;
+            if (p.y < -p.size * 2) p.y = height + p.size * 2;
           }
           if (!shouldDraw) continue;
 
@@ -686,8 +696,8 @@ export function SeasonalCanvas() {
         if (p.variant === 0) {
           ctx.scale(1, 0.48 + 0.52 * Math.abs(Math.cos(p.tumble)));
         }
-        const rgbBase = lerpRgb([164, 76, 98], [224, 158, 174], nightMix);
-        const rgbTip = lerpRgb([212, 134, 152], [246, 206, 216], nightMix);
+        const rgbBase = lerpRgb([152, 62, 86], [224, 158, 174], nightMix);
+        const rgbTip = lerpRgb([198, 110, 132], [246, 206, 216], nightMix);
         if (p.variant === 1) {
           drawSpringBlossom(p.size, rgbBase, rgbTip, effectiveAlpha);
         } else {
