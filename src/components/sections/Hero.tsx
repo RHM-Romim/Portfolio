@@ -5,21 +5,42 @@ import { EmailCopy } from "@/components/widgets/EmailCopy";
 import { LiveClock } from "@/components/widgets/LiveClock";
 
 export function Hero({ profile, socials }: { profile: Profile; socials: Social[] }) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const avatarSrc =
+    profile.avatar && profile.avatar.startsWith("/") && basePath
+      ? `${basePath}${profile.avatar}`
+      : profile.avatar;
+
   return (
     <MotionSection delay={0}>
       <header className="space-y-4">
-        <div className="space-y-1.5">
-          <h1 className="text-[20px] font-semibold tracking-tight text-balance">
-            Hey, I&apos;m {profile.firstName}
-          </h1>
+        <div className="flex items-center gap-3.5">
+          {avatarSrc && (
+            <div className="size-11 shrink-0 overflow-hidden rounded-xl border border-line bg-surface shadow-xs">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={avatarSrc}
+                alt={profile.name}
+                width={44}
+                height={44}
+                className="size-full object-cover transition-transform duration-200 hover:scale-105"
+              />
+            </div>
+          )}
 
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-muted">
-            <p>{profile.role}</p>
-            <LiveClock
-              location={profile.location}
-              timeZone={profile.timeZone}
-              note={profile.locationNote}
-            />
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="text-[20px] leading-tight font-semibold tracking-tight text-balance">
+              Hey, I&apos;m {profile.firstName}
+            </h1>
+
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-muted">
+              <p>{profile.role}</p>
+              <LiveClock
+                location={profile.location}
+                timeZone={profile.timeZone}
+                note={profile.locationNote}
+              />
+            </div>
           </div>
         </div>
 
