@@ -30,16 +30,7 @@ function RollingChar({ char }: { char: string }) {
   );
 }
 
-function getAqiDotClass(aqi: number): string {
-  if (aqi <= 50) return "bg-emerald-500";
-  if (aqi <= 100) return "bg-amber-400";
-  if (aqi <= 150) return "bg-orange-400";
-  if (aqi <= 200) return "bg-rose-500";
-  if (aqi <= 300) return "bg-purple-500";
-  return "bg-red-800";
-}
-
-/** Rolling-digit live clock + live Rajshahi US AQI (Open-Meteo CAMS) + click note toggle. */
+/** Rolling-digit live clock + click-to-toggle playful location note (bidyut.cc style). */
 export function LiveClock({
   location,
   timeZone,
@@ -52,11 +43,8 @@ export function LiveClock({
   const [time, setTime] = useState("");
   const [showNote, setShowNote] = useState(false);
   const { meta, weather } = useSeason();
-
   const displayNote = weather
-    ? weather.aqi !== undefined
-      ? `${weather.tempC}°c · ${weather.condition} · AQI ${weather.aqi} (${weather.aqiLabel})`
-      : `${weather.tempC}°c · ${weather.condition} · ${meta.nameEn.toLowerCase()}`
+    ? `${weather.tempC}°c · ${weather.condition} · ${meta.nameEn.toLowerCase()}`
     : meta.note || note;
 
   useEffect(() => {
@@ -83,21 +71,6 @@ export function LiveClock({
           <RollingChar key={i} char={c} />
         ))}
       </span>
-      {weather?.aqi !== undefined && (
-        <>
-          <span className="mx-1.5 opacity-50">|</span>
-          <span
-            className="inline-flex items-center gap-1"
-            title={`Rajshahi US AQI: ${weather.aqi} (${weather.aqiLabel})${weather.pm25 !== undefined ? ` · PM2.5 ${weather.pm25} μg/m³` : ""}`}
-          >
-            <span
-              aria-hidden
-              className={`size-1.5 rounded-full ${getAqiDotClass(weather.aqi)}`}
-            />
-            <span>AQI {weather.aqi}</span>
-          </span>
-        </>
-      )}
     </span>
   );
 
@@ -107,7 +80,7 @@ export function LiveClock({
     <button
       type="button"
       onClick={() => setShowNote((v) => !v)}
-      title="Click for live weather & AQI details"
+      title="Click for seasonal note"
       className="inline-flex cursor-pointer items-center text-right transition-colors hover:text-accent"
     >
       {showNote ? (
