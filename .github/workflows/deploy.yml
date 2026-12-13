@@ -35,8 +35,8 @@ jobs:
 
       - name: Build static site
         env:
-          NEXT_PUBLIC_BASE_PATH: /Portfolio
-          NEXT_PUBLIC_SITE_URL: https://rhm-romim.github.io/Portfolio
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://rhm-romim.github.io
         run: npm run build
 
       - name: Add .nojekyll

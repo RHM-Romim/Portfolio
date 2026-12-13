@@ -1,0 +1,16 @@
+{
+  "name": "Romim — MD Robiul Hasan Murshed Romim",
+  "short_name": "Romim",
+  "description": "AI/ML Engineer & Researcher in Rajshahi, Bangladesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#fbfaf6",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
