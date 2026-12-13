@@ -71,22 +71,24 @@ export function SeasonalCanvas() {
       const burstSpeed = burst ? 1.4 + Math.random() * 2.2 : 0;
 
       if (s === "barsha") {
+        // Two natural depth layers: plump glossy foreground teardrops & softer mist droplets
+        const isForeground = depth > 0.74;
         return {
           x: x ?? Math.random() * (width + 160),
           y: py,
-          size: (22 + Math.random() * 20) * depth,
-          vx: (-1.25 - Math.random() * 0.65) * depth,
-          vy: (6.4 + Math.random() * 3.8) * depth,
+          size: (isForeground ? 12 + Math.random() * 7 : 8 + Math.random() * 5) * depth,
+          vx: (-0.55 - Math.random() * 0.45) * depth,
+          vy: (2.8 + Math.random() * 2.1) * depth,
           ivx: 0,
           ivy: 0,
           rot: 0,
           vrot: 0,
           tumble: 0,
           vtumble: 0,
-          alpha: (0.28 + Math.random() * 0.28) * depth,
+          alpha: (isForeground ? 0.36 + Math.random() * 0.24 : 0.2 + Math.random() * 0.16) * depth,
           phase: Math.random() * Math.PI * 2,
           depth,
-          variant: 0,
+          variant: isForeground ? 1 : 0,
         };
       }
 
@@ -430,6 +432,69 @@ export function SeasonalCanvas() {
       ctx.fill();
     };
 
+    const drawRaindrop = (h: number, rgb: string, nightMixVal: number, alpha: number) => {
+      // Natural falling water teardrop: slender curved upper tail into a plump glossy belly
+      const w = h * 0.48;
+      const topY = -h * 0.58;
+      const botY = h * 0.42;
+
+      ctx.beginPath();
+      ctx.moveTo(0, topY);
+      ctx.bezierCurveTo(
+        w * 0.18,
+        topY + h * 0.34,
+        w * 0.56,
+        botY - h * 0.28,
+        w * 0.5,
+        botY - w * 0.34,
+      );
+      ctx.bezierCurveTo(
+        w * 0.44,
+        botY + w * 0.1,
+        -w * 0.44,
+        botY + w * 0.1,
+        -w * 0.5,
+        botY - w * 0.34,
+      );
+      ctx.bezierCurveTo(
+        -w * 0.56,
+        botY - h * 0.28,
+        -w * 0.18,
+        topY + h * 0.34,
+        0,
+        topY,
+      );
+      ctx.closePath();
+
+      // Translucent watery fill (delicate tail fading into rich liquid belly)
+      const grad = ctx.createLinearGradient(0, topY, 0, botY);
+      grad.addColorStop(0, `rgba(${rgb}, ${(alpha * 0.12).toFixed(3)})`);
+      grad.addColorStop(0.52, `rgba(${rgb}, ${(alpha * 0.52).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${rgb}, ${(alpha * 0.92).toFixed(3)})`);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle watery rim so droplets look crisp and liquid against both Day & Night themes
+      ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.45).toFixed(3)})`;
+      ctx.lineWidth = 0.65;
+      ctx.stroke();
+
+      // Curved specular light-catch glint inside the droplet belly
+      ctx.beginPath();
+      ctx.ellipse(
+        -w * 0.17,
+        botY - w * 0.34,
+        Math.max(0.65, w * 0.11),
+        Math.max(1.3, h * 0.13),
+        -0.22,
+        0,
+        Math.PI * 2,
+      );
+      const shineAlpha = Math.min(0.82, alpha * (0.62 + nightMixVal * 0.25));
+      ctx.fillStyle = `rgba(255, 255, 255, ${shineAlpha.toFixed(3)})`;
+      ctx.fill();
+    };
+
     const lerpRgb = (day: [number, number, number], night: [number, number, number], t: number) =>
       `${Math.round(day[0] + (night[0] - day[0]) * t)}, ${Math.round(day[1] + (night[1] - day[1]) * t)}, ${Math.round(day[2] + (night[2] - day[2]) * t)}`;
 
@@ -459,15 +524,7 @@ export function SeasonalCanvas() {
         flashAlpha *= 0.88;
       }
 
-      if (s === "barsha" && ripples.length < 5 && Math.random() < 0.03) {
-        ripples.push({
-          x: Math.random() * width,
-          y: height - 10 - Math.random() * 44,
-          r: 2,
-          maxR: 22 + Math.random() * 16,
-          alpha: 0.2,
-        });
-      }
+      // Barsha: landing ripples are spawned organically when droplets reach the bottom margin
 
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
@@ -545,38 +602,37 @@ export function SeasonalCanvas() {
         }
         const shouldDraw = effectiveAlpha >= 0.015;
 
-        // 1. BARSHA — Monsoon Rain
+        // 1. BARSHA — Natural Glossy Monsoon Raindrops
         if (s === "barsha") {
           p.x += p.vx;
           p.y += p.vy;
-          if (p.y > height + 48 || p.x < -48) {
-            p.y = -48;
-            p.x = Math.random() * (width + 180);
+          if (p.y > height + 28 || p.x < -28) {
+            // Spawn a gentle landing ripple in the margins when a foreground droplet hits bottom
+            const inMargin = width < 640 || Math.abs(p.x - width * 0.5) >= 265;
+            if (p.y > height + 28 && p.variant === 1 && inMargin && ripples.length < 6 && Math.random() < 0.35) {
+              ripples.push({
+                x: p.x,
+                y: height - 10 - Math.random() * 24,
+                r: 2.5,
+                maxR: 18 + Math.random() * 14,
+                alpha: 0.24,
+              });
+            }
+            p.y = -28 - Math.random() * 40;
+            p.x = Math.random() * (width + 140);
             p.ivx = 0;
             p.ivy = 0;
           }
           if (!shouldDraw) continue;
-          const dxLine = (p.vx + p.ivx) * 2.4;
-          const endX = p.x + dxLine;
-          const endY = p.y + p.size;
-          const grad = ctx.createLinearGradient(p.x, p.y, endX, endY);
-          const rgb = lerpRgb([31, 90, 96], [145, 199, 207], nightMix);
-          grad.addColorStop(0, `rgba(${rgb}, 0)`);
-          grad.addColorStop(0.65, `rgba(${rgb}, ${(effectiveAlpha * 0.72).toFixed(3)})`);
-          grad.addColorStop(1, `rgba(${rgb}, ${effectiveAlpha.toFixed(3)})`);
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(endX, endY);
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 2.0 * p.depth;
-          ctx.lineCap = "round";
-          ctx.stroke();
 
-          // Subtle rounded droplet head at the leading tip
-          ctx.beginPath();
-          ctx.arc(endX, endY, 1.35 * p.depth, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.85, effectiveAlpha * 1.15).toFixed(3)})`;
-          ctx.fill();
+          // Tilt each droplet naturally along its exact fall + cursor-deflection vector
+          const tilt = Math.atan2(-(p.vx + p.ivx), Math.max(1.2, p.vy + p.ivy));
+          const rgb = lerpRgb([31, 90, 96], [145, 199, 207], nightMix);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(tilt);
+          drawRaindrop(p.size, rgb, nightMix, effectiveAlpha);
+          ctx.restore();
           continue;
         }
 

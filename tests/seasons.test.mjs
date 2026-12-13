@@ -80,8 +80,8 @@ function mapWeatherToSeason(tempC, weatherCode, calendarSeason, precipitationMm 
       (weatherCode >= 95 && weatherCode <= 99)) &&
     precipitationMm >= 0.5;
   if (isSignificantRain) return "barsha";
-  if (((weatherCode === 45 || weatherCode === 48) && tempC <= 20) || tempC <= 16) return "sheet";
-  if (tempC >= 34) return "grishma";
+  if (((weatherCode === 45 || weatherCode === 48) && tempC <= 18) || tempC <= 16) return "sheet";
+  if (tempC >= 36) return "grishma";
   return calendarSeason;
 }
 
@@ -91,13 +91,14 @@ test("Live weather pattern maps accurately to Bangladesh seasons", () => {
   // Real rainfall (>= 0.5mm) -> barsha
   assert.equal(mapWeatherToSeason(28, 63, "hemanta", 2.4), "barsha");
   assert.equal(mapWeatherToSeason(25, 95, "grishma", 4.1), "barsha");
-  // Cold snap <= 16C or cool fog -> sheet
+  // Cold snap <= 16C or cool fog <= 18C -> sheet
   assert.equal(mapWeatherToSeason(15, 0, "hemanta", 0), "sheet");
   assert.equal(mapWeatherToSeason(18, 45, "hemanta", 0), "sheet");
-  // Heatwave >= 34C -> grishma
+  // Warm 34C afternoon stays true to calendar season; extreme >= 36C -> grishma
+  assert.equal(mapWeatherToSeason(34, 0, "hemanta", 0), "hemanta");
   assert.equal(mapWeatherToSeason(36, 0, "basanta", 0), "grishma");
   // Normal mild weather respects calendar season
-  assert.equal(mapWeatherToSeason(23, 2, "hemanta", 0), "hemanta");
+  assert.equal(mapWeatherToSeason(22, 3, "hemanta", 0), "hemanta");
   assert.equal(mapWeatherToSeason(24, 0, "basanta", 0), "basanta");
 });
 

@@ -9,7 +9,7 @@ import { isSoundMuted, playSoftTick, setSoundMuted } from "@/lib/sound";
 
 /** Quiet seasonal footer bar: live Rajshahi weather + subtle mute switch + 6-season preview dots. */
 export function GiftEasterEgg() {
-  const { season, meta, weather, setSeason } = useSeason();
+  const { season, meta, weather, isPreview, setSeason, resetToLive } = useSeason();
   const [muted, setMuted] = useState(false);
 
   useEffect(() => {
@@ -25,10 +25,25 @@ export function GiftEasterEgg() {
 
   return (
     <footer className="mt-4 flex items-center justify-between gap-3 border-t border-line/60 pt-4 text-[12px] text-subtle select-none">
-      <span className="font-mono text-[11px] tracking-wide">
-        {meta.nameEn} · {meta.nameBn}
-        {weather ? ` · ${weather.tempC}°C ${weather.condition}` : ""}
-      </span>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] tracking-wide">
+        <span>
+          {meta.nameEn} · {meta.nameBn}
+          {weather ? ` · ${weather.tempC}°C ${weather.condition}` : ""}
+        </span>
+        {isPreview && (
+          <button
+            type="button"
+            onClick={() => {
+              if (site.soundEffects) playSoftTick();
+              resetToLive();
+            }}
+            title="Return to live Rajshahi season"
+            className="cursor-pointer rounded px-1 py-0.5 text-[10px] text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:decoration-accent"
+          >
+            live ↺
+          </button>
+        )}
+      </div>
 
       <div className="flex items-center gap-3">
         {site.soundEffects && (

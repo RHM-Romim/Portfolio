@@ -35,6 +35,17 @@ function getDhakaParts(date: Date, timeZone = "Asia/Dhaka") {
   return { year, month, day };
 }
 
+export function getSeasonFromMonthDay(month: number, day: number): SeasonId {
+  const md = month * 100 + day;
+
+  if (md >= 414 && md <= 614) return "grishma";
+  if (md >= 615 && md <= 815) return "barsha";
+  if (md >= 816 && md <= 1016) return "sharat";
+  if (md >= 1017 && md <= 1215) return "hemanta";
+  if (md >= 214 && md <= 413) return "basanta";
+  return "sheet"; // Dec 16 – Feb 13
+}
+
 /**
  * Maps any Date to Bangladesh's revised Bangla calendar six seasons (ষড়ঋতু)
  * using Asia/Dhaka local date:
@@ -47,14 +58,18 @@ function getDhakaParts(date: Date, timeZone = "Asia/Dhaka") {
  */
 export function getSeasonFromDate(date: Date = new Date(), timeZone = "Asia/Dhaka"): SeasonId {
   const { month, day } = getDhakaParts(date, timeZone);
-  const md = month * 100 + day;
+  return getSeasonFromMonthDay(month, day);
+}
 
-  if (md >= 414 && md <= 614) return "grishma";
-  if (md >= 615 && md <= 815) return "barsha";
-  if (md >= 816 && md <= 1016) return "sharat";
-  if (md >= 1017 && md <= 1215) return "hemanta";
-  if (md >= 214 && md <= 413) return "basanta";
-  return "sheet"; // Dec 16 – Feb 13
+/** Parses an ISO date string like "2026-12-13T17:00" (Asia/Dhaka) into its Bangladesh season. */
+export function getSeasonFromIsoDate(iso: string | null | undefined): SeasonId | null {
+  if (!iso) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!match) return null;
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (!month || !day) return null;
+  return getSeasonFromMonthDay(month, day);
 }
 
 /**

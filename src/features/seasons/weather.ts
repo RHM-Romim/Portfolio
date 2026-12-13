@@ -5,10 +5,11 @@ export type LiveWeather = {
   weatherCode: number;
   precipitationMm: number;
   condition: string;
+  serverTime?: string; // Authoritative Asia/Dhaka ISO timestamp from Open-Meteo
   fetchedAt: number;
 };
 
-const CACHE_KEY = "portfolio_live_weather_v2";
+const CACHE_KEY = "portfolio_live_weather_v3";
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 /** Human-readable short condition label from WMO weather code + actual precipitation. */
@@ -45,11 +46,11 @@ export function mapWeatherToSeason(
   if (isSignificantRain) return "barsha";
 
   // Genuine cold snap or cool winter fog -> Sheet
-  const isCoolFog = (weatherCode === 45 || weatherCode === 48) && tempC <= 20;
+  const isCoolFog = (weatherCode === 45 || weatherCode === 48) && tempC <= 18;
   if (isCoolFog || tempC <= 16) return "sheet";
 
-  // Genuine heatwave -> Grishma
-  if (tempC >= 34) return "grishma";
+  // Genuine extreme heatwave -> Grishma (36°C+ so warm Hemanta/Basanta afternoons stay true to season)
+  if (tempC >= 36) return "grishma";
 
   // Otherwise stay faithful to the real Bangladesh calendar season
   return calendarSeason;
@@ -78,12 +79,18 @@ export async function fetchLiveWeather(
     const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
     if (!res.ok) return null;
     const data = (await res.json()) as {
-      current?: { temperature_2m?: number; weather_code?: number; precipitation?: number };
+      current?: {
+        time?: string;
+        temperature_2m?: number;
+        weather_code?: number;
+        precipitation?: number;
+      };
     };
 
     const tempC = data.current?.temperature_2m;
     const weatherCode = data.current?.weather_code;
     const precipitationMm = data.current?.precipitation ?? 0;
+    const serverTime = data.current?.time;
     if (typeof tempC !== "number" || typeof weatherCode !== "number") return null;
 
     const weather: LiveWeather = {
@@ -91,6 +98,7 @@ export async function fetchLiveWeather(
       weatherCode,
       precipitationMm,
       condition: describeWeatherCode(weatherCode, precipitationMm),
+      serverTime,
       fetchedAt: Date.now(),
     };
 

@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f2efe6" };
+export const viewport: Viewport = { themeColor: "#fbfaf6" };
 
 function StructuredData() {
   const sameAs = socials
