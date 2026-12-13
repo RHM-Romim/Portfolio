@@ -4,11 +4,19 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export function MoreProjects({ projects }: { projects: Project[] }) {
+export function MoreProjects({
+  projects,
+  heading = "Other projects",
+}: {
+  projects: Project[];
+  heading?: string;
+}) {
+  if (projects.length === 0) return null;
+
   return (
     <MotionSection delay={0.08}>
       <section>
-        <SectionHeading icon="cube">Other projects</SectionHeading>
+        <SectionHeading icon="cube">{heading}</SectionHeading>
         <ul className="space-y-4">
           {projects.map((p) => (
             <li key={p.name} className="space-y-1.5">

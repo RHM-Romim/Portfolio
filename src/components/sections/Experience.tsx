@@ -3,11 +3,19 @@ import { AppBadge } from "@/components/ui/AppBadge";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export function Experience({ items }: { items: Item[] }) {
+export function Experience({
+  items,
+  heading = "Where I've worked",
+}: {
+  items: Item[];
+  heading?: string;
+}) {
+  if (items.length === 0) return null;
+
   return (
     <MotionSection delay={0.04}>
       <section>
-        <SectionHeading icon="briefcase">Where I&apos;ve worked</SectionHeading>
+        <SectionHeading icon="briefcase">{heading}</SectionHeading>
         <ul className="space-y-3">
           {items.map((e) => (
             <li key={`${e.company}-${e.start}`} className="space-y-1.5">

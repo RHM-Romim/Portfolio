@@ -8,6 +8,7 @@ export const experience = z.array(experienceSchema).parse([
     role: "Technical Product Specialist",
     start: "08/26",
     end: "Present",
+    track: "engineering",
     badge: { letter: "L", color: "sky", logo: "/logos/linkfy.png" },
     highlights: [
       "Build and deploy AI agents and automated workflows to streamline business operations.",

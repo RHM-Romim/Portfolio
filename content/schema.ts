@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const badgeColors = ["indigo", "green", "amber", "rose", "sky", "violet"] as const;
 export const socialIcons = ["globe", "rocket", "download", "mail", "send", "book"] as const;
-export const tracks = ["engineering", "research", "both"] as const;
+export const tracks = ["engineering", "research", "both", "general"] as const;
 
 const badge = z.object({
   letter: z.string().length(1),
@@ -37,6 +37,7 @@ export const experienceSchema = z.object({
   role: z.string(),
   start: z.string(),
   end: z.string(),
+  track: z.enum(tracks).default("engineering"),
   badge: badge.optional(),
   highlights: z.array(z.string()).default([]),
 });
@@ -48,6 +49,14 @@ export const educationSchema = z.object({
   start: z.string(),
   end: z.string(),
   badge: badge.optional(),
+});
+
+export const courseSchema = z.object({
+  title: z.string(),
+  provider: z.string(),
+  year: z.string().optional(),
+  url: z.string().url().optional(),
+  track: z.enum(tracks).default("engineering"),
 });
 
 export const projectSchema = z.object({
@@ -68,6 +77,7 @@ export const publicationSchema = z.object({
   venue: z.string(),
   year: z.string(),
   status: z.string().optional(),
+  track: z.enum(tracks).default("research"),
   url: z.string().url().optional(),
   bibtex: z.string().optional(),
 });
@@ -98,6 +108,7 @@ export type Social = z.infer<typeof socialSchema>;
 export type SocialIcon = (typeof socialIcons)[number];
 export type Experience = z.infer<typeof experienceSchema>;
 export type Education = z.infer<typeof educationSchema>;
+export type Course = z.infer<typeof courseSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type Research = z.infer<typeof researchSchema>;

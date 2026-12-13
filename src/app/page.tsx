@@ -3,6 +3,7 @@ import {
   socials,
   experience,
   education,
+  courses,
   featuredProject,
   moreProjects,
   publications,
@@ -31,6 +32,7 @@ export default function Home() {
           moreProjects={moreProjects}
           publications={publications}
           research={research}
+          courses={courses}
           education={education}
           skills={skills}
         />

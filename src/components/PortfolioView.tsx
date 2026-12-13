@@ -5,18 +5,21 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { site } from "@content/site";
 import { playSoftTick } from "@/lib/sound";
 import type {
+  Course,
   Education as EducationItem,
   Experience as ExperienceItem,
   Project,
   Publication,
   Research,
   SkillGroup,
+  Track,
 } from "@content/schema";
 import { Experience } from "@/components/sections/Experience";
 import { FeaturedProject } from "@/components/sections/FeaturedProject";
 import { MoreProjects } from "@/components/sections/MoreProjects";
 import { Publications } from "@/components/sections/Publications";
 import { ResearchFocus } from "@/components/sections/ResearchFocus";
+import { Courses } from "@/components/sections/Courses";
 import { Education } from "@/components/sections/Education";
 import { Skills } from "@/components/sections/Skills";
 
@@ -34,12 +37,22 @@ type Props = {
   moreProjects: Project[];
   publications: Publication[];
   research: Research;
+  courses: Course[];
   education: EducationItem[];
   skills: SkillGroup[];
 };
 
+function matchesTrack(track: Track, mode: ViewMode): boolean {
+  if (mode === "all") return true;
+  if (mode === "engineering") return track === "engineering" || track === "both";
+  return track === "research" || track === "both";
+}
+
 /**
- * Dual-track portfolio lens with smooth GPU sliding tab indicator and crisp crossfade.
+ * Dual-track portfolio lens with true per-item track filtering:
+ * - All: Complete profile including Education & general background.
+ * - AI / ML Eng: Only engineering/applied ML work, projects, courses, and stack.
+ * - Research: Only publications, research interests, research projects, roles, and courses.
  */
 export function PortfolioView({
   experience,
@@ -47,11 +60,19 @@ export function PortfolioView({
   moreProjects,
   publications,
   research,
+  courses,
   education,
   skills,
 }: Props) {
   const [mode, setMode] = useState<ViewMode>("all");
   const reduced = useReducedMotion();
+
+  const filteredExperience = experience.filter((item) => matchesTrack(item.track, mode));
+  const showFeatured = matchesTrack(featuredProject.track, mode);
+  const filteredMoreProjects = moreProjects.filter((item) => matchesTrack(item.track, mode));
+  const filteredPublications = publications.filter((item) => matchesTrack(item.track, mode));
+  const filteredCourses = courses.filter((item) => matchesTrack(item.track, mode));
+  const filteredSkills = skills.filter((item) => matchesTrack(item.track, mode));
 
   return (
     <div className="space-y-7 border-t border-line/60 pt-5">
@@ -109,6 +130,7 @@ export function PortfolioView({
               <MoreProjects projects={moreProjects} />
               <Publications items={publications} />
               <ResearchFocus research={research} />
+              <Courses items={courses} />
               <Education items={education} />
               <Skills groups={skills} />
             </>
@@ -116,21 +138,28 @@ export function PortfolioView({
 
           {mode === "engineering" && (
             <>
-              <Experience items={experience} />
-              <FeaturedProject project={featuredProject} />
-              <MoreProjects projects={moreProjects} />
-              <Skills groups={skills} />
-              <Education items={education} />
+              <Experience items={filteredExperience} />
+              {showFeatured && <FeaturedProject project={featuredProject} />}
+              <MoreProjects
+                projects={filteredMoreProjects}
+                heading={showFeatured ? "Other projects" : "Projects"}
+              />
+              <Courses items={filteredCourses} />
+              <Skills groups={filteredSkills} />
             </>
           )}
 
           {mode === "research" && (
             <>
+              <Publications items={filteredPublications} />
               <ResearchFocus research={research} />
-              <Publications items={publications} />
-              <Education items={education} />
-              <FeaturedProject project={featuredProject} />
-              <MoreProjects projects={moreProjects} />
+              <Experience items={filteredExperience} heading="Research experience" />
+              {showFeatured && <FeaturedProject project={featuredProject} />}
+              <MoreProjects
+                projects={filteredMoreProjects}
+                heading={showFeatured ? "Other research projects" : "Research projects"}
+              />
+              <Courses items={filteredCourses} />
             </>
           )}
         </motion.div>
