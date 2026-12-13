@@ -522,6 +522,7 @@ export function SeasonalCanvas() {
 
         // Keep the central reading column 100% distraction-free on desktop/tablet
         // (particles frame the left & right margins cleanly), and whisper-subtle on mobile.
+        // NOTE: Never skip physics updates before drawing — only skip drawing below!
         if (p.life === undefined) {
           if (width >= 640) {
             const distFromCenter = Math.abs(p.x - width * 0.5);
@@ -532,8 +533,8 @@ export function SeasonalCanvas() {
           } else {
             effectiveAlpha *= 0.22;
           }
-          if (effectiveAlpha < 0.015) continue;
         }
+        const shouldDraw = effectiveAlpha >= 0.015;
 
         // 1. BARSHA — Monsoon Rain
         if (s === "barsha") {
@@ -545,6 +546,7 @@ export function SeasonalCanvas() {
             p.ivx = 0;
             p.ivy = 0;
           }
+          if (!shouldDraw) continue;
           const dxLine = (p.vx + p.ivx) * 2.4;
           const endX = p.x + dxLine;
           const endY = p.y + p.size;
@@ -581,6 +583,7 @@ export function SeasonalCanvas() {
             if (p.x > width + 24) p.x = -24;
             if (p.x < -24) p.x = width + 24;
           }
+          if (!shouldDraw) continue;
 
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -607,6 +610,7 @@ export function SeasonalCanvas() {
             if (p.x > width + p.size * 2) p.x = -p.size * 2;
             if (p.x < -p.size * 2) p.x = width + p.size * 2;
           }
+          if (!shouldDraw) continue;
 
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -627,6 +631,7 @@ export function SeasonalCanvas() {
             }
             if (p.y > height + p.size * 2) p.y = -p.size * 2;
           }
+          if (!shouldDraw) continue;
 
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -649,6 +654,7 @@ export function SeasonalCanvas() {
             if (p.x > width + 28) p.x = -28;
             if (p.x < -28) p.x = width + 28;
           }
+          if (!shouldDraw) continue;
 
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -672,6 +678,7 @@ export function SeasonalCanvas() {
           if (p.x > width + 26) p.x = -26;
           if (p.x < -26) p.x = width + 26;
         }
+        if (!shouldDraw) continue;
 
         ctx.save();
         ctx.translate(p.x, p.y);
