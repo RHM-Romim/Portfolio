@@ -1,0 +1,159 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { playSoftTick, unlockAudio } from "@/lib/sound";
+
+interface AvatarLightboxProps {
+  src: string;
+  fullSrc?: string;
+  name: string;
+  role: string;
+  location: string;
+}
+
+export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLightboxProps) {
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleOpen = useCallback(() => {
+    playSoftTick();
+    setOpen(true);
+  }, []);
+
+  const handleClose = useCallback(() => {
+    playSoftTick();
+    setOpen(false);
+    requestAnimationFrame(() => {
+      triggerRef.current?.focus();
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        handleClose();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, handleClose]);
+
+  const modalSrc = fullSrc || src;
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        onPointerDown={unlockAudio}
+        onClick={handleOpen}
+        aria-label={`View portrait photo of ${name}`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className="group relative mt-0.5 size-[48px] shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-line/80 bg-surface shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-fg/30 hover:shadow-sm sm:mt-0"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={name}
+          width={48}
+          height={48}
+          className="size-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+        />
+      </button>
+
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                key="avatar-lightbox-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: prefersReduced ? 0.1 : 0.2 }}
+                onClick={handleClose}
+                className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-bg/80 p-6 backdrop-blur-md"
+              >
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`Portrait of ${name}`}
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 6 }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0.12 }
+                      : { type: "spring", stiffness: 420, damping: 32 }
+                  }
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative flex w-full max-w-[332px] cursor-default flex-col items-center gap-3.5"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line/90 bg-surface shadow-2xl">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={modalSrc}
+                      alt={name}
+                      width={640}
+                      height={640}
+                      onClick={handleClose}
+                      className="size-full cursor-zoom-out object-cover"
+                    />
+                    <button
+                      ref={closeBtnRef}
+                      type="button"
+                      onClick={handleClose}
+                      aria-label="Close portrait preview"
+                      className="absolute top-2.5 right-2.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/45 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 3l8 8M11 3l-8 8" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div className="text-center">
+                    <p className="text-[14px] font-medium text-fg">{name}</p>
+                    <p className="text-[12.5px] text-muted">
+                      {role} · {location}
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
+    </>
+  );
+}

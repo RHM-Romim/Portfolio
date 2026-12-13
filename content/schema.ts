@@ -15,6 +15,7 @@ export const profileSchema = z.object({
   firstName: z.string(),
   role: z.string(),
   avatar: z.string().optional(),
+  portrait: z.string().optional(),
   availability: z.string().optional(),
   location: z.string(),
   timeZone: z.string(), // IANA, e.g. "Asia/Dhaka"

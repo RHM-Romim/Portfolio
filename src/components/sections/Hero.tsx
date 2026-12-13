@@ -1,31 +1,29 @@
 import type { Profile, Social } from "@content/schema";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
+import { AvatarLightbox } from "@/components/widgets/AvatarLightbox";
 import { EmailCopy } from "@/components/widgets/EmailCopy";
 import { LiveClock } from "@/components/widgets/LiveClock";
 
 export function Hero({ profile, socials }: { profile: Profile; socials: Social[] }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const avatarSrc =
-    profile.avatar && profile.avatar.startsWith("/") && basePath
-      ? `${basePath}${profile.avatar}`
-      : profile.avatar;
+  const resolveAsset = (path?: string) =>
+    path && path.startsWith("/") && basePath ? `${basePath}${path}` : path;
+  const avatarSrc = resolveAsset(profile.avatar);
+  const portraitSrc = resolveAsset(profile.portrait);
 
   return (
     <MotionSection delay={0}>
       <header className="space-y-4">
         <div className="flex items-start gap-3.5 sm:items-center">
           {avatarSrc && (
-            <div className="mt-0.5 size-[48px] shrink-0 overflow-hidden rounded-xl border border-line/80 bg-surface shadow-xs sm:mt-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={avatarSrc}
-                alt={profile.name}
-                width={48}
-                height={48}
-                className="size-full object-cover object-top transition-transform duration-200 hover:scale-105"
-              />
-            </div>
+            <AvatarLightbox
+              src={avatarSrc}
+              fullSrc={portraitSrc}
+              name={profile.name}
+              role={profile.role}
+              location={profile.location}
+            />
           )}
 
           <div className="min-w-0 flex-1 space-y-1">
