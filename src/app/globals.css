@@ -31,33 +31,24 @@ body {
   overflow-x: hidden;
 }
 
-/* Smooth GPU-composited radial Day/Night View Transition (desktop, tablet, mobile) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
-}
-
-/* Synchronized CSS fallback for browsers without View Transitions API */
+/* Zero-jank synchronized crossfade during Day/Night or Season switch (no bitmap stalls) */
 html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition:
-    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    text-decoration-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    fill 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    stroke 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+html.theme-transitioning body,
+html.theme-transitioning main,
+html.theme-transitioning section,
+html.theme-transitioning header,
+html.theme-transitioning footer,
+html.theme-transitioning div,
+html.theme-transitioning p,
+html.theme-transitioning span,
+html.theme-transitioning a,
+html.theme-transitioning button,
+html.theme-transitioning h1,
+html.theme-transitioning h2,
+html.theme-transitioning li {
+  transition-property: background-color, color, border-color, text-decoration-color;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {

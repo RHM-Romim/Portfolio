@@ -46,7 +46,7 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduced) {
       root.classList.add("theme-transitioning");
-      window.setTimeout(() => root.classList.remove("theme-transitioning"), 460);
+      window.setTimeout(() => root.classList.remove("theme-transitioning"), 320);
     }
     setSeasonState(next);
     root.dataset.season = next;

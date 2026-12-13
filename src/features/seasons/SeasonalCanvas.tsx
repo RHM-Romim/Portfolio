@@ -50,7 +50,7 @@ export function SeasonalCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let width = window.innerWidth;
     let height = window.innerHeight;
 
@@ -431,7 +431,7 @@ export function SeasonalCanvas() {
       ctx.clearRect(0, 0, width, height);
       const isNight = themeRef.current === "night";
       const targetMix = isNight ? 1 : 0;
-      nightMix += (targetMix - nightMix) * 0.1;
+      nightMix += (targetMix - nightMix) * 0.16;
       if (Math.abs(targetMix - nightMix) < 0.004) nightMix = targetMix;
       const s = seasonRef.current;
 

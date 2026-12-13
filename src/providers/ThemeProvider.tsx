@@ -1,16 +1,14 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { site } from "@content/site";
 import { playThemeToggleSound } from "@/lib/sound";
 
 type Theme = "day" | "night";
-type ToggleOrigin = { x: number; y: number };
 
 type ThemeContextValue = {
   theme: Theme;
-  toggle: (origin?: ToggleOrigin) => void;
+  toggle: () => void;
 };
 
 const Ctx = createContext<ThemeContextValue>({
@@ -61,7 +59,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     syncMetaThemeColor();
   }, [theme]);
 
-  const toggle = useCallback((origin?: ToggleOrigin) => {
+  const toggle = useCallback(() => {
     const root = document.documentElement;
     const next: Theme = root.dataset.theme === "night" ? "day" : "night";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,66 +68,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       playThemeToggleSound(next === "night");
     }
 
-    const applyTheme = () => {
-      root.dataset.theme = next;
-      localStorage.setItem("theme", next);
-      setTheme(next);
-      syncMetaThemeColor();
-    };
-
-    if (reduced) {
-      applyTheme();
-      return;
+    if (!reduced) {
+      root.classList.add("theme-transitioning");
+      if (transitionTimer.current) window.clearTimeout(transitionTimer.current);
+      transitionTimer.current = window.setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+      }, 320);
     }
 
-    // Use GPU-composited View Transitions API when supported (Chrome, Edge, Safari 18+, Android/iOS)
-    const doc = document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
-    };
-
-    if (typeof doc.startViewTransition === "function") {
-      const x = origin?.x ?? window.innerWidth - 56;
-      const y = origin?.y ?? 72;
-      const maxRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-
-      const transition = doc.startViewTransition(() => {
-        flushSync(() => {
-          applyTheme();
-        });
-      });
-
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${maxRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 520,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              pseudoElement: "::view-transition-new(root)",
-            },
-          );
-        })
-        .catch(() => {
-          /* ignore if interrupted */
-        });
-      return;
-    }
-
-    // Smooth synchronized CSS fallback for browsers without View Transitions
-    root.classList.add("theme-transitioning");
-    applyTheme();
-    if (transitionTimer.current) window.clearTimeout(transitionTimer.current);
-    transitionTimer.current = window.setTimeout(() => {
-      root.classList.remove("theme-transitioning");
-    }, 460);
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    setTheme(next);
+    syncMetaThemeColor();
   }, []);
 
   return <Ctx.Provider value={{ theme, toggle }}>{children}</Ctx.Provider>;

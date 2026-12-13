@@ -7,11 +7,10 @@ import { useSeason } from "@/features/seasons/SeasonProvider";
 import type { SeasonId } from "@/features/seasons/calendar";
 
 function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean }) {
-  const stroke = isNight ? "rgba(30, 41, 59, 0.58)" : "rgba(255, 255, 255, 0.85)";
+  const stroke = isNight ? "rgba(30, 41, 59, 0.62)" : "rgba(255, 255, 255, 0.88)";
   const fill = isNight ? "rgba(30, 41, 59, 0.2)" : "rgba(255, 255, 255, 0.25)";
 
   if (season === "sheet") {
-    // Detailed 6-arm snowflake etched on the pearl sphere (matching reference)
     return (
       <svg viewBox="0 0 32 32" fill="none" className="size-6">
         {[0, 60, 120, 180, 240, 300].map((deg) => (
@@ -27,7 +26,6 @@ function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean 
   }
 
   if (season === "barsha") {
-    // Monsoon raindrop & ripple
     return (
       <svg viewBox="0 0 32 32" fill="none" className="size-5">
         <path
@@ -43,7 +41,6 @@ function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean 
   }
 
   if (season === "grishma") {
-    // Radiant summer sun emblem
     return (
       <svg viewBox="0 0 32 32" fill="none" className="size-6">
         <circle cx="16" cy="16" r="4.5" fill={fill} stroke={stroke} strokeWidth="1.3" />
@@ -65,7 +62,6 @@ function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean 
   }
 
   if (season === "sharat") {
-    // Soft autumn cloud & crescent
     return (
       <svg viewBox="0 0 32 32" fill="none" className="size-6">
         <path
@@ -80,7 +76,6 @@ function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean 
   }
 
   if (season === "hemanta") {
-    // Harvest leaf / paddy emblem
     return (
       <svg viewBox="0 0 32 32" fill="none" className="size-6">
         <path
@@ -95,7 +90,6 @@ function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean 
     );
   }
 
-  // Basanta: 5-petal spring blossom
   return (
     <svg viewBox="0 0 32 32" fill="none" className="size-6">
       {[0, 72, 144, 216, 288].map((deg) => (
@@ -116,28 +110,21 @@ function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean 
   );
 }
 
+const BASE_CORD = 52;
+
 /**
- * Interactive 3D pearl/glass hanging ornament with stretching dashed cord,
- * soft night halo glow, and handwritten "pull for evening / pull for morning" cue.
+ * Interactive 3D pearl/glass hanging ornament with mathematically locked elastic dashed cord,
+ * zero-blur radial night aura, and silky 60/120fps spring physics.
  */
 export function PullCordToggle() {
   const { theme, toggle } = useTheme();
   const { season } = useSeason();
   const isNight = theme === "night";
   const draggedRef = useRef(false);
-  const orbRef = useRef<HTMLButtonElement>(null);
 
   const y = useMotionValue(0);
-  const cordHeight = useTransform(y, (latest) => Math.max(46, 52 + latest));
-
-  const triggerToggle = () => {
-    const rect = orbRef.current?.getBoundingClientRect();
-    if (rect) {
-      toggle({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-    } else {
-      toggle();
-    }
-  };
+  // Cord is position:absolute at top:0, so stretching its height by `y` keeps it locked to the orb cap!
+  const cordHeight = useTransform(y, (latest) => Math.max(24, BASE_CORD + latest + 2));
 
   return (
     <div className="absolute top-0 right-5 z-30 flex items-start gap-2 select-none md:fixed md:right-12">
@@ -169,14 +156,14 @@ export function PullCordToggle() {
         </svg>
       </div>
 
-      {/* Stretching dashed hanging cord + 3D sphere ornament */}
-      <div className="relative flex flex-col items-center">
-        {/* Elastic dashed SVG string anchored to top edge */}
+      {/* Stretching dashed cord (absolute) + draggable 3D ornament sphere */}
+      <div className="relative flex w-10 flex-col items-center">
+        {/* Elastic dashed SVG string anchored to top edge, always attached to orb cap */}
         <motion.div
           style={{ height: cordHeight }}
-          className="pointer-events-none flex justify-center overflow-visible"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 overflow-hidden"
         >
-          <svg width="6" height="100%" className="h-full w-1.5 overflow-visible">
+          <svg width="6" height="100%" className="h-full w-1.5">
             <line
               x1="3"
               y1="0"
@@ -190,75 +177,72 @@ export function PullCordToggle() {
           </svg>
         </motion.div>
 
-        {/* Draggable / clickable 3D ornament sphere */}
+        {/* Draggable / clickable 3D ornament sphere positioned at BASE_CORD */}
         <motion.button
-          ref={orbRef}
           type="button"
-          style={{ y }}
+          style={{ y, marginTop: BASE_CORD }}
           drag="y"
-          dragConstraints={{ top: 0, bottom: 52 }}
-          dragElastic={0.25}
+          dragConstraints={{ top: 0, bottom: 48 }}
+          dragElastic={0.18}
           dragSnapToOrigin
-          dragTransition={{ bounceStiffness: 320, bounceDamping: 18 }}
+          dragTransition={{ bounceStiffness: 420, bounceDamping: 24 }}
           onDragStart={() => {
             draggedRef.current = true;
           }}
           onDragEnd={(_, info) => {
-            if (info.offset.y > 20) triggerToggle();
-            setTimeout(() => {
+            if (info.offset.y > 18) toggle();
+            window.setTimeout(() => {
               draggedRef.current = false;
-            }, 80);
+            }, 90);
           }}
           onClick={() => {
-            if (!draggedRef.current) triggerToggle();
+            if (!draggedRef.current) toggle();
           }}
           whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.97 }}
+          whileTap={{ scale: 0.96 }}
           aria-label={isNight ? "Pull for morning (day mode)" : "Pull for evening (night mode)"}
-          title={isNight ? "Pull or click for morning" : "Pull or click for evening"}
-          className="group relative -mt-1 flex touch-none cursor-grab flex-col items-center active:cursor-grabbing focus-visible:outline-none"
+          className="group relative flex touch-none cursor-grab flex-col items-center will-change-transform active:cursor-grabbing focus-visible:outline-none"
         >
-          {/* Ambient radial halo behind ornament in night mode (sized to stay inside mobile viewport) */}
-          {isNight && (
-            <span
-              aria-hidden
-              className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-lg transition-opacity duration-500 group-hover:opacity-85"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 70%)",
-              }}
-            />
-          )}
+          {/* GPU-cheap soft radial halo (no expensive CSS blur filter, stays inside viewport) */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[74px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-300"
+            style={{
+              opacity: isNight ? 0.72 : 0,
+              background:
+                "radial-gradient(circle, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.12) 42%, rgba(255,255,255,0) 72%)",
+            }}
+          />
 
           {/* Tiny metallic ornament cap */}
           <span
             aria-hidden
-            className="h-1.5 w-2.5 rounded-t-[2px] border border-black/15 bg-gradient-to-r from-neutral-400 via-neutral-200 to-neutral-400 shadow-xs"
+            className="h-1.5 w-2.5 rounded-t-[2px] border border-black/15 bg-gradient-to-r from-neutral-400 via-neutral-200 to-neutral-400"
           />
 
           {/* 3D pearl/glass sphere */}
           <span
-            className="relative flex size-10 items-center justify-center rounded-full transition-shadow duration-500"
+            className="relative flex size-10 items-center justify-center rounded-full transition-[background,box-shadow] duration-300"
             style={
               isNight
                 ? {
                     background:
                       "radial-gradient(circle at 34% 28%, #ffffff 0%, #e5e9f0 48%, #b9c3d0 85%, #94a3b8 100%)",
                     boxShadow:
-                      "0 0 24px rgba(255,255,255,0.38), inset -3px -4px 8px rgba(15,23,42,0.22), inset 2px 2px 5px rgba(255,255,255,0.9)",
+                      "0 0 20px rgba(255,255,255,0.32), inset -3px -4px 8px rgba(15,23,42,0.22), inset 2px 2px 5px rgba(255,255,255,0.9)",
                   }
                 : {
                     background:
                       "radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--accent) 72%, white) 0%, var(--accent) 62%, color-mix(in srgb, var(--accent) 75%, black) 100%)",
                     boxShadow:
-                      "0 6px 16px rgba(0,0,0,0.18), inset -3px -4px 7px rgba(0,0,0,0.25), inset 2px 2px 5px rgba(255,255,255,0.45)",
+                      "0 6px 14px rgba(0,0,0,0.16), inset -3px -4px 7px rgba(0,0,0,0.24), inset 2px 2px 5px rgba(255,255,255,0.42)",
                   }
             }
           >
-            {/* Subtle specular shine dot */}
+            {/* Specular shine */}
             <span
               aria-hidden
-              className="pointer-events-none absolute top-1.5 left-2 h-2 w-2.5 -rotate-25 rounded-full bg-white/60 blur-[1px]"
+              className="pointer-events-none absolute top-1.5 left-2 h-2 w-2.5 -rotate-25 rounded-full bg-white/55"
             />
             <SeasonEmblem season={season} isNight={isNight} />
           </span>
