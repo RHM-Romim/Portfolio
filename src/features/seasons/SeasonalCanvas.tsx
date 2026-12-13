@@ -74,16 +74,16 @@ export function SeasonalCanvas() {
         return {
           x: x ?? Math.random() * (width + 160),
           y: py,
-          size: (13 + Math.random() * 14) * depth,
-          vx: (-1.1 - Math.random() * 0.55) * depth,
-          vy: (5.8 + Math.random() * 3.6) * depth,
+          size: (22 + Math.random() * 20) * depth,
+          vx: (-1.25 - Math.random() * 0.65) * depth,
+          vy: (6.4 + Math.random() * 3.8) * depth,
           ivx: 0,
           ivy: 0,
           rot: 0,
           vrot: 0,
           tumble: 0,
           vtumble: 0,
-          alpha: (0.2 + Math.random() * 0.24) * depth,
+          alpha: (0.28 + Math.random() * 0.28) * depth,
           phase: Math.random() * Math.PI * 2,
           depth,
           variant: 0,
@@ -539,23 +539,33 @@ export function SeasonalCanvas() {
         if (s === "barsha") {
           p.x += p.vx;
           p.y += p.vy;
-          if (p.y > height + 26 || p.x < -26) {
-            p.y = -26;
-            p.x = Math.random() * (width + 160);
+          if (p.y > height + 48 || p.x < -48) {
+            p.y = -48;
+            p.x = Math.random() * (width + 180);
             p.ivx = 0;
             p.ivy = 0;
           }
-          const dxLine = (p.vx + p.ivx) * 2.1;
-          const grad = ctx.createLinearGradient(p.x, p.y, p.x + dxLine, p.y + p.size);
-          const rgb = lerpRgb([38, 93, 99], [142, 194, 202], nightMix);
+          const dxLine = (p.vx + p.ivx) * 2.4;
+          const endX = p.x + dxLine;
+          const endY = p.y + p.size;
+          const grad = ctx.createLinearGradient(p.x, p.y, endX, endY);
+          const rgb = lerpRgb([31, 90, 96], [145, 199, 207], nightMix);
           grad.addColorStop(0, `rgba(${rgb}, 0)`);
+          grad.addColorStop(0.65, `rgba(${rgb}, ${(effectiveAlpha * 0.72).toFixed(3)})`);
           grad.addColorStop(1, `rgba(${rgb}, ${effectiveAlpha.toFixed(3)})`);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x + dxLine, p.y + p.size);
+          ctx.lineTo(endX, endY);
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.15 * p.depth;
+          ctx.lineWidth = 2.0 * p.depth;
+          ctx.lineCap = "round";
           ctx.stroke();
+
+          // Subtle rounded droplet head at the leading tip
+          ctx.beginPath();
+          ctx.arc(endX, endY, 1.35 * p.depth, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.85, effectiveAlpha * 1.15).toFixed(3)})`;
+          ctx.fill();
           continue;
         }
 
