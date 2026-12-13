@@ -1,10 +1,7 @@
 /**
- * Studio-crafted, zero-dependency Web Audio UI sound effects
- * inspired by minimal procedural sound libraries (sonics, tonely, tiks).
- *
- * - Zero network requests or MP3 payloads (0ms latency, works offline on GitHub Pages)
- * - Soft, warm, non-fatiguing gain levels (~0.07–0.09)
- * - Lazy AudioContext initialization inside user gestures (iOS Safari / Chrome safe)
+ * Studio-crafted, zero-dependency Web Audio UI sound effects.
+ * - Awaits AudioContext.resume() before scheduling so the very first click always plays cleanly.
+ * - Calibrated for clear, soft, pleasant audibility on laptop & phone speakers without harshness.
  */
 
 let audioCtx: AudioContext | null = null;
@@ -28,31 +25,50 @@ export function setSoundMuted(muted: boolean) {
   }
 }
 
-function getContext(): AudioContext | null {
-  if (typeof window === "undefined" || isSoundMuted()) return null;
+/** Pre-unlocks the shared AudioContext on pointerdown so click/drag playback has 0ms latency. */
+export function unlockAudio() {
+  if (typeof window === "undefined" || isSoundMuted()) return;
   const Ctx =
     window.AudioContext ||
     (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctx) return null;
+  if (!Ctx) return;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function withContext(play: (ctx: AudioContext) => void) {
+  if (typeof window === "undefined" || isSoundMuted()) return;
+  const Ctx =
+    window.AudioContext ||
+    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!Ctx) return;
 
   if (!audioCtx) {
     audioCtx = new Ctx();
   }
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
+
+  const ctx = audioCtx;
+  if (ctx.state === "suspended") {
+    ctx
+      .resume()
+      .then(() => play(ctx))
+      .catch(() => {});
+  } else {
+    play(ctx);
   }
-  return audioCtx;
 }
 
-/** Plays a soft damped tactile transient (warm ceramic/pull-switch micro-click). */
+/** Plays a soft damped tactile transient (warm physical pull-switch click). */
 function playTactileClick(ctx: AudioContext, now: number, filterHz: number, gainPeak: number) {
-  const duration = 0.018;
+  const duration = 0.024;
   const bufferSize = Math.floor(ctx.sampleRate * duration);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = buffer.getChannelData(0);
 
   for (let i = 0; i < bufferSize; i++) {
-    const env = Math.pow(1 - i / bufferSize, 3.2);
+    const env = Math.pow(1 - i / bufferSize, 2.8);
     data[i] = (Math.random() * 2 - 1) * env;
   }
 
@@ -62,7 +78,7 @@ function playTactileClick(ctx: AudioContext, now: number, filterHz: number, gain
   const filter = ctx.createBiquadFilter();
   filter.type = "bandpass";
   filter.frequency.setValueAtTime(filterHz, now);
-  filter.Q.setValueAtTime(1.4, now);
+  filter.Q.setValueAtTime(1.2, now);
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(gainPeak, now);
@@ -74,7 +90,7 @@ function playTactileClick(ctx: AudioContext, now: number, filterHz: number, gain
   noise.start(now);
 }
 
-/** Plays a velvety harmonic tone (soft sine fundamental + gentle overtone). */
+/** Plays a warm, velvety harmonic tone (sine fundamental + soft triangle overtone). */
 function playSoftTone(
   ctx: AudioContext,
   startAt: number,
@@ -94,11 +110,11 @@ function playSoftTone(
   harmonic.frequency.setValueAtTime(freq * 2, startAt);
 
   gain.gain.setValueAtTime(0.0001, startAt);
-  gain.gain.linearRampToValueAtTime(peak, startAt + 0.008);
+  gain.gain.linearRampToValueAtTime(peak, startAt + 0.01);
   gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
 
   harmGain.gain.setValueAtTime(0.0001, startAt);
-  harmGain.gain.linearRampToValueAtTime(peak * 0.14, startAt + 0.006);
+  harmGain.gain.linearRampToValueAtTime(peak * 0.16, startAt + 0.008);
   harmGain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration * 0.65);
 
   osc.connect(gain);
@@ -114,54 +130,51 @@ function playSoftTone(
 
 /**
  * Soft, aesthetic lamp pull-cord switch sound for Day ↔ Night toggle.
- * - Switching to Night (evening): tactile click + gentle descending C5 -> G4 warmth
+ * - Switching to Night (evening): tactile click + warm descending C5 -> G4 chime
  * - Switching to Day (morning): tactile click + airy ascending A4 -> D5 chime
  */
 export function playThemeToggleSound(toNight: boolean) {
-  const ctx = getContext();
-  if (!ctx) return;
-
-  const now = ctx.currentTime;
-  if (toNight) {
-    playTactileClick(ctx, now, 1900, 0.065);
-    playSoftTone(ctx, now + 0.006, 523.25, 0.16, 0.055); // C5
-    playSoftTone(ctx, now + 0.055, 392.0, 0.24, 0.06); // G4 (warm settling interval)
-  } else {
-    playTactileClick(ctx, now, 2500, 0.06);
-    playSoftTone(ctx, now + 0.006, 440.0, 0.15, 0.05); // A4
-    playSoftTone(ctx, now + 0.052, 587.33, 0.23, 0.058); // D5 (bright morning lift)
-  }
+  withContext((ctx) => {
+    const now = ctx.currentTime + 0.005;
+    if (toNight) {
+      playTactileClick(ctx, now, 1800, 0.26);
+      playSoftTone(ctx, now + 0.008, 523.25, 0.2, 0.2); // C5
+      playSoftTone(ctx, now + 0.068, 392.0, 0.28, 0.22); // G4
+    } else {
+      playTactileClick(ctx, now, 2400, 0.24);
+      playSoftTone(ctx, now + 0.008, 440.0, 0.18, 0.18); // A4
+      playSoftTone(ctx, now + 0.064, 587.33, 0.27, 0.22); // D5
+    }
+  });
 }
 
-/** Whisper-soft tactile tap for season preview dots & tab switcher. */
+/** Soft tactile wooden/droplet tap for season preview dots & tab switcher. */
 export function playSoftTick() {
-  const ctx = getContext();
-  if (!ctx) return;
+  withContext((ctx) => {
+    const now = ctx.currentTime + 0.003;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
 
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(660, now);
+    osc.frequency.exponentialRampToValueAtTime(440, now + 0.045);
 
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(640, now);
-  osc.frequency.exponentialRampToValueAtTime(460, now + 0.032);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.16, now + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
 
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(0.038, now + 0.004);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.05);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.065);
+  });
 }
 
 /** Gentle two-note confirmation when copying email or BibTeX. */
 export function playSoftConfirm() {
-  const ctx = getContext();
-  if (!ctx) return;
-
-  const now = ctx.currentTime;
-  playSoftTone(ctx, now, 587.33, 0.11, 0.038); // D5
-  playSoftTone(ctx, now + 0.048, 783.99, 0.15, 0.042); // G5
+  withContext((ctx) => {
+    const now = ctx.currentTime + 0.004;
+    playSoftTone(ctx, now, 587.33, 0.14, 0.15); // D5
+    playSoftTone(ctx, now + 0.055, 783.99, 0.19, 0.17); // G5
+  });
 }

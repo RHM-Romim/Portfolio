@@ -5,6 +5,7 @@ import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useTheme } from "@/providers/ThemeProvider";
 import { useSeason } from "@/features/seasons/SeasonProvider";
 import type { SeasonId } from "@/features/seasons/calendar";
+import { unlockAudio } from "@/lib/sound";
 
 function SeasonEmblem({ season, isNight }: { season: SeasonId; isNight: boolean }) {
   const stroke = isNight ? "rgba(30, 41, 59, 0.62)" : "rgba(255, 255, 255, 0.88)";
@@ -185,6 +186,7 @@ export function PullCordToggle() {
           dragConstraints={{ top: 0, bottom: 48 }}
           dragElastic={0.18}
           dragMomentum={false}
+          onPointerDown={() => unlockAudio()}
           onDragStart={() => {
             draggedRef.current = true;
           }}
