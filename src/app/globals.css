@@ -4,6 +4,44 @@
 
 @custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
 
+/* Register theme tokens as animatable CSS <color> properties so the entire page
+   crossfades in 100% lockstep from ONE rule on <html> with zero JS timers or mid-fade stalls. */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2efe6;
+}
+@property --fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a261e;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #564f40;
+}
+@property --subtle {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #756d5b;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ded8c8;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7a5a21;
+}
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(122, 90, 33, 0.06);
+}
+
 @theme inline {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-notes: var(--font-hand), cursive;
@@ -21,6 +59,14 @@ html {
   color: var(--fg);
   font-size: 14px;
   overflow-x: hidden;
+  transition:
+    --bg 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    --fg 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    --muted 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    --subtle 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    --line 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    --accent 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    --surface 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -29,26 +75,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
   overflow-x: hidden;
-}
-
-/* Zero-jank synchronized crossfade during Day/Night or Season switch (no bitmap stalls) */
-html.theme-transitioning,
-html.theme-transitioning body,
-html.theme-transitioning main,
-html.theme-transitioning section,
-html.theme-transitioning header,
-html.theme-transitioning footer,
-html.theme-transitioning div,
-html.theme-transitioning p,
-html.theme-transitioning span,
-html.theme-transitioning a,
-html.theme-transitioning button,
-html.theme-transitioning h1,
-html.theme-transitioning h2,
-html.theme-transitioning li {
-  transition-property: background-color, color, border-color, text-decoration-color;
-  transition-duration: 280ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {
@@ -91,6 +117,7 @@ html.theme-transitioning li {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html,
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

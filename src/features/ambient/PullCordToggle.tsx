@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useTransform } from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useTheme } from "@/providers/ThemeProvider";
 import { useSeason } from "@/features/seasons/SeasonProvider";
 import type { SeasonId } from "@/features/seasons/calendar";
@@ -184,16 +184,16 @@ export function PullCordToggle() {
           drag="y"
           dragConstraints={{ top: 0, bottom: 48 }}
           dragElastic={0.18}
-          dragSnapToOrigin
-          dragTransition={{ bounceStiffness: 420, bounceDamping: 24 }}
+          dragMomentum={false}
           onDragStart={() => {
             draggedRef.current = true;
           }}
           onDragEnd={(_, info) => {
             if (info.offset.y > 18) toggle();
+            animate(y, 0, { type: "spring", stiffness: 460, damping: 28 });
             window.setTimeout(() => {
               draggedRef.current = false;
-            }, 90);
+            }, 60);
           }}
           onClick={() => {
             if (!draggedRef.current) toggle();

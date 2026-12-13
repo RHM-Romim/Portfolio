@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { seasonsConfig, type FestivalId, type SeasonId, type SeasonMeta } from "@content/seasons";
 import { getActiveFestival, getSeasonFromDate, isSeasonId } from "./calendar";
 import { fetchLiveWeather, mapWeatherToSeason, type LiveWeather } from "./weather";
+import { syncMetaThemeColor } from "@/providers/ThemeProvider";
 
 type SeasonContextValue = {
   season: SeasonId;
@@ -42,21 +43,9 @@ export function SeasonProvider({ children }: { children: React.ReactNode }) {
 
   const setSeason = useCallback((next: SeasonId) => {
     manualOverrideRef.current = true;
-    const root = document.documentElement;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) {
-      root.classList.add("theme-transitioning");
-      window.setTimeout(() => root.classList.remove("theme-transitioning"), 320);
-    }
     setSeasonState(next);
-    root.dataset.season = next;
-    try {
-      const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
-      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-      if (bg && meta) meta.content = bg;
-    } catch {
-      /* ignore */
-    }
+    document.documentElement.dataset.season = next;
+    syncMetaThemeColor(undefined, next);
   }, []);
 
   useEffect(() => {

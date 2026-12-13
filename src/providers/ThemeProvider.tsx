@@ -1,7 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { seasonsConfig } from "@content/seasons";
 import { site } from "@content/site";
+import { isSeasonId } from "@/features/seasons/calendar";
 import { playThemeToggleSound } from "@/lib/sound";
 
 type Theme = "day" | "night";
@@ -16,17 +18,22 @@ const Ctx = createContext<ThemeContextValue>({
   toggle: () => {},
 });
 
-function syncMetaThemeColor() {
+export function syncMetaThemeColor(themeOverride?: Theme, seasonOverride?: string) {
   try {
-    const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-    if (!bg) return;
+    const root = document.documentElement;
+    const t = themeOverride ?? (root.dataset.theme === "night" ? "night" : "day");
+    const s = seasonOverride ?? root.dataset.season;
+    const seasonKey = isSeasonId(s) ? s : "hemanta";
+    const metaInfo = seasonsConfig.seasons[seasonKey];
+    const color = t === "night" ? metaInfo.nightThemeColor : metaInfo.dayThemeColor;
+
     let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!meta) {
       meta = document.createElement("meta");
       meta.name = "theme-color";
       document.head.appendChild(meta);
     }
-    meta.content = bg;
+    meta.content = color;
   } catch {
     /* ignore */
   }
@@ -35,7 +42,6 @@ function syncMetaThemeColor() {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("day");
   const hydrated = useRef(false);
-  const transitionTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -49,37 +55,29 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     hydrated.current = true;
     setTheme(initial);
     document.documentElement.dataset.theme = initial;
-    syncMetaThemeColor();
+    syncMetaThemeColor(initial);
   }, []);
 
   useEffect(() => {
     if (!hydrated.current) return;
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("theme", theme);
-    syncMetaThemeColor();
+    syncMetaThemeColor(theme);
   }, [theme]);
 
   const toggle = useCallback(() => {
     const root = document.documentElement;
     const next: Theme = root.dataset.theme === "night" ? "day" : "night";
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (site.soundEffects) {
       playThemeToggleSound(next === "night");
     }
 
-    if (!reduced) {
-      root.classList.add("theme-transitioning");
-      if (transitionTimer.current) window.clearTimeout(transitionTimer.current);
-      transitionTimer.current = window.setTimeout(() => {
-        root.classList.remove("theme-transitioning");
-      }, 320);
-    }
-
+    // Native CSS @property transition on <html> handles smooth, interruptible 60/120fps crossfade
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
     setTheme(next);
-    syncMetaThemeColor();
+    syncMetaThemeColor(next);
   }, []);
 
   return <Ctx.Provider value={{ theme, toggle }}>{children}</Ctx.Provider>;
