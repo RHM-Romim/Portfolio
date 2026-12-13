@@ -125,7 +125,7 @@ function contrast(hex1, hex2) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-test("All 6x2 seasonal palettes + Ekushey pass WCAG AA contrast", () => {
+test("All 6x2 seasonal palettes + Ekushey pass WCAG AAA body readability contrast", () => {
   const css = fs.readFileSync(path.join(process.cwd(), "src/styles/seasons.css"), "utf8");
   const blocks = [...css.matchAll(/(\[data-(?:season|festival)="[^"]+"[^\n{]*)\{([^}]+)\}/g)];
   assert.ok(blocks.length >= 14, `Expected >= 14 palette blocks, found ${blocks.length}`);
@@ -144,9 +144,9 @@ test("All 6x2 seasonal palettes + Ekushey pass WCAG AA contrast", () => {
     const subtleRatio = contrast(vars.subtle, vars.bg);
     const accentRatio = contrast(vars.accent, vars.bg);
 
-    assert.ok(fgRatio >= 4.5, `${selector} fg contrast ${fgRatio.toFixed(2)} < 4.5`);
-    assert.ok(mutedRatio >= 4.5, `${selector} muted contrast ${mutedRatio.toFixed(2)} < 4.5`);
-    assert.ok(subtleRatio >= 3.0, `${selector} subtle contrast ${subtleRatio.toFixed(2)} < 3.0`);
+    assert.ok(fgRatio >= 12.0, `${selector} fg contrast ${fgRatio.toFixed(2)} < 12.0`);
+    assert.ok(mutedRatio >= 8.5, `${selector} muted contrast ${mutedRatio.toFixed(2)} < 8.5`);
+    assert.ok(subtleRatio >= 5.5, `${selector} subtle contrast ${subtleRatio.toFixed(2)} < 5.5`);
     assert.ok(accentRatio >= 4.5, `${selector} accent contrast ${accentRatio.toFixed(2)} < 4.5`);
   }
 });

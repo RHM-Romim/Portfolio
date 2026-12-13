@@ -520,14 +520,19 @@ export function SeasonalCanvas() {
           }
         }
 
-        // Gently feather particle opacity behind the central reading column on desktop/tablet
-        // so typography stays crisp while left/right margins remain vivid.
-        if (width >= 640 && p.life === undefined) {
-          const distFromCenter = Math.abs(p.x - width * 0.5);
-          if (distFromCenter < 270) {
-            const edgeBlend = Math.max(0, (distFromCenter - 210) / 60);
-            effectiveAlpha *= 0.32 + 0.68 * edgeBlend;
+        // Keep the central reading column 100% distraction-free on desktop/tablet
+        // (particles frame the left & right margins cleanly), and whisper-subtle on mobile.
+        if (p.life === undefined) {
+          if (width >= 640) {
+            const distFromCenter = Math.abs(p.x - width * 0.5);
+            if (distFromCenter < 325) {
+              const edgeBlend = Math.max(0, (distFromCenter - 245) / 80);
+              effectiveAlpha *= edgeBlend * edgeBlend;
+            }
+          } else {
+            effectiveAlpha *= 0.22;
           }
+          if (effectiveAlpha < 0.015) continue;
         }
 
         // 1. BARSHA — Monsoon Rain

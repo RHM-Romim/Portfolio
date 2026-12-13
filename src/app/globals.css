@@ -9,37 +9,37 @@
 @property --bg {
   syntax: "<color>";
   inherits: true;
-  initial-value: #f2efe6;
+  initial-value: #fbfaf6;
 }
 @property --fg {
   syntax: "<color>";
   inherits: true;
-  initial-value: #2a261e;
+  initial-value: #151411;
 }
 @property --muted {
   syntax: "<color>";
   inherits: true;
-  initial-value: #564f40;
+  initial-value: #3a362e;
 }
 @property --subtle {
   syntax: "<color>";
   inherits: true;
-  initial-value: #756d5b;
+  initial-value: #5a5549;
 }
 @property --line {
   syntax: "<color>";
   inherits: true;
-  initial-value: #ded8c8;
+  initial-value: #e5e0d5;
 }
 @property --accent {
   syntax: "<color>";
   inherits: true;
-  initial-value: #7a5a21;
+  initial-value: #7a551c;
 }
 @property --surface {
   syntax: "<color>";
   inherits: true;
-  initial-value: rgba(122, 90, 33, 0.06);
+  initial-value: rgba(122, 85, 28, 0.055);
 }
 
 @theme inline {
