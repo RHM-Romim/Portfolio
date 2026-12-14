@@ -9,5 +9,12 @@ export const education = z.array(educationSchema).parse([
     start: "07/22",
     end: "08/26",
     badge: { letter: "V", color: "violet", logo: "/logos/varendra.png" },
+    evidence: [
+      {
+        src: "/evidence/demo-graduation-cert.svg",
+        label: "Degree Cert",
+        caption: "Demo preview — B.Sc. in CSE graduation certificate (Varendra University)",
+      },
+    ],
   },
 ]);

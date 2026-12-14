@@ -13,12 +13,12 @@ export const featuredProject = projectSchema.parse({
   evidence: [
     {
       src: "/evidence/demo-ids-dashboard.svg",
-      label: "Dashboard (Demo)",
+      label: "Dashboard",
       caption: "Demo preview — Suricata + XGBoost live anomaly telemetry dashboard",
     },
     {
       src: "/evidence/demo-ids-arch.svg",
-      label: "Architecture (Demo)",
+      label: "Architecture",
       caption: "Demo preview — End-to-end packet inspection and ML threat classification pipeline",
     },
   ],

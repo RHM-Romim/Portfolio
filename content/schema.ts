@@ -63,6 +63,7 @@ export const educationSchema = z.object({
   start: z.string(),
   end: z.string(),
   badge: badge.optional(),
+  evidence: z.array(evidenceSchema).default([]),
 });
 
 export const courseSchema = z.object({

@@ -2,6 +2,7 @@ import type { Education as Item } from "@content/schema";
 import { AppBadge } from "@/components/ui/AppBadge";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EvidenceSideCard } from "@/components/widgets/EvidenceGallery";
 
 export function Education({ items }: { items: Item[] }) {
   if (items.length === 0) return null;
@@ -11,7 +12,7 @@ export function Education({ items }: { items: Item[] }) {
         <SectionHeading icon="trophy">Education</SectionHeading>
         <ul className="space-y-2">
           {items.map((ed) => (
-            <li key={ed.institution} className="space-y-0.5">
+            <li key={ed.institution} className="relative space-y-0.5">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
                 <span className="inline-flex items-center gap-2 font-medium whitespace-nowrap">
                   {ed.badge && <AppBadge {...ed.badge} />}
@@ -25,6 +26,7 @@ export function Education({ items }: { items: Item[] }) {
                 {ed.degree}
                 {ed.detail ? ` · ${ed.detail}` : ""}
               </p>
+              <EvidenceSideCard items={ed.evidence} />
             </li>
           ))}
         </ul>

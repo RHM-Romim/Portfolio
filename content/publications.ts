@@ -13,7 +13,7 @@ export const publications = z.array(publicationSchema).parse([
     evidence: [
       {
         src: "/evidence/demo-acceptance.svg",
-        label: "Acceptance (Demo)",
+        label: "Acceptance",
         caption: "Demo preview — Replace with your real Taylor & Francis acceptance screenshot",
       },
     ],

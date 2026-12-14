@@ -3,7 +3,7 @@ import { AppBadge } from "@/components/ui/AppBadge";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { EvidencePills } from "@/components/widgets/EvidenceGallery";
+import { EvidenceSideCard } from "@/components/widgets/EvidenceGallery";
 
 export function MoreProjects({
   projects,
@@ -20,7 +20,7 @@ export function MoreProjects({
         <SectionHeading icon="cube">{heading}</SectionHeading>
         <ul className="space-y-4">
           {projects.map((p) => (
-            <li key={p.name} className="space-y-1.5">
+            <li key={p.name} className="relative space-y-1.5">
               <div className="flex items-start justify-between gap-3">
                 <span className="flex items-start gap-2">
                   <span className="mt-0.5">
@@ -51,7 +51,7 @@ export function MoreProjects({
                   ))}
                 </div>
               )}
-              <EvidencePills items={p.evidence} />
+              <EvidenceSideCard items={p.evidence} />
             </li>
           ))}
         </ul>

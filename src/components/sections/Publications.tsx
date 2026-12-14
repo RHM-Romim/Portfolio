@@ -7,7 +7,7 @@ import type { Publication } from "@content/schema";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { EvidencePills } from "@/components/widgets/EvidenceGallery";
+import { EvidenceSideCard } from "@/components/widgets/EvidenceGallery";
 import { playSoftConfirm } from "@/lib/sound";
 
 function BibtexCopy({ bibtex }: { bibtex: string }) {
@@ -61,7 +61,7 @@ export function Publications({ items }: { items: Publication[] }) {
         <SectionHeading icon="book">Publications</SectionHeading>
         <ul className="space-y-3">
           {items.map((pub) => (
-            <li key={pub.title} className="space-y-1">
+            <li key={pub.title} className="relative space-y-1">
               <div className="flex items-start justify-between gap-3">
                 {pub.url ? (
                   <ExternalLink href={pub.url}>{pub.title}</ExternalLink>
@@ -79,12 +79,12 @@ export function Publications({ items }: { items: Publication[] }) {
               <p className="text-[13px] text-subtle">
                 <AuthorList authors={pub.authors} />
               </p>
-              {(pub.bibtex || pub.evidence.length > 0) && (
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  {pub.bibtex && <BibtexCopy bibtex={pub.bibtex} />}
-                  <EvidencePills items={pub.evidence} />
+              {pub.bibtex && (
+                <div className="pt-0.5">
+                  <BibtexCopy bibtex={pub.bibtex} />
                 </div>
               )}
+              <EvidenceSideCard items={pub.evidence} />
             </li>
           ))}
         </ul>

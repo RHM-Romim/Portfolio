@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" fill="none">
+  <rect width="960" height="640" rx="16" fill="#fbfaf6"/>
+  <rect x="32" y="32" width="896" height="576" rx="10" fill="#ffffff" stroke="#7a551c" stroke-width="3"/>
+  <rect x="46" y="46" width="868" height="548" rx="6" fill="none" stroke="#d9c08b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="480" y="114" text-anchor="middle" fill="#7a551c" font-family="ui-monospace, monospace" font-size="14" letter-spacing="3">CERTIFICATE OF GRADUATION · DEMO</text>
+  <text x="480" y="176" text-anchor="middle" fill="#151411" font-family="Georgia, serif" font-size="38" font-weight="700">Varendra University</text>
+  <line x1="260" y1="204" x2="700" y2="204" stroke="#e5e0d5" stroke-width="1.5"/>
+  <text x="480" y="256" text-anchor="middle" fill="#5a5549" font-family="Georgia, serif" font-size="18" font-style="italic">This certifies that</text>
+  <text x="480" y="314" text-anchor="middle" fill="#151411" font-family="Georgia, serif" font-size="32" font-weight="700">MD Robiul Hasan Murshed Romim</text>
+  <text x="480" y="366" text-anchor="middle" fill="#3a362e" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Bachelor of Science in Computer Science &amp; Engineering</text>
+  <text x="480" y="402" text-anchor="middle" fill="#7a551c" font-family="ui-monospace, monospace" font-size="16" font-weight="700">CGPA 3.67 / 4.00  ·  2022 – 2026</text>
+  <circle cx="480" cy="490" r="38" fill="#fef3c7" stroke="#7a551c" stroke-width="2.5"/>
+  <circle cx="480" cy="490" r="29" fill="none" stroke="#d9c08b" stroke-width="1.5"/>
+  <text x="480" y="495" text-anchor="middle" fill="#7a551c" font-family="Georgia, serif" font-size="14" font-weight="700">SEAL</text>
+  <text x="480" y="566" text-anchor="middle" fill="#7a7265" font-family="ui-monospace, monospace" font-size="12">Replace public/evidence/demo-graduation-cert.svg with your real certificate</text>
+</svg>

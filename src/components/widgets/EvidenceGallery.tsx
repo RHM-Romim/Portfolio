@@ -25,7 +25,7 @@ interface MediaLightboxProps {
   returnFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
-/** Reusable multi-image spring lightbox (0 KB image download until opened). */
+/** Reusable multi-image spring lightbox with keyboard & button navigation. */
 export function MediaLightbox({
   slides,
   index,
@@ -213,47 +213,103 @@ export function MediaLightbox({
 }
 
 /**
- * Quiet inline monospace evidence pills (Option 1):
- * renders nothing when empty; opens the multi-photo lightbox on click with 0 KB initial load.
+ * Editorial right-side evidence thumbnail card / stacked deck:
+ * - Desktop (lg+): Floats cleanly in the open right margin directly beside its parent entry,
+ *   keeping the central 476px editorial column 100% aligned and uncramped.
+ * - Mobile / Tablet (< lg): Renders as a compact inline thumbnail chip with zero horizontal overflow.
+ * - Renders nothing when `items` is empty.
  */
-export function EvidencePills({ items }: { items: EvidenceItem[] }) {
+export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   if (!items || items.length === 0) return null;
 
+  const primary = items[0];
+  const secondary = items[1];
+  const extraCount = items.length - 1;
+
+  const openGallery = (e: React.MouseEvent<HTMLButtonElement>) => {
+    lastTriggerRef.current = e.currentTarget;
+    if (site.soundEffects) playSoftTick();
+    setOpenIndex(0);
+  };
+
   return (
-    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-      {items.map((item, idx) => (
+    <>
+      {/* Desktop (lg+): Right-margin editorial card / fanned print stack */}
+      <div className="hidden lg:block lg:absolute lg:top-0 lg:left-[calc(100%+26px)] lg:z-10 lg:w-[114px]">
         <button
-          key={`${item.src}-${item.label}`}
           type="button"
           onPointerDown={unlockAudio}
-          onClick={(e) => {
-            lastTriggerRef.current = e.currentTarget;
-            if (site.soundEffects) playSoftTick();
-            setOpenIndex(idx);
-          }}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-line/70 bg-surface/80 px-2 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:border-accent/50 hover:text-accent"
+          onClick={openGallery}
+          aria-label={`View evidence: ${primary.label}${extraCount > 0 ? ` and ${extraCount} more` : ""}`}
+          className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <svg
-            width="11"
-            height="11"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="2" y="3" width="12" height="10" rx="2" />
-            <circle cx="6" cy="6.8" r="1" />
-            <path d="M14 10.5l-3.2-3.2L4.5 13" />
-          </svg>
-          <span>{item.label}</span>
+          <div className="relative">
+            {/* Subtle peeking card behind when 2+ evidence images exist */}
+            {secondary && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rotate-[4.5deg] translate-x-1 translate-y-0.5 overflow-hidden rounded-lg border border-line/80 bg-surface opacity-75 shadow-2xs transition-transform duration-200 group-hover:translate-x-1.5 group-hover:rotate-[7deg]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={resolveAsset(secondary.src)}
+                  alt=""
+                  loading="lazy"
+                  className="size-full object-cover"
+                />
+              </div>
+            )}
+
+            {/* Front framed evidence card */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-line/90 bg-bg shadow-xs ring-1 ring-accent/20 transition-[transform,border-color,box-shadow] duration-200 group-hover:scale-[1.06] group-hover:border-accent/65 group-hover:shadow-md group-hover:ring-accent/45">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={resolveAsset(primary.src)}
+                alt={primary.caption ?? primary.label}
+                loading="lazy"
+                className="size-full object-cover"
+              />
+              {extraCount > 0 && (
+                <span className="absolute right-1 bottom-1 rounded bg-black/65 px-1 py-px font-mono text-[9.5px] leading-tight text-white/95 backdrop-blur-xs">
+                  +{extraCount}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <p className="mt-1.5 truncate font-mono text-[10.5px] leading-tight text-subtle transition-colors group-hover:text-accent">
+            {primary.label}
+          </p>
         </button>
-      ))}
+      </div>
+
+      {/* Mobile & Tablet (< lg): Clean compact inline preview chip with real thumbnail */}
+      <div className="pt-1.5 lg:hidden">
+        <button
+          type="button"
+          onPointerDown={unlockAudio}
+          onClick={openGallery}
+          aria-label={`View evidence: ${primary.label}${extraCount > 0 ? ` and ${extraCount} more` : ""}`}
+          className="group inline-flex cursor-zoom-in items-center gap-2 rounded-lg border border-line/80 bg-surface/85 p-1 pr-2.5 transition-colors hover:border-accent/60"
+        >
+          <span className="relative block h-[32px] w-[44px] shrink-0 overflow-hidden rounded border border-line/70 bg-bg">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={resolveAsset(primary.src)}
+              alt=""
+              loading="lazy"
+              className="size-full object-cover"
+            />
+          </span>
+          <span className="font-mono text-[11px] text-subtle transition-colors group-hover:text-accent">
+            {primary.label}
+            {extraCount > 0 ? ` +${extraCount}` : ""}
+          </span>
+        </button>
+      </div>
 
       <MediaLightbox
         slides={items}
@@ -261,6 +317,6 @@ export function EvidencePills({ items }: { items: EvidenceItem[] }) {
         onChangeIndex={setOpenIndex}
         returnFocusRef={lastTriggerRef}
       />
-    </div>
+    </>
   );
 }

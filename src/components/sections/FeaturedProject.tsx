@@ -3,14 +3,14 @@ import { AppBadge } from "@/components/ui/AppBadge";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { EvidencePills } from "@/components/widgets/EvidenceGallery";
+import { EvidenceSideCard } from "@/components/widgets/EvidenceGallery";
 
 export function FeaturedProject({ project: p }: { project: Project }) {
   return (
     <MotionSection delay={0.06}>
       <section>
         <SectionHeading icon="flash">Featured project</SectionHeading>
-        <div className="space-y-2">
+        <div className="relative space-y-2">
           <div className="flex items-start justify-between gap-3">
             <span className="flex items-start gap-2">
               <span className="mt-0.5">
@@ -48,7 +48,7 @@ export function FeaturedProject({ project: p }: { project: Project }) {
               ))}
             </div>
           )}
-          <EvidencePills items={p.evidence} />
+          <EvidenceSideCard items={p.evidence} />
         </div>
       </section>
     </MotionSection>
