@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Book, Saved } from "jiggicons-react";
 import { site } from "@content/site";
 import type { Publication } from "@content/schema";
@@ -12,6 +13,7 @@ import { playSoftConfirm } from "@/lib/sound";
 
 function BibtexCopy({ bibtex }: { bibtex: string }) {
   const [copied, setCopied] = useState(false);
+  const reduced = useReducedMotion();
 
   async function copy() {
     try {
@@ -35,7 +37,18 @@ function BibtexCopy({ bibtex }: { bibtex: string }) {
       ) : (
         <Book variant="duotone" size={12} animate="hover" />
       )}
-      <span>{copied ? "BibTeX copied" : "Copy BibTeX"}</span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={copied ? "copied" : "copy"}
+          initial={reduced ? false : { opacity: 0, y: 2 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduced ? undefined : { opacity: 0, y: -2 }}
+          transition={{ duration: 0.14 }}
+          className={copied ? "text-accent" : undefined}
+        >
+          {copied ? "BibTeX copied" : "Copy BibTeX"}
+        </motion.span>
+      </AnimatePresence>
     </button>
   );
 }

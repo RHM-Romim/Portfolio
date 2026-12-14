@@ -3,6 +3,7 @@ import { AppBadge } from "@/components/ui/AppBadge";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TagList } from "@/components/ui/TagList";
 import { EvidenceSideCard } from "@/components/widgets/EvidenceGallery";
 
 export function MoreProjects({
@@ -39,18 +40,7 @@ export function MoreProjects({
                 )}
               </div>
               <p className="text-muted">{p.description}</p>
-              {p.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  {p.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border border-line/70 bg-surface/80 px-2 py-0.5 font-mono text-[11px] text-subtle"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
+              <TagList items={p.tags} variant="mono" className="pt-0.5" />
               <EvidenceSideCard items={p.evidence} />
             </li>
           ))}

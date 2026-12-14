@@ -16,6 +16,7 @@ import { Container } from "@/components/layout/Container";
 import { Hero } from "@/components/sections/Hero";
 import { PortfolioView } from "@/components/PortfolioView";
 import { ThemeToggle } from "@/components/widgets/ThemeToggle";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { AmbientLayer } from "@/features/ambient/AmbientLayer";
 import { GiftEasterEgg } from "@/features/ambient/GiftEasterEgg";
 
@@ -23,6 +24,7 @@ import { GiftEasterEgg } from "@/features/ambient/GiftEasterEgg";
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <AmbientLayer enabled={site.ambientEffects} />
       <Container>
         {!site.ambientEffects && <ThemeToggle />}

@@ -309,7 +309,7 @@ export function MediaLightbox({
                         aria-selected={isActive}
                         aria-label={`Slide ${i + 1}: ${s.label}`}
                         onClick={() => goTo(i)}
-                        className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 ${
+                        className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                           isActive
                             ? "w-5 bg-accent"
                             : "w-1.5 bg-line hover:bg-subtle"
@@ -319,6 +319,10 @@ export function MediaLightbox({
                   })}
                 </div>
               )}
+
+              <p className="pt-0.5 font-mono text-[10px] tracking-wide text-subtle/75">
+                {total > 1 ? "esc to close · ← → to browse" : "esc or click outside to close"}
+              </p>
             </div>
           </motion.div>
         </motion.div>
@@ -360,7 +364,7 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
   return (
     <>
       {/* Desktop (lg+): Right-margin editorial card / fanned print stack */}
-      <div className="hidden lg:block lg:absolute lg:top-0.5 lg:left-[calc(100%+24px)] lg:z-10 lg:w-[98px]">
+      <div className="hidden lg:block lg:absolute lg:top-0.5 lg:left-[calc(100%+18px)] xl:left-[calc(100%+24px)] lg:z-10 lg:w-[98px]">
         <button
           type="button"
           onMouseEnter={warmImages}
@@ -370,6 +374,7 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
             warmImages();
           }}
           onClick={openGallery}
+          title={`Click to inspect ${primary.label}`}
           aria-label={`View evidence: ${primary.label}${extraCount > 0 ? ` and ${extraCount} more` : ""}`}
           className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
@@ -397,6 +402,15 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
                 loading="lazy"
                 className="size-full object-cover"
               />
+              {/* Subtle expand cue on hover */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute top-1 right-1 flex size-4 items-center justify-center rounded bg-black/55 text-white/95 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              >
+                <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                  <path d="M7.5 1.5H10.5V4.5M4.5 10.5H1.5V7.5M10.5 1.5L6.8 5.2M1.5 10.5L5.2 6.8" />
+                </svg>
+              </span>
               {extraCount > 0 && (
                 <span className="absolute right-1 bottom-1 rounded bg-black/65 px-1 py-px font-mono text-[9px] leading-tight text-white/95">
                   +{extraCount}

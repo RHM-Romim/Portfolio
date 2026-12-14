@@ -41,18 +41,24 @@ export function PullCordToggle() {
           fill="none"
           className="mt-1 text-subtle/80"
         >
-          <path
+          <motion.path
             d="M2 7 C13 2, 25 4, 34 13"
             stroke="currentColor"
             strokeWidth="1.2"
             strokeLinecap="round"
+            initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           />
-          <path
+          <motion.path
             d="M28.5 13.5 L34.5 13.5 L33.5 7.5"
             stroke="currentColor"
             strokeWidth="1.2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.35, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
           />
         </svg>
       </div>

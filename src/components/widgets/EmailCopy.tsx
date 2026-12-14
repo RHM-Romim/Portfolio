@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Mail, Saved } from "jiggicons-react";
 import { site } from "@content/site";
 import { HandNote } from "@/components/ui/HandNote";
@@ -8,6 +9,7 @@ import { playSoftConfirm } from "@/lib/sound";
 
 export function EmailCopy({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
+  const reduced = useReducedMotion();
 
   async function copy() {
     try {
@@ -41,9 +43,18 @@ export function EmailCopy({ email }: { email: string }) {
           {email}
         </span>
       </button>
-      {copied && (
-        <HandNote className="text-[14px] whitespace-nowrap text-accent">copied</HandNote>
-      )}
+      <AnimatePresence>
+        {copied && (
+          <motion.span
+            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.85, x: -4 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.9, x: -2 }}
+            transition={{ type: "spring", stiffness: 460, damping: 28 }}
+          >
+            <HandNote className="text-[14px] whitespace-nowrap text-accent">copied</HandNote>
+          </motion.span>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

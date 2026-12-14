@@ -89,11 +89,24 @@ export function GiftEasterEgg() {
           </button>
         )}
 
-        <div
-          role="group"
-          aria-label="Preview Bangladesh seasons"
-          className="flex items-center gap-1.5"
-        >
+          <button
+            type="button"
+            onClick={() => {
+              if (site.soundEffects) playSoftTick();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            aria-label="Back to top"
+            title="Back to top"
+            className="cursor-pointer font-mono text-[11px] text-subtle transition-colors hover:text-accent"
+          >
+            ↑ top
+          </button>
+
+          <div
+            role="group"
+            aria-label="Preview Bangladesh seasons"
+            className="flex items-center gap-1.5"
+          >
           {SEASON_IDS.map((id) => {
             const item = seasonsConfig.seasons[id];
             const active = id === season;
