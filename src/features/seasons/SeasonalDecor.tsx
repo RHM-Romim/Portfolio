@@ -45,11 +45,11 @@ export function SeasonalDecor() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-20 bg-gradient-to-b from-bg via-bg/80 to-transparent pb-5 select-none"
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 select-none md:fixed md:bg-gradient-to-b md:from-bg md:via-bg/80 md:to-transparent md:pb-5"
     >
       {/* Subtle seasonal atmospheric radial glow at top edge */}
       <div
-        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[260px]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[220px] md:fixed md:h-[260px]"
         style={{
           background:
             "radial-gradient(ellipse 65% 50% at 50% -15%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%)",

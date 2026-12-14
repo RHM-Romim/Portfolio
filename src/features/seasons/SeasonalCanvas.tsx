@@ -51,13 +51,20 @@ export function SeasonalCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let width = window.innerWidth;
     let height = window.innerHeight;
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const isLowPowerDevice =
+      (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4) ||
+      (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4);
+    let isEcoMode = width < 768 || isLowPowerDevice;
+    let dpr = isEcoMode ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resizeCanvas = () => {
       width = window.innerWidth;
       height = window.innerHeight;
+      isEcoMode = width < 768 || isLowPowerDevice;
+      dpr = isEcoMode ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -232,22 +239,22 @@ export function SeasonalCanvas() {
       const count =
         s === "barsha"
           ? mobile
-            ? 40
+            ? 20
             : 88
           : s === "sheet"
             ? mobile
-              ? 20
+              ? 12
               : 40
             : s === "grishma"
               ? mobile
-                ? 14
+                ? 8
                 : 26
               : s === "sharat"
                 ? mobile
-                  ? 12
+                  ? 8
                   : 22
                 : mobile
-                  ? 16
+                  ? 10
                   : 32;
       // Stratified horizontal spawn guarantees balanced left & right margin coverage from frame 1.
       return Array.from({ length: count }, (_, idx) => {
@@ -513,9 +520,16 @@ export function SeasonalCanvas() {
       `${Math.round(day[0] + (night[0] - day[0]) * t)}, ${Math.round(day[1] + (night[1] - day[1]) * t)}, ${Math.round(day[2] + (night[2] - day[2]) * t)}`;
 
     let nightMix = themeRef.current === "night" ? 1 : 0;
+    let lastFrameTime = 0;
 
     const draw = (now: number) => {
       if (hidden) return;
+      // Throttle canvas to ~30fps on mobile / low-RAM devices so touch scrolling & UI taps stay locked at 60fps
+      if (isEcoMode && now - lastFrameTime < 33) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastFrameTime = now;
       ctx.clearRect(0, 0, width, height);
       const isNight = themeRef.current === "night";
       const targetMix = isNight ? 1 : 0;

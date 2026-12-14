@@ -4,44 +4,6 @@
 
 @custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
 
-/* Register theme tokens as animatable CSS <color> properties so the entire page
-   crossfades in 100% lockstep from ONE rule on <html> with zero JS timers or mid-fade stalls. */
-@property --bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #fbfaf6;
-}
-@property --fg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #151411;
-}
-@property --muted {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #3a362e;
-}
-@property --subtle {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #5a5549;
-}
-@property --line {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #e5e0d5;
-}
-@property --accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #7a551c;
-}
-@property --surface {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(122, 85, 28, 0.055);
-}
-
 @theme inline {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-notes: var(--font-hand), cursive;
@@ -55,18 +17,13 @@
 }
 
 html {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--fg);
   font-size: 14px;
   overflow-x: hidden;
   transition:
-    --bg 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    --fg 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    --muted 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    --subtle 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    --line 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    --accent 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    --surface 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 180ms ease-out,
+    color 180ms ease-out;
 }
 
 body {
