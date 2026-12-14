@@ -42,6 +42,8 @@ export function syncMetaThemeColor(themeOverride?: Theme, seasonOverride?: strin
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("day");
   const hydrated = useRef(false);
+  const veilRef = useRef<HTMLDivElement | null>(null);
+  const veilAnimRef = useRef<Animation | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -56,6 +58,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme(initial);
     document.documentElement.dataset.theme = initial;
     syncMetaThemeColor(initial);
+
+    return () => {
+      veilAnimRef.current?.cancel();
+      veilRef.current?.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -68,16 +75,39 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggle = useCallback(() => {
     const root = document.documentElement;
     const next: Theme = root.dataset.theme === "night" ? "day" : "night";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prevBg = getComputedStyle(root).getPropertyValue("--bg").trim();
 
     if (site.soundEffects) {
       playThemeToggleSound(next === "night");
     }
 
-    // Native CSS @property transition on <html> handles smooth, interruptible 60/120fps crossfade
+    // Flip all tokens atomically in 1 frame (0 mismatched gradients or per-node style recalc)
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
     setTheme(next);
     syncMetaThemeColor(next);
+
+    // Pure GPU-composited single-layer dissolve from previous --bg -> transparent (60fps even on low-end mobile)
+    if (!reduced && prevBg && typeof Element.prototype.animate === "function") {
+      veilAnimRef.current?.cancel();
+      let veil = veilRef.current;
+      if (!veil) {
+        veil = document.createElement("div");
+        veil.setAttribute("aria-hidden", "true");
+        veil.style.cssText =
+          "position:fixed;inset:0;z-index:85;pointer-events:none;will-change:opacity;opacity:0;";
+        document.body.appendChild(veil);
+        veilRef.current = veil;
+      }
+      veil.style.backgroundColor = prevBg;
+      const anim = veil.animate([{ opacity: 0.72 }, { opacity: 0 }], {
+        duration: 210,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards",
+      });
+      veilAnimRef.current = anim;
+    }
   }, []);
 
   return <Ctx.Provider value={{ theme, toggle }}>{children}</Ctx.Provider>;

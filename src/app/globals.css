@@ -21,9 +21,8 @@ html {
   color: var(--fg);
   font-size: 14px;
   overflow-x: hidden;
-  transition:
-    background-color 180ms ease-out,
-    color 180ms ease-out;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
@@ -32,6 +31,13 @@ body {
   -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
   overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {

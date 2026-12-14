@@ -131,7 +131,7 @@ export function PullCordToggle() {
 
           {/* Optical crystal Bloch-Sphere medallion (42×42px) */}
           <span
-            className="relative flex size-[42px] items-center justify-center rounded-full border transition-[background,border-color,box-shadow] duration-300"
+            className="relative flex size-[42px] items-center justify-center rounded-full border transition-[border-color,box-shadow] duration-200"
             style={
               isNight
                 ? {
