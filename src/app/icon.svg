@@ -1,30 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="romim-gold" x1="12" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F5B841" />
-      <stop offset="55%" stop-color="#E08E26" />
-      <stop offset="100%" stop-color="#C87018" />
+    <linearGradient id="romim-amber" x1="14" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="55%" stop-color="#E58E26" />
+      <stop offset="100%" stop-color="#C96A16" />
+    </linearGradient>
+    <linearGradient id="romim-quantum" x1="10" y1="46" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#38BDF8" />
     </linearGradient>
   </defs>
 
-  <!-- Outer bold architectural R ribbon (transparent background, pops on both dark & light browser tabs) -->
+  <!-- Sweeping Quantum Orbital Arc (behind monogram) -->
   <path
-    d="M15 53 V13 H34 C44.5 13 50 18.8 50 26.5 C50 34.2 44.5 40 34 40 H28.5 M32 40 L42.5 50.5"
-    stroke="url(#romim-gold)"
-    stroke-width="6.8"
+    d="M 10 43 C 5 33, 18 19, 36 14 C 46 11.2, 54 13.5, 55 19.5"
+    stroke="url(#romim-quantum)"
+    stroke-width="3.6"
     stroke-linecap="round"
-    stroke-linejoin="round"
+    opacity="0.92"
   />
 
-  <!-- Inner parallel precision stroke (matches double-ribbon monogram craft) -->
+  <!-- Sculpted Chamfered Left Pillar of R -->
   <path
-    d="M23.5 53 V21.5 H33.5 C39 21.5 41.5 23.8 41.5 26.5 C41.5 29.2 39 31.5 33.5 31.5 H23.5"
-    stroke="url(#romim-gold)"
-    stroke-width="4.2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    d="M 15 17 L 20 12 H 24 V 52 H 15 V 17 Z"
+    fill="url(#romim-amber)"
   />
 
-  <!-- Signature AI / Quantum qubit node beside the R leg -->
-  <circle cx="51" cy="51.5" r="4.2" fill="#F5B841" />
+  <!-- Sculpted Architectural Bowl + Forward Leg (separated by crisp 3px negative-space stencil gap) -->
+  <path
+    d="M 27 12 H 35.5 C 45 12 50 17.5 50 24.8 C 50 30.8 46.2 35.4 39.6 37 L 50 52 H 39.2 L 30.2 38.2 H 27 V 29.8 H 34.8 C 38.8 29.8 41 27.8 41 24.8 C 41 21.8 38.8 19.8 34.8 19.8 H 27 V 12 Z"
+    fill="url(#romim-amber)"
+  />
+
+  <!-- Front Quantum Orbit Return & AI 4-Point Sparkle (✦) -->
+  <path
+    d="M 55 19.5 C 56 26.5, 44 38.5, 25 45 C 17.5 47.6, 12 46.8, 10 43"
+    stroke="url(#romim-quantum)"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    opacity="0.88"
+  />
+  <path
+    d="M 52 7 L 54.1 12.9 L 60 15 L 54.1 17.1 L 52 23 L 49.9 17.1 L 44 15 L 49.9 12.9 Z"
+    fill="url(#romim-quantum)"
+  />
 </svg>
