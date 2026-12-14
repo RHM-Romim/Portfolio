@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" rx="16" fill="#fbfaf6"/>
+  <rect x="28" y="28" width="904" height="544" rx="12" fill="#ffffff" stroke="#e5e0d5" stroke-width="1.5"/>
+  <text x="60" y="78" fill="#151411" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Suricata + XGBoost IDS Architecture (Demo)</text>
+  <text x="60" y="106" fill="#5a5549" font-family="system-ui, sans-serif" font-size="14">End-to-end packet inspection, feature extraction, and real-time threat classification</text>
+  <rect x="64" y="220" width="175" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="92" y="272" fill="#151411" font-family="system-ui, sans-serif" font-size="16" font-weight="600">SME Network</text>
+  <text x="92" y="298" fill="#5a5549" font-family="ui-monospace, monospace" font-size="12">Live PCAP Stream</text>
+  <path d="M244 280 H292" stroke="#7a551c" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="298" y="220" width="175" height="120" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="342" y="272" fill="#1e1b4b" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Suricata</text>
+  <text x="326" y="298" fill="#4338ca" font-family="ui-monospace, monospace" font-size="12">Flow &amp; Signature</text>
+  <path d="M478 280 H526" stroke="#7a551c" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="532" y="220" width="175" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="576" y="272" fill="#451a03" font-family="system-ui, sans-serif" font-size="16" font-weight="600">XGBoost</text>
+  <text x="556" y="298" fill="#92400e" font-family="ui-monospace, monospace" font-size="12">ML Classifier</text>
+  <path d="M712 280 H760" stroke="#7a551c" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="766" y="220" width="130" height="120" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="796" y="272" fill="#064e3b" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Alerts</text>
+  <text x="786" y="298" fill="#047857" font-family="ui-monospace, monospace" font-size="12">SOC / Block</text>
+</svg>

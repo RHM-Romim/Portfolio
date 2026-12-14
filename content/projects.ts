@@ -10,6 +10,18 @@ export const featuredProject = projectSchema.parse({
   description:
     "Real-time intrusion detection system combining Suricata and XGBoost classification to detect anomalous network traffic in SME environments.",
   highlights: [],
+  evidence: [
+    {
+      src: "/evidence/demo-ids-dashboard.svg",
+      label: "Dashboard (Demo)",
+      caption: "Demo preview — Suricata + XGBoost live anomaly telemetry dashboard",
+    },
+    {
+      src: "/evidence/demo-ids-arch.svg",
+      label: "Architecture (Demo)",
+      caption: "Demo preview — End-to-end packet inspection and ML threat classification pipeline",
+    },
+  ],
   badge: { letter: "N", color: "indigo", logo: "/logos/network-ids.svg" },
 });
 

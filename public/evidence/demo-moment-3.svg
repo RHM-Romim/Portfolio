@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#231f19"/>
+  <circle cx="580" cy="180" r="180" fill="#dec58f" fill-opacity="0.18"/>
+  <rect x="64" y="64" width="672" height="472" rx="16" stroke="#453d30" stroke-width="1.5"/>
+  <text x="108" y="136" fill="#dec58f" font-family="ui-monospace, monospace" font-size="15">DEMO PHOTO · REPLACE WITH YOUR REAL PHOTO</text>
+  <text x="108" y="290" fill="#faf7f0" font-family="system-ui, sans-serif" font-size="40" font-weight="700">Linkfy Team Session</text>
+  <text x="108" y="340" fill="#d6cfc2" font-family="system-ui, sans-serif" font-size="22">AI Product &amp; Engineering · 2026</text>
+</svg>

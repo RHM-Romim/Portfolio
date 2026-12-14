@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" rx="16" fill="#14171f"/>
+  <rect x="24" y="24" width="912" height="552" rx="12" fill="#1b202b" stroke="#2d3545" stroke-width="1.5"/>
+  <circle cx="52" cy="52" r="6" fill="#ef4444"/><circle cx="72" cy="52" r="6" fill="#f59e0b"/><circle cx="92" cy="52" r="6" fill="#22c55e"/>
+  <text x="120" y="57" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14">suricata-xgboost-ids · live telemetry (DEMO PREVIEW)</text>
+  <rect x="48" y="88" width="272" height="106" rx="10" fill="#141821" stroke="#2d3545"/>
+  <text x="68" y="118" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Packets Analyzed</text>
+  <text x="68" y="160" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="32" font-weight="700">1,428,910</text>
+  <rect x="344" y="88" width="272" height="106" rx="10" fill="#141821" stroke="#2d3545"/>
+  <text x="364" y="118" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">XGBoost Detection F1</text>
+  <text x="364" y="160" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="32" font-weight="700">98.4%</text>
+  <rect x="640" y="88" width="272" height="106" rx="10" fill="#141821" stroke="#2d3545"/>
+  <text x="660" y="118" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Anomalies Flagged</text>
+  <text x="660" y="160" fill="#f43f5e" font-family="system-ui, sans-serif" font-size="32" font-weight="700">23</text>
+  <rect x="48" y="218" width="864" height="330" rx="10" fill="#141821" stroke="#2d3545"/>
+  <text x="68" y="252" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Real-Time Traffic Anomaly Score</text>
+  <path d="M68 470 L140 448 L210 455 L280 420 L350 432 L420 390 L490 295 L560 410 L630 435 L700 365 L770 425 L840 412 L884 430" stroke="#6366f1" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="490" cy="295" r="7" fill="#f43f5e"/>
+  <rect x="506" y="274" width="214" height="34" rx="6" fill="#2b1922" stroke="#f43f5e"/>
+  <text x="518" y="296" fill="#fda4af" font-family="ui-monospace, monospace" font-size="12">ALERT: DDoS Spike (0.97)</text>
+</svg>

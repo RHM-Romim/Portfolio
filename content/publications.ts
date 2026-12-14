@@ -10,6 +10,13 @@ export const publications = z.array(publicationSchema).parse([
     venue: "Taylor & Francis Books Reviews",
     status: "Accepted",
     year: "2026",
+    evidence: [
+      {
+        src: "/evidence/demo-acceptance.svg",
+        label: "Acceptance (Demo)",
+        caption: "Demo preview — Replace with your real Taylor & Francis acceptance screenshot",
+      },
+    ],
     bibtex: `@incollection{ahmed2026qhpc,
   author    = {Ahmed, Md. Ishtiaq and Jahan, Mst Nurtaz and Romim, Md. Robiul Hasan Murshed},
   title     = {Architectural Convergence: A Theoretical and Applied Framework for Hybrid Quantum-High Performance Computing (Q-HPC) Systems},
