@@ -1,47 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="romim-amber" x1="14" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FBBF24" />
-      <stop offset="55%" stop-color="#E58E26" />
-      <stop offset="100%" stop-color="#C96A16" />
+    <!-- Day / universal fallback palette (burnished harvest ochre — crisp on both Light & Dark tabs) -->
+    <linearGradient id="pillar-light" x1="10.5" y1="6.5" x2="20" y2="57.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CFA049" />
+      <stop offset="100%" stop-color="#AE7D28" />
     </linearGradient>
-    <linearGradient id="romim-quantum" x1="10" y1="46" x2="56" y2="14" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2DD4BF" />
-      <stop offset="100%" stop-color="#38BDF8" />
+    <linearGradient id="arch-light" x1="26" y1="6.5" x2="53.5" y2="57.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A87826" />
+      <stop offset="58%" stop-color="#96681D" />
+      <stop offset="100%" stop-color="#835916" />
+    </linearGradient>
+
+    <!-- Night / Dark-tab palette (matches Romim's Hemanta Night champagne gold #DEC58F & warm ivory) -->
+    <linearGradient id="pillar-dark" x1="10.5" y1="6.5" x2="20" y2="57.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF0D7" />
+      <stop offset="100%" stop-color="#E6CFA0" />
+    </linearGradient>
+    <linearGradient id="arch-dark" x1="26" y1="6.5" x2="53.5" y2="57.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2C792" />
+      <stop offset="58%" stop-color="#CFA962" />
+      <stop offset="100%" stop-color="#B78F46" />
     </linearGradient>
   </defs>
 
-  <!-- Sweeping Quantum Orbital Arc (behind monogram) -->
-  <path
-    d="M 10 43 C 5 33, 18 19, 36 14 C 46 11.2, 54 13.5, 55 19.5"
-    stroke="url(#romim-quantum)"
-    stroke-width="3.6"
-    stroke-linecap="round"
-    opacity="0.92"
-  />
+  <style>
+    .pillar { fill: url(#pillar-light); }
+    .arch { fill: url(#arch-light); }
+    @media (prefers-color-scheme: dark) {
+      .pillar { fill: url(#pillar-dark); }
+      .arch { fill: url(#arch-dark); }
+    }
+  </style>
 
-  <!-- Sculpted Chamfered Left Pillar of R -->
+  <!--
+    Romim Bespoke Brand Monogram ("Split Monolith R"):
+    - Left architectural pillar with 45° precision chamfer (echoes Dirac |ψ⟩ ket bar & Swiss editorial grid)
+    - 6px optical negative-space vertical channel (stays razor-crisp down to 16×16px browser tabs)
+    - Sculpted geometric arch & balanced diagonal vector leg in Romim's Hemanta champagne-gold palette
+  -->
   <path
-    d="M 15 17 L 20 12 H 24 V 52 H 15 V 17 Z"
-    fill="url(#romim-amber)"
-  />
-
-  <!-- Sculpted Architectural Bowl + Forward Leg (separated by crisp 3px negative-space stencil gap) -->
-  <path
-    d="M 27 12 H 35.5 C 45 12 50 17.5 50 24.8 C 50 30.8 46.2 35.4 39.6 37 L 50 52 H 39.2 L 30.2 38.2 H 27 V 29.8 H 34.8 C 38.8 29.8 41 27.8 41 24.8 C 41 21.8 38.8 19.8 34.8 19.8 H 27 V 12 Z"
-    fill="url(#romim-amber)"
-  />
-
-  <!-- Front Quantum Orbit Return & AI 4-Point Sparkle (✦) -->
-  <path
-    d="M 55 19.5 C 56 26.5, 44 38.5, 25 45 C 17.5 47.6, 12 46.8, 10 43"
-    stroke="url(#romim-quantum)"
-    stroke-width="3.4"
-    stroke-linecap="round"
-    opacity="0.88"
+    class="pillar"
+    fill="url(#pillar-light)"
+    d="M 10.5 16 L 20 6.5 V 57.5 H 10.5 Z"
   />
   <path
-    d="M 52 7 L 54.1 12.9 L 60 15 L 54.1 17.1 L 52 23 L 49.9 17.1 L 44 15 L 49.9 12.9 Z"
-    fill="url(#romim-quantum)"
+    class="arch"
+    fill="url(#arch-light)"
+    d="M 26 6.5 H 34.4 C 45.6 6.5 52.8 13.4 52.8 23.2 C 52.8 30.8 48 36.4 40.2 38.2 L 53.5 57.5 H 42 L 30.2 39.6 H 26 V 30.6 H 33.8 C 39.4 30.6 42.8 27.9 42.8 23.2 C 42.8 18.5 39.4 15.8 33.8 15.8 H 26 Z"
   />
 </svg>
