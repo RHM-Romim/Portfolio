@@ -1,14 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#1F1D17"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#D9C08B" stroke-opacity="0.35" stroke-width="1.5"/>
-  <text
-    x="32"
-    y="42"
-    text-anchor="middle"
-    fill="#F2EFE6"
-    font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
-    font-size="30"
-    font-weight="600"
-    letter-spacing="-1"
-  >R</text>
+  <defs>
+    <linearGradient id="romim-gold" x1="12" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5B841" />
+      <stop offset="55%" stop-color="#E08E26" />
+      <stop offset="100%" stop-color="#C87018" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer bold architectural R ribbon (transparent background, pops on both dark & light browser tabs) -->
+  <path
+    d="M15 53 V13 H34 C44.5 13 50 18.8 50 26.5 C50 34.2 44.5 40 34 40 H26 M32 40 L45 53"
+    stroke="url(#romim-gold)"
+    stroke-width="6.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner parallel precision stroke (matches double-ribbon monogram craft) -->
+  <path
+    d="M23.5 53 V21.5 H33.5 C39 21.5 41.5 23.8 41.5 26.5 C41.5 29.2 39 31.5 33.5 31.5 H23.5"
+    stroke="url(#romim-gold)"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.88"
+  />
+
+  <!-- Signature AI / Quantum qubit node terminating the R leg -->
+  <circle cx="50.5" cy="52" r="4.6" fill="#F5B841" />
 </svg>
