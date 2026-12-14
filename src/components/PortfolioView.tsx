@@ -125,7 +125,7 @@ export function PortfolioView({
           animate={{ opacity: 1, y: 0 }}
           exit={reduced ? undefined : { opacity: 0, y: -3 }}
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-6"
+          className="space-y-7"
         >
           {mode === "all" && (
             <>

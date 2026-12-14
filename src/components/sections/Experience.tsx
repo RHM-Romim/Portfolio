@@ -33,9 +33,14 @@ export function Experience({
                 </span>
               </div>
               {e.highlights.length > 0 && (
-                <ul className="space-y-0.5 pl-2 text-muted">
+                <ul className="space-y-1 text-muted">
                   {e.highlights.map((h) => (
-                    <li key={h}>– {h}</li>
+                    <li key={h} className="flex items-start gap-2">
+                      <span aria-hidden className="shrink-0 text-subtle">
+                        –
+                      </span>
+                      <span>{h}</span>
+                    </li>
                   ))}
                 </ul>
               )}

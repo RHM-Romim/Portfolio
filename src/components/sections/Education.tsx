@@ -12,7 +12,10 @@ export function Education({ items }: { items: Item[] }) {
         <SectionHeading icon="trophy">Education</SectionHeading>
         <ul className="space-y-2">
           {items.map((ed) => (
-            <li key={ed.institution} className="relative space-y-0.5">
+            <li
+              key={ed.institution}
+              className={`relative space-y-1 ${ed.evidence.length > 0 ? "lg:min-h-[76px]" : ""}`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
                 <span className="inline-flex items-center gap-2 font-medium whitespace-nowrap">
                   {ed.badge && <AppBadge {...ed.badge} />}
@@ -22,7 +25,7 @@ export function Education({ items }: { items: Item[] }) {
                   {ed.start} – {ed.end}
                 </span>
               </div>
-              <p className="pl-6 text-muted">
+              <p className="text-muted">
                 {ed.degree}
                 {ed.detail ? ` · ${ed.detail}` : ""}
               </p>

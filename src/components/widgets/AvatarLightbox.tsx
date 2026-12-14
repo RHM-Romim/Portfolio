@@ -74,16 +74,18 @@ export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLig
         aria-label={`View portrait photo of ${name}`}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="group relative z-10 mt-0.5 size-[48px] shrink-0 cursor-zoom-in overflow-hidden rounded-xl bg-surface ring-[1.5px] ring-accent/55 ring-offset-2 ring-offset-bg transition-[box-shadow] duration-200 hover:z-20 hover:ring-accent/90 hover:shadow-[0_8px_20px_-6px_color-mix(in_srgb,var(--accent)_45%,transparent)] focus-visible:z-20 sm:mt-0"
+        className="group relative z-10 mt-0.5 size-[50px] shrink-0 cursor-zoom-in rounded-xl border-[1.5px] border-accent/55 bg-bg p-[2px] shadow-xs transition-[border-color,box-shadow] duration-200 hover:z-20 hover:border-accent/90 hover:shadow-[0_8px_20px_-6px_color-mix(in_srgb,var(--accent)_45%,transparent)] focus-visible:z-20 sm:mt-0"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={name}
-          width={48}
-          height={48}
-          className="size-full object-cover object-top"
-        />
+        <span className="block size-full overflow-hidden rounded-[9px] bg-surface">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={name}
+            width={48}
+            height={48}
+            className="size-full object-cover object-top"
+          />
+        </span>
       </motion.button>
 
       {mounted &&

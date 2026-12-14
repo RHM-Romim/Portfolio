@@ -13,7 +13,7 @@ export function FeaturedProject({ project: p }: { project: Project }) {
         <div className="relative space-y-2">
           <div className="flex items-start justify-between gap-3">
             <span className="flex items-start gap-2">
-              <span className="mt-0.5">
+              <span className="mt-[2px]">
                 <AppBadge {...p.badge} />
               </span>
               {p.url ? (
@@ -30,9 +30,14 @@ export function FeaturedProject({ project: p }: { project: Project }) {
           </div>
           <p className="text-muted">{p.description}</p>
           {p.highlights.length > 0 && (
-            <ul className="space-y-0.5 pl-2 text-muted">
+            <ul className="space-y-1 text-muted">
               {p.highlights.map((h) => (
-                <li key={h}>– {h}</li>
+                <li key={h} className="flex items-start gap-2">
+                  <span aria-hidden className="shrink-0 text-subtle">
+                    –
+                  </span>
+                  <span>{h}</span>
+                </li>
               ))}
             </ul>
           )}

@@ -23,16 +23,16 @@ export function SectionHeading({
 }) {
   const Icon = icon ? iconMap[icon] : null;
   return (
-    <h2 className="mb-2.5 flex items-center gap-1.5">
+    <h2 className="mb-3 flex items-center gap-1.5">
       {Icon && (
         <Icon
           variant="duotone"
           size={15}
           animate="hover"
-          className="shrink-0 text-subtle transition-colors hover:text-accent"
+          className="shrink-0 translate-y-[0.5px] text-subtle transition-colors hover:text-accent"
         />
       )}
-      <HandNote className="text-[16px] leading-none">{children}</HandNote>
+      <HandNote className="text-[16.5px] leading-tight">{children}</HandNote>
     </h2>
   );
 }

@@ -238,7 +238,7 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
   return (
     <>
       {/* Desktop (lg+): Right-margin editorial card / fanned print stack */}
-      <div className="hidden lg:block lg:absolute lg:top-0 lg:left-[calc(100%+26px)] lg:z-10 lg:w-[114px]">
+      <div className="hidden lg:block lg:absolute lg:top-0.5 lg:left-[calc(100%+24px)] lg:z-10 lg:w-[98px]">
         <button
           type="button"
           onPointerDown={unlockAudio}
@@ -251,7 +251,7 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
             {secondary && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 rotate-[4.5deg] translate-x-1 translate-y-0.5 overflow-hidden rounded-lg border border-line/80 bg-surface opacity-75 shadow-2xs transition-transform duration-200 group-hover:translate-x-1.5 group-hover:rotate-[7deg]"
+                className="pointer-events-none absolute inset-0 rotate-[2.5deg] translate-x-0.5 translate-y-0.5 overflow-hidden rounded-md border border-line/80 bg-surface opacity-70 shadow-2xs transition-transform duration-200 group-hover:translate-x-1 group-hover:rotate-[5deg]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -263,8 +263,8 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
               </div>
             )}
 
-            {/* Front framed evidence card */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-line/90 bg-bg shadow-xs ring-1 ring-accent/20 transition-[transform,border-color,box-shadow] duration-200 group-hover:scale-[1.06] group-hover:border-accent/65 group-hover:shadow-md group-hover:ring-accent/45">
+            {/* Front framed evidence card (compact 16:10 so it never overflows shorter entries like Education) */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line/90 bg-bg shadow-xs ring-1 ring-accent/20 transition-[transform,border-color,box-shadow] duration-200 group-hover:scale-[1.06] group-hover:border-accent/65 group-hover:shadow-md group-hover:ring-accent/45">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={resolveAsset(primary.src)}
@@ -273,14 +273,14 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
                 className="size-full object-cover"
               />
               {extraCount > 0 && (
-                <span className="absolute right-1 bottom-1 rounded bg-black/65 px-1 py-px font-mono text-[9.5px] leading-tight text-white/95 backdrop-blur-xs">
+                <span className="absolute right-1 bottom-1 rounded bg-black/65 px-1 py-px font-mono text-[9px] leading-tight text-white/95 backdrop-blur-xs">
                   +{extraCount}
                 </span>
               )}
             </div>
           </div>
 
-          <p className="mt-1.5 truncate font-mono text-[10.5px] leading-tight text-subtle transition-colors group-hover:text-accent">
+          <p className="mt-1 truncate font-mono text-[10px] leading-tight text-subtle transition-colors group-hover:text-accent">
             {primary.label}
           </p>
         </button>

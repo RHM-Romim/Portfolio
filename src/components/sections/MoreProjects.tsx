@@ -23,7 +23,7 @@ export function MoreProjects({
             <li key={p.name} className="relative space-y-1.5">
               <div className="flex items-start justify-between gap-3">
                 <span className="flex items-start gap-2">
-                  <span className="mt-0.5">
+                  <span className="mt-[2px]">
                     <AppBadge {...p.badge} />
                   </span>
                   {p.url ? (
