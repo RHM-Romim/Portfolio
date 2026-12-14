@@ -9,7 +9,7 @@
 
   <!-- Outer bold architectural R ribbon (transparent background, pops on both dark & light browser tabs) -->
   <path
-    d="M15 53 V13 H34 C44.5 13 50 18.8 50 26.5 C50 34.2 44.5 40 34 40 H26 M32 40 L45 53"
+    d="M15 53 V13 H34 C44.5 13 50 18.8 50 26.5 C50 34.2 44.5 40 34 40 H28.5 M32 40 L42.5 50.5"
     stroke="url(#romim-gold)"
     stroke-width="6.8"
     stroke-linecap="round"
@@ -23,9 +23,8 @@
     stroke-width="4.2"
     stroke-linecap="round"
     stroke-linejoin="round"
-    opacity="0.88"
   />
 
-  <!-- Signature AI / Quantum qubit node terminating the R leg -->
-  <circle cx="50.5" cy="52" r="4.6" fill="#F5B841" />
+  <!-- Signature AI / Quantum qubit node beside the R leg -->
+  <circle cx="51" cy="51.5" r="4.2" fill="#F5B841" />
 </svg>
