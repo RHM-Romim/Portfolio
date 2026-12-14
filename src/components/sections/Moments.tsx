@@ -6,6 +6,7 @@ import { site } from "@content/site";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MediaLightbox, type LightboxSlide } from "@/components/widgets/EvidenceGallery";
+import { preloadImage } from "@/lib/lightbox";
 import { playSoftTick, unlockAudio } from "@/lib/sound";
 
 function resolveAsset(src: string): string {
@@ -38,7 +39,12 @@ export function Moments({ items }: { items: Moment[] }) {
             <button
               key={`${m.src}-${m.title}`}
               type="button"
-              onPointerDown={unlockAudio}
+              onMouseEnter={() => preloadImage(resolveAsset(m.src))}
+              onFocus={() => preloadImage(resolveAsset(m.src))}
+              onPointerDown={() => {
+                unlockAudio();
+                preloadImage(resolveAsset(m.src));
+              }}
               onClick={(e) => {
                 lastTriggerRef.current = e.currentTarget;
                 if (site.soundEffects) playSoftTick();

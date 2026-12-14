@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { site } from "@content/site";
+import { lockBodyScroll, preloadImage } from "@/lib/lightbox";
 import { playSoftTick, unlockAudio } from "@/lib/sound";
 
 interface AvatarLightboxProps {
@@ -13,6 +14,8 @@ interface AvatarLightboxProps {
   role: string;
   location: string;
 }
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLightboxProps) {
   const [open, setOpen] = useState(false);
@@ -25,10 +28,17 @@ export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLig
     setMounted(true);
   }, []);
 
+  const modalSrc = fullSrc || src;
+
+  const warmPortrait = useCallback(() => {
+    preloadImage(modalSrc);
+  }, [modalSrc]);
+
   const handleOpen = useCallback(() => {
+    warmPortrait();
     if (site.soundEffects) playSoftTick();
     setOpen(true);
-  }, []);
+  }, [warmPortrait]);
 
   const handleClose = useCallback(() => {
     if (site.soundEffects) playSoftTick();
@@ -41,8 +51,7 @@ export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLig
   useEffect(() => {
     if (!open) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockBodyScroll();
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -54,19 +63,22 @@ export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLig
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open, handleClose]);
-
-  const modalSrc = fullSrc || src;
 
   return (
     <>
       <motion.button
         ref={triggerRef}
         type="button"
-        onPointerDown={unlockAudio}
+        onMouseEnter={warmPortrait}
+        onFocus={warmPortrait}
+        onPointerDown={() => {
+          unlockAudio();
+          warmPortrait();
+        }}
         onClick={handleOpen}
         whileHover={prefersReduced ? undefined : { scale: 1.25 }}
         whileTap={prefersReduced ? undefined : { scale: 0.96 }}
@@ -97,24 +109,23 @@ export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLig
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: prefersReduced ? 0.1 : 0.2 }}
+                transition={{ duration: prefersReduced ? 0.1 : 0.2, ease: "easeOut" }}
                 onClick={handleClose}
-                className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-bg/80 p-6 backdrop-blur-md"
+                className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-bg/92 p-6 will-change-[opacity]"
               >
                 <motion.div
                   role="dialog"
                   aria-modal="true"
                   aria-label={`Portrait of ${name}`}
-                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 8 }}
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 6 }}
-                  transition={
-                    prefersReduced
-                      ? { duration: 0.12 }
-                      : { type: "spring", stiffness: 420, damping: 32 }
-                  }
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6 }}
+                  transition={{
+                    duration: prefersReduced ? 0.12 : 0.24,
+                    ease: EASE_OUT_EXPO,
+                  }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative flex w-full max-w-[332px] cursor-default flex-col items-center gap-3.5"
+                  className="relative flex w-full max-w-[332px] cursor-default flex-col items-center gap-3.5 will-change-transform"
                 >
                   <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-accent/35 bg-surface shadow-2xl ring-1 ring-accent/20">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -131,7 +142,7 @@ export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLig
                       type="button"
                       onClick={handleClose}
                       aria-label="Close portrait preview"
-                      className="absolute top-2.5 right-2.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/45 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/65 hover:text-white"
+                      className="absolute top-2.5 right-2.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 transition-colors hover:bg-black/70 hover:text-white"
                     >
                       <svg
                         width="14"

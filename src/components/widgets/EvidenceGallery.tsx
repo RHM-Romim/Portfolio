@@ -1,10 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { EvidenceItem } from "@content/schema";
 import { site } from "@content/site";
+import { lockBodyScroll, preloadImage } from "@/lib/lightbox";
 import { playSoftTick, unlockAudio } from "@/lib/sound";
 
 export type LightboxSlide = {
@@ -18,6 +19,26 @@ function resolveAsset(src: string): string {
   return src.startsWith("/") && basePath ? `${basePath}${src}` : src;
 }
 
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const slideVariants = {
+  enter: (dir: number) => ({
+    x: dir > 0 ? 44 : dir < 0 ? -44 : 0,
+    opacity: 0,
+    scale: 0.985,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+  },
+  exit: (dir: number) => ({
+    x: dir > 0 ? -44 : dir < 0 ? 44 : 0,
+    opacity: 0,
+    scale: 0.985,
+  }),
+};
+
 interface MediaLightboxProps {
   slides: LightboxSlide[];
   index: number | null;
@@ -25,7 +46,13 @@ interface MediaLightboxProps {
   returnFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
-/** Reusable multi-image spring lightbox with keyboard & button navigation. */
+/**
+ * Silky 60/120fps multi-image lightbox:
+ * - Zero scrollbar-removal jump (compensated lockBodyScroll)
+ * - Pure GPU transform + opacity (no animated full-screen backdrop-blur over 60fps canvas)
+ * - Directional slide + crossfade transitions, swipe gestures, keyboard arrows, & dot indicators
+ * - Preloads adjacent slides so switching between images is instantaneous
+ */
 export function MediaLightbox({
   slides,
   index,
@@ -33,6 +60,7 @@ export function MediaLightbox({
   returnFocusRef,
 }: MediaLightboxProps) {
   const [mounted, setMounted] = useState(false);
+  const [direction, setDirection] = useState(0);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
   const isOpen = index !== null && slides[index] !== undefined;
@@ -42,18 +70,40 @@ export function MediaLightbox({
     setMounted(true);
   }, []);
 
+  // Preload current + neighbor slides as soon as opened or changed
+  useEffect(() => {
+    if (!isOpen || index === null) return;
+    preloadImage(resolveAsset(slides[index].src));
+    if (total > 1) {
+      preloadImage(resolveAsset(slides[(index + 1) % total].src));
+      preloadImage(resolveAsset(slides[(index - 1 + total) % total].src));
+    }
+  }, [isOpen, index, slides, total]);
+
   const close = useCallback(() => {
     if (site.soundEffects) playSoftTick();
+    setDirection(0);
     onChangeIndex(null);
     requestAnimationFrame(() => {
       returnFocusRef?.current?.focus();
     });
   }, [onChangeIndex, returnFocusRef]);
 
+  const goTo = useCallback(
+    (target: number) => {
+      if (index === null || total <= 1 || target === index) return;
+      if (site.soundEffects) playSoftTick();
+      setDirection(target > index ? 1 : -1);
+      onChangeIndex(target);
+    },
+    [index, total, onChangeIndex],
+  );
+
   const step = useCallback(
     (delta: number) => {
       if (index === null || total <= 1) return;
       if (site.soundEffects) playSoftTick();
+      setDirection(delta);
       onChangeIndex((index + delta + total) % total);
     },
     [index, total, onChangeIndex],
@@ -61,8 +111,7 @@ export function MediaLightbox({
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockBodyScroll();
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -80,10 +129,19 @@ export function MediaLightbox({
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen, close, step]);
+
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (total <= 1) return;
+    if (info.offset.x < -48 || info.velocity.x < -300) {
+      step(1);
+    } else if (info.offset.x > 48 || info.velocity.x > 300) {
+      step(-1);
+    }
+  };
 
   if (!mounted) return null;
 
@@ -97,39 +155,62 @@ export function MediaLightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduced ? 0.1 : 0.18 }}
+          transition={{ duration: reduced ? 0.1 : 0.2, ease: "easeOut" }}
           onClick={close}
-          className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-bg/85 p-5 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-bg/92 p-4 will-change-[opacity] sm:p-6"
         >
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label={active.label}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 8 }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 6 }}
-            transition={
-              reduced
-                ? { duration: 0.12 }
-                : { type: "spring", stiffness: 420, damping: 32 }
-            }
+            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6 }}
+            transition={{
+              duration: reduced ? 0.12 : 0.24,
+              ease: EASE_OUT_EXPO,
+            }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex w-full max-w-[680px] cursor-default flex-col items-center gap-3"
+            className="relative flex w-full max-w-[700px] cursor-default flex-col items-center gap-3 will-change-transform"
           >
-            <div className="relative flex max-h-[76dvh] w-full items-center justify-center overflow-hidden rounded-2xl border border-accent/35 bg-surface shadow-2xl ring-1 ring-accent/20">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={resolveAsset(active.src)}
-                alt={active.caption ?? active.label}
-                className="max-h-[76dvh] w-auto max-w-full object-contain"
-              />
+            {/* Stable image stage — fixed responsive height prevents jumps between differently-shaped slides */}
+            <div className="relative flex h-[min(64dvh,470px)] w-full items-center justify-center overflow-hidden rounded-2xl border border-accent/30 bg-surface/60 shadow-2xl ring-1 ring-accent/15">
+              <AnimatePresence initial={false} custom={direction} mode="popLayout">
+                <motion.div
+                  key={`${index}-${active.src}`}
+                  custom={direction}
+                  variants={reduced ? undefined : slideVariants}
+                  initial={reduced ? { opacity: 0 } : "enter"}
+                  animate={reduced ? { opacity: 1 } : "center"}
+                  exit={reduced ? { opacity: 0 } : "exit"}
+                  transition={{
+                    duration: reduced ? 0.12 : 0.26,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                  drag={total > 1 && !reduced ? "x" : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.22}
+                  onDragEnd={handleDragEnd}
+                  className={`absolute inset-0 flex items-center justify-center p-2 will-change-transform sm:p-3 ${
+                    total > 1 ? "cursor-grab active:cursor-grabbing" : ""
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={resolveAsset(active.src)}
+                    alt={active.caption ?? active.label}
+                    draggable={false}
+                    className="max-h-full max-w-full rounded-xl object-contain select-none"
+                  />
+                </motion.div>
+              </AnimatePresence>
 
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={close}
                 aria-label="Close preview"
-                className="absolute top-2.5 right-2.5 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white"
+                className="absolute top-3 right-3 z-20 flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 transition-colors hover:bg-black/70 hover:text-white"
               >
                 <svg
                   width="14"
@@ -151,7 +232,7 @@ export function MediaLightbox({
                     type="button"
                     onClick={() => step(-1)}
                     aria-label="Previous image"
-                    className="absolute top-1/2 left-2.5 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white"
+                    className="absolute top-1/2 left-3 z-20 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 transition-colors hover:bg-black/70 hover:text-white"
                   >
                     <svg
                       width="14"
@@ -171,7 +252,7 @@ export function MediaLightbox({
                     type="button"
                     onClick={() => step(1)}
                     aria-label="Next image"
-                    className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white"
+                    className="absolute top-1/2 right-3 z-20 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/50 text-white/90 transition-colors hover:bg-black/70 hover:text-white"
                   >
                     <svg
                       width="14"
@@ -191,17 +272,52 @@ export function MediaLightbox({
               )}
             </div>
 
-            <div className="flex flex-col items-center gap-0.5 text-center">
-              <p className="text-[13.5px] font-medium text-fg">
-                {active.label}
-                {total > 1 && (
-                  <span className="ml-2 font-mono text-[11px] font-normal text-subtle">
-                    {index + 1} / {total}
-                  </span>
-                )}
-              </p>
-              {active.caption && (
-                <p className="max-w-[520px] text-[12.5px] text-muted">{active.caption}</p>
+            {/* Smooth caption crossfade + clickable slide dots */}
+            <div className="flex min-h-[46px] flex-col items-center gap-1.5 text-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={`${index}-${active.label}`}
+                  initial={{ opacity: 0, y: 3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -3 }}
+                  transition={{ duration: 0.16, ease: "easeOut" }}
+                  className="flex flex-col items-center gap-0.5"
+                >
+                  <p className="text-[13.5px] font-medium text-fg">
+                    {active.label}
+                    {total > 1 && (
+                      <span className="ml-2 font-mono text-[11px] font-normal text-subtle">
+                        {index + 1} / {total}
+                      </span>
+                    )}
+                  </p>
+                  {active.caption && (
+                    <p className="max-w-[540px] text-[12.5px] text-muted">{active.caption}</p>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+
+              {total > 1 && (
+                <div className="flex items-center gap-1.5 pt-0.5" role="tablist" aria-label="Gallery slides">
+                  {slides.map((s, i) => {
+                    const isActive = i === index;
+                    return (
+                      <button
+                        key={`${s.src}-${i}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`Slide ${i + 1}: ${s.label}`}
+                        onClick={() => goTo(i)}
+                        className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 ${
+                          isActive
+                            ? "w-5 bg-accent"
+                            : "w-1.5 bg-line hover:bg-subtle"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
               )}
             </div>
           </motion.div>
@@ -214,10 +330,9 @@ export function MediaLightbox({
 
 /**
  * Editorial right-side evidence thumbnail card / stacked deck:
- * - Desktop (lg+): Floats cleanly in the open right margin directly beside its parent entry,
- *   keeping the central 476px editorial column 100% aligned and uncramped.
- * - Mobile / Tablet (< lg): Renders as a compact inline thumbnail chip with zero horizontal overflow.
- * - Renders nothing when `items` is empty.
+ * - Preloads full-res images on hover/focus so opening & multi-slide switching are instant.
+ * - Desktop (lg+): Floats cleanly in the open right margin directly beside its parent entry.
+ * - Mobile / Tablet (< lg): Compact inline thumbnail chip with 0px horizontal overflow.
  */
 export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -229,8 +344,15 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
   const secondary = items[1];
   const extraCount = items.length - 1;
 
+  const warmImages = () => {
+    for (const item of items) {
+      preloadImage(resolveAsset(item.src));
+    }
+  };
+
   const openGallery = (e: React.MouseEvent<HTMLButtonElement>) => {
     lastTriggerRef.current = e.currentTarget;
+    warmImages();
     if (site.soundEffects) playSoftTick();
     setOpenIndex(0);
   };
@@ -241,13 +363,17 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
       <div className="hidden lg:block lg:absolute lg:top-0.5 lg:left-[calc(100%+24px)] lg:z-10 lg:w-[98px]">
         <button
           type="button"
-          onPointerDown={unlockAudio}
+          onMouseEnter={warmImages}
+          onFocus={warmImages}
+          onPointerDown={() => {
+            unlockAudio();
+            warmImages();
+          }}
           onClick={openGallery}
           aria-label={`View evidence: ${primary.label}${extraCount > 0 ? ` and ${extraCount} more` : ""}`}
           className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <div className="relative">
-            {/* Subtle peeking card behind when 2+ evidence images exist */}
             {secondary && (
               <div
                 aria-hidden
@@ -263,7 +389,6 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
               </div>
             )}
 
-            {/* Front framed evidence card (compact 16:10 so it never overflows shorter entries like Education) */}
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-line/90 bg-bg shadow-xs ring-1 ring-accent/20 transition-[transform,border-color,box-shadow] duration-200 group-hover:scale-[1.06] group-hover:border-accent/65 group-hover:shadow-md group-hover:ring-accent/45">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -273,7 +398,7 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
                 className="size-full object-cover"
               />
               {extraCount > 0 && (
-                <span className="absolute right-1 bottom-1 rounded bg-black/65 px-1 py-px font-mono text-[9px] leading-tight text-white/95 backdrop-blur-xs">
+                <span className="absolute right-1 bottom-1 rounded bg-black/65 px-1 py-px font-mono text-[9px] leading-tight text-white/95">
                   +{extraCount}
                 </span>
               )}
@@ -290,7 +415,11 @@ export function EvidenceSideCard({ items }: { items: EvidenceItem[] }) {
       <div className="pt-1.5 lg:hidden">
         <button
           type="button"
-          onPointerDown={unlockAudio}
+          onTouchStart={warmImages}
+          onPointerDown={() => {
+            unlockAudio();
+            warmImages();
+          }}
           onClick={openGallery}
           aria-label={`View evidence: ${primary.label}${extraCount > 0 ? ` and ${extraCount} more` : ""}`}
           className="group inline-flex cursor-zoom-in items-center gap-2 rounded-lg border border-line/80 bg-surface/85 p-1 pr-2.5 transition-colors hover:border-accent/60"
