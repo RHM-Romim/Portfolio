@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { site } from "@content/site";
 import { playSoftTick, unlockAudio } from "@/lib/sound";
 
 interface AvatarLightboxProps {
@@ -25,12 +26,12 @@ export function AvatarLightbox({ src, fullSrc, name, role, location }: AvatarLig
   }, []);
 
   const handleOpen = useCallback(() => {
-    playSoftTick();
+    if (site.soundEffects) playSoftTick();
     setOpen(true);
   }, []);
 
   const handleClose = useCallback(() => {
-    playSoftTick();
+    if (site.soundEffects) playSoftTick();
     setOpen(false);
     requestAnimationFrame(() => {
       triggerRef.current?.focus();
