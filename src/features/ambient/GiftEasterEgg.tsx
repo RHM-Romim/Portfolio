@@ -97,7 +97,7 @@ export function GiftEasterEgg() {
             }}
             aria-label="Back to top"
             title="Back to top"
-            className="cursor-pointer font-mono text-[11px] text-subtle transition-colors hover:text-accent"
+            className="shrink-0 cursor-pointer font-mono text-[11px] whitespace-nowrap text-subtle transition-colors hover:text-accent"
           >
             ↑ top
           </button>
