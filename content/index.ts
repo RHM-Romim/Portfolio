@@ -3,6 +3,7 @@ export { socials } from "./socials";
 export { experience } from "./experience";
 export { education } from "./education";
 export { courses } from "./courses";
+export { moments } from "./moments";
 export { featuredProject, moreProjects } from "./projects";
 export { publications } from "./publications";
 export { research } from "./research";

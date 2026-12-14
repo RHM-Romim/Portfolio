@@ -2,6 +2,7 @@ import type { Experience as Item } from "@content/schema";
 import { AppBadge } from "@/components/ui/AppBadge";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EvidencePills } from "@/components/widgets/EvidenceGallery";
 
 export function Experience({
   items,
@@ -38,6 +39,7 @@ export function Experience({
                   ))}
                 </ul>
               )}
+              <EvidencePills items={e.evidence} />
             </li>
           ))}
         </ul>

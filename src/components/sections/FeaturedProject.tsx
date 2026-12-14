@@ -3,6 +3,7 @@ import { AppBadge } from "@/components/ui/AppBadge";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EvidencePills } from "@/components/widgets/EvidenceGallery";
 
 export function FeaturedProject({ project: p }: { project: Project }) {
   return (
@@ -47,6 +48,7 @@ export function FeaturedProject({ project: p }: { project: Project }) {
               ))}
             </div>
           )}
+          <EvidencePills items={p.evidence} />
         </div>
       </section>
     </MotionSection>

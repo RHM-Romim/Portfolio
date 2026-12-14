@@ -4,6 +4,7 @@ import {
   experience,
   education,
   courses,
+  moments,
   featuredProject,
   moreProjects,
   publications,
@@ -35,6 +36,7 @@ export default function Home() {
           courses={courses}
           education={education}
           skills={skills}
+          moments={moments}
         />
         {site.ambientEffects && <GiftEasterEgg />}
       </Container>

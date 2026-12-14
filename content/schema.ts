@@ -10,6 +10,19 @@ const badge = z.object({
   logo: z.string().optional(),
 });
 
+export const evidenceSchema = z.object({
+  src: z.string(),
+  label: z.string(),
+  caption: z.string().optional(),
+});
+
+export const momentSchema = z.object({
+  src: z.string(),
+  title: z.string(),
+  caption: z.string().optional(),
+  date: z.string().optional(),
+});
+
 export const profileSchema = z.object({
   name: z.string(),
   firstName: z.string(),
@@ -40,6 +53,7 @@ export const experienceSchema = z.object({
   track: z.enum(tracks).default("engineering"),
   badge: badge.optional(),
   highlights: z.array(z.string()).default([]),
+  evidence: z.array(evidenceSchema).default([]),
 });
 
 export const educationSchema = z.object({
@@ -57,6 +71,7 @@ export const courseSchema = z.object({
   year: z.string().optional(),
   url: z.string().url().optional(),
   track: z.enum(tracks).default("engineering"),
+  evidence: z.array(evidenceSchema).default([]),
 });
 
 export const projectSchema = z.object({
@@ -68,6 +83,7 @@ export const projectSchema = z.object({
   tags: z.array(z.string()).default([]),
   description: z.string(),
   highlights: z.array(z.string()).default([]),
+  evidence: z.array(evidenceSchema).default([]),
   badge,
 });
 
@@ -80,6 +96,7 @@ export const publicationSchema = z.object({
   track: z.enum(tracks).default("research"),
   url: z.string().url().optional(),
   bibtex: z.string().optional(),
+  evidence: z.array(evidenceSchema).default([]),
 });
 
 export const researchSchema = z.object({
@@ -116,3 +133,5 @@ export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type Site = z.infer<typeof siteSchema>;
 export type BadgeColor = (typeof badgeColors)[number];
 export type Track = (typeof tracks)[number];
+export type EvidenceItem = z.infer<typeof evidenceSchema>;
+export type Moment = z.infer<typeof momentSchema>;

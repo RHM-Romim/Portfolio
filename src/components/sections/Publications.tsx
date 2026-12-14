@@ -7,6 +7,7 @@ import type { Publication } from "@content/schema";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EvidencePills } from "@/components/widgets/EvidenceGallery";
 import { playSoftConfirm } from "@/lib/sound";
 
 function BibtexCopy({ bibtex }: { bibtex: string }) {
@@ -78,9 +79,10 @@ export function Publications({ items }: { items: Publication[] }) {
               <p className="text-[13px] text-subtle">
                 <AuthorList authors={pub.authors} />
               </p>
-              {pub.bibtex && (
-                <div className="pt-0.5">
-                  <BibtexCopy bibtex={pub.bibtex} />
+              {(pub.bibtex || pub.evidence.length > 0) && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  {pub.bibtex && <BibtexCopy bibtex={pub.bibtex} />}
+                  <EvidencePills items={pub.evidence} />
                 </div>
               )}
             </li>

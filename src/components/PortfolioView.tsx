@@ -8,6 +8,7 @@ import type {
   Course,
   Education as EducationItem,
   Experience as ExperienceItem,
+  Moment,
   Project,
   Publication,
   Research,
@@ -22,6 +23,7 @@ import { ResearchFocus } from "@/components/sections/ResearchFocus";
 import { Courses } from "@/components/sections/Courses";
 import { Education } from "@/components/sections/Education";
 import { Skills } from "@/components/sections/Skills";
+import { Moments } from "@/components/sections/Moments";
 
 type ViewMode = "all" | "engineering" | "research";
 
@@ -40,6 +42,7 @@ type Props = {
   courses: Course[];
   education: EducationItem[];
   skills: SkillGroup[];
+  moments: Moment[];
 };
 
 function matchesTrack(track: Track, mode: ViewMode): boolean {
@@ -63,6 +66,7 @@ export function PortfolioView({
   courses,
   education,
   skills,
+  moments,
 }: Props) {
   const [mode, setMode] = useState<ViewMode>("all");
   const reduced = useReducedMotion();
@@ -133,6 +137,7 @@ export function PortfolioView({
               <Courses items={courses} />
               <Education items={education} />
               <Skills groups={skills} />
+              <Moments items={moments} />
             </>
           )}
 
